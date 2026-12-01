@@ -24,6 +24,11 @@ shop.cell.stop_risk,Ojo: te deja sin el mínimo para mañana,Careful: leaves you
 shop.cart.title,Carrito,Cart
 shop.cart.empty,Todavía no agregaste nada.,Nothing added yet.
 shop.cart.subtotal,Subtotal,Subtotal
+# Ticket de la noche anterior (ShopTicketUI / ShopTicketRowUI)
+shop.ticket.title,Ticket de anoche,Last night's receipt
+shop.ticket.empty,Anoche no se vendió carne.,No meat sold last night.
+shop.ticket.tips,Propinas,Tips
+shop.ticket.total,Total,Total
 # Header de la tienda (ShopHeaderUI)
 shop.header.title,Tienda,Shop
 shop.header.customers,Hoy vinieron {0} clientes,{0} customers came by today
@@ -59,7 +64,7 @@ shop.next.cart_blocked,"Primero, lo mínimo",Minimum first
 shop.next.over_budget,Te pasás ${0} del presupuesto,${0} over budget
 shop.next.blocked,Faltan recursos,Not enough supplies
 "# Requisitos para el próximo día (ShopRequirementsUI), en mayúsculas"
-shop.req.title,PARA ARRANCAR MAÑANA,TO OPEN TOMORROW
+shop.req.title,MÍNIMO PARA MAÑANA,MINIMUM FOR TOMORROW
 shop.req.meat.label,CARNE,MEAT
 shop.req.coal.label,CARBÓN,CHARCOAL
 shop.req.amount,{0} / {1},{0} / {1}

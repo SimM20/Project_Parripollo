@@ -24,6 +24,13 @@
 > caigan donde las dibujó el artista respecto del paisaje; ahí la tierra del dibujo ocupa media pantalla. El paisaje nuevo
 > no trae cartel de RUTA 40: se prendió `CartelRuta` (dibujo suelto del artista) donde estaba el cartel pintado viejo.
 > Para que su poste quede detrás del mostrador, `Paisaje` bajó de -5 a -7 y el `SortingGroup` de `Transito` de -3 a -5. `PaisajeSinArboles.png` y `CieloDegradado.png` pasaron a `_SinUso/Sprites/FondoCicloDia/`.
+> Última actualización parcial: **2026-12-01** (rama `TicketCarne`) — **ticket de anoche en la tienda**. Tabs, ayuda y
+> grilla miden lo mismo (1192, las 4 tabs alineadas con las 4 columnas) y se corrieron a la derecha hasta la scrollbar;
+> en la columna izquierda que quedó libre va `MeatTicket` (`ShopTicketUI` + `ShopTicketRow.prefab`): cortes entregados
+> la noche anterior agrupados por tipo, con cantidad y lo cobrado, más propinas y total. Datos nuevos en
+> `DayStats.CutsToday` / `RegisterCutsDelivered`, alimentados por `GameManager.TryDeliverToCustomer` con
+> `DeliveryEvaluation.cutPayments`. Sección 3.1 (`GameManager`) y 3.6 → *UI de tienda*.
+>
 > Última actualización parcial: **2026-11-18** (rama `FeedBackEntrega`) — **carrito sin tope de plata ni mínimos**.
 > `ShopSystem.CanAddToCart` solo mira que el item se venda y el tope (`blockedByMinimums` queda siempre en false, así que
 > el cartel `T3.PrimeroLoMinimo` ya no sale). Al pagar: `CartOverBudget` pone el botón grande en rojo
@@ -660,7 +667,8 @@ teclas ni botones (eso es de `InputManager`) y **no** contiene lógica de cocci�
 ```csharp
 public CustomerSystem Customers { get; }          // acceso para PlateDeliveryDraggable
 public struct DeliveryEvaluation { accepted, rejectReason, rejectShort, cookingBlocked, validation,
-                                   payment, tip, worstOffset, feedbackState, extras, extrasNote, cutOffsets }
+                                   payment, tip, worstOffset, feedbackState, extras, extrasNote, cutOffsets,
+                                   cutPayments }   // cobro por corte (suma payment; recorte de extras repartido; 0 si crudo/quemado)
 public DeliveryEvaluation EvaluateDelivery(Customer) // reglas de entrega SIN efectos: preview + entrega real
 public void ShowDeliveryPreviewOnPlate(DeliveryEvaluation), ClearDeliveryPreviewOnPlate()
 public bool TryDeliverToCustomer(Customer)        // ÚNICO lugar con efectos de entrega
@@ -692,6 +700,11 @@ con su propio estado de burbuja. **A propósito no muestra nada en pantalla**: e
 (`EntregaCrudaOQuemada`, ver 3.6). `strikeReason` —los cortes afectados— va sólo al log de la consola. No cobra, no
 suma a `servedToday` y no llama a `TutorialManager.NotifyProductDelivered`. Si la entrega se acepta y cobra pero con extras
 mal (`extrasNote != null`), el mensaje de `DeliveryFeedbackText` explica por qué cobró menos.
+
+**Ticket de la tienda:** `TryDeliverToCustomer`, con toda entrega aceptada (también la cruda/quemada, en $0) y
+**antes** de `ClearBuildAssembly`, llama `DayStats.RegisterCutsDelivered(AssembledCuts, eval.cutPayments)`: suma
+cantidad y cobro por tipo de corte en `DayStats.CutsToday` (se vacía en `ResetDay`). La propina no se reparte por
+corte: el ticket la muestra aparte con `DayStats.TipsToday`.
 
 `cutOffsets` (uno por corte, `CutBlocked = -1`) alimenta `ShowDeliveryPreviewOnPlate` → tintes por
 `MeatTransferBuffer.SetPlateMeatTints(List<Color>)`; al salir del cliente `ClearDeliveryPreviewOnPlate` →
@@ -2028,8 +2041,27 @@ Layout (referencia 1920×1080, fondo `PauseMenubg` con la puerta a la derecha):
   "SUBTOTAL" en Bungee amarilla. ⚠️ Pensado para 16:9: con `matchWidthOrHeight = 0.5`, en 16:10 el canvas mide ~1821
   de ancho y el carrito pisa el borde derecho de la grilla.
 
+- **Ticket de anoche (`ShopContent/MeatTicket`, desde 2026-12-01):** columna izquierda, anclado arriba a la
+  izquierda en `(40, -134)`, 280 de ancho y alto según el contenido (`VerticalLayoutGroup` + `ContentSizeFitter`).
+  Sub-`Canvas` + `GraphicRaycaster` propios (el hover cambia estilos y no tiene que reconstruir el canvas grande).
+  Papel crema `Art/Sprites/UI/Ticket/TicketPaper.png` (24×24, dientes de 3 texeles arriba y abajo, borde 9-slice
+  `(0,4,0,4)`, `Tiled` con `pixelsPerUnitMultiplier = 1/3` → 3 u. por texel) y sombra negra 35 % corrida (6, -6);
+  separadores con `TicketDash.png` (6×1, `Tiled`). Todo en `ParripolloPixel SDF`, tinta `#2B2723` y gris `#6E655B`.
+  Orden: título "Ticket de anoche" → raya → líneas (`Rows`) o aviso de vacío → raya → Propinas → Total.
+  Línea (`Prefabs/Shop/ShopTicketRow.prefab`, 46 de alto): nombre del corte arriba a lo ancho (auto-size 13–17,
+  hay nombres de 19 letras como "Costillita de cerdo") y abajo cantidad (`3x`, gris) y lo cobrado. Hover: negrita +
+  fondo apenas marcado.
+
 - Tabs, ayuda y grilla están anclados en `x = 833/1920` (centro de la persiana, sin la puerta): siguen al fondo
   estirado en pantallas que no son 16:9.
+- **Bloque tabs + ayuda + tarjetas pegado a la derecha (desde 2026-12-01, rama `TicketCarne`):** los tres miden lo
+  mismo que la fila de 4 tarjetas (4 × 280 + 3 × 24 = **1192**) y quedan en x 361–1553 en 16:9. `Tabs` y `SubHeader`:
+  `sizeDelta.x = 1192`, `anchoredPosition.x = 124`. `GridArea`: `1234` de ancho y `x = 133` → borde derecho en 1583
+  (scrollbar en 1573–1583, igual que antes; el "Siguiente" no cambió). Las 4 tabs del prefab son de 280 con aire de
+  24 (alineadas a las columnas) y `ShopBreadcrumbUI.tabGap = 24`, así que con Ruta quedan 5 de ~219 en el mismo ancho.
+  A la izquierda, x 40–320, va el ticket de anoche (`MeatTicket`, ver abajo).
+  Con la scrollbar oculta (tabs con ≤ 4 items) el `Viewport` se expande 18 y las filas incompletas centradas se corren
+  9 a la derecha.
 - El botón "Siguiente" (desde 2026-10-31) llena el hueco entre los requisitos y la scrollbar de la grilla:
   `anchorMin.x = 0` con `offsetMin = (996, 34)` y `anchorMax.x = 0.43385` (el ancla de `GridArea`) con
   `offsetMax = (750, 194)` → el borde derecho sigue al de la grilla en cualquier aspecto (1583 en 16:9, 587 de ancho)
@@ -2065,6 +2097,9 @@ el flag `started` evita refrescar antes del primer `Start`.
 | `ShopSubtitleUI` | Una línea de ayuda por tab (`detailText`, Nunito). `titleText` es **opcional** y en el prefab está sin asignar: la tab activa ya dice en qué sección estás. En `Coal` el detalle es dinámico: `shop.help.coal` (`"Venís usando {0} unidades de carbón por jornada."`) o `shop.help.coal.first_night` si `DaysPlayed == 0` |
 | `ShopNextButtonUI` | Avanza `Coal → Meat → Upgrades → Toppings` cambiando el label (`"Siguiente: Carnes"`…`"Arrancar el día"`). En `Toppings`, con algo en el carrito dice `"Comprar carrito"` y paga (`TryConfirmPurchase`); vacío, carga `GameScene`. Escucha `OnCartChanged` |
 | `ShopCartUI` | Panel `Cart`. Lee el `ShopSystem` de `ShopGridUI.Shop` (sin override por escena). Con `OnCartChanged` (y plata/stock/frascos) re-bindea una `ShopCartRowUI` por línea: las recicla (apaga, no destruye). Subtotal `$N0` con golpe cuando sube; `emptyState` sin líneas |
+| `ShopTicketUI` | Panel `MeatTicket`. Lee `DayStats.CutsToday` (en la tienda todavía es la jornada que terminó): una `ShopTicketRowUI` por tipo de corte, ordenadas por lo cobrado (desc), recicladas como las del carrito. Abajo `DayStats.TipsToday` y total = ventas por corte + propinas. Sin `ShopSystem`: se arma en `Start` y con `Loc.OnTextsChanged` (los datos no cambian con la tienda abierta). Claves `shop.ticket.*` |
+| `ShopTicketDebug` | En `MeatTicket`. **Solo Editor y Development Build** (`#if UNITY_EDITOR \|\| DEVELOPMENT_BUILD`; los campos quedan fuera del `#if`): con **P** inventa `deliveries` (40) entregas de cortes de la tab Carnes (10 % en $0, 20 % a mitad de precio, propina al azar), las suma a `DayStats` y llama `ShopTicketUI.Refresh()`. Acumula: cada P suma otra tanda |
+| `ShopTicketRowUI` | Línea del ticket: `Bind(nombre, cantidad, cobrado)`. `IPointerEnter/ExitHandler` → `FontStyles.Bold` en los tres textos y tiñe `highlight` (el `Image` transparente del root, que es el blanco del raycast). `OnDisable` la desmarca |
 | `ShopCartRowUI` | Línea (`ShopCartRow.prefab`, 232×92): icono en `Vidriera`, nombre (`ShopItemCellUI.ResolveIcon/ResolveName`, ahora `public static`), −/cantidad/+ (oculto si el item se compra de a uno), subtotal de la línea y X. Solo llama a `ShopSystem` |
 | `ShopTabSwipeUI` | En `GridArea`. Con `OnTabChanged` hace entrar sus `targets` (`Content` de la grilla, 420 u., recortado por el `Mask` del `Viewport`; `Hint` de la ayuda, 120 u.) desde la derecha si la tab nueva va después en el enum y desde la izquierda si va antes, con fade (`CanvasGroup`, se agrega solo) y ease-out cúbico en `duration` (0.25 s, tiempo unscaled). Solo anima la entrada (la grilla se reconstruye en el mismo evento) y solo toca la `x`: la `y` del `Content` es del `ScrollRect`. El `ShopSystem` lo lee de `ShopGridUI.Shop`, no tiene campo `shop` propio |
 

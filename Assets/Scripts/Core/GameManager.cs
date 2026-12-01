@@ -335,6 +335,12 @@ public class GameManager : MonoBehaviour
         /// </summary>
         public int[] cutOffsets;
 
+        /// <summary>
+        /// Lo que cobra cada corte del plato (sin propina), alineado con <c>cutOffsets</c>. Suma
+        /// <c>payment</c>; los crudos/quemados van en 0. Lo usa el ticket de la tienda (<see cref="DayStats"/>).
+        /// </summary>
+        public float[] cutPayments;
+
         /// <summary>Corte que no sirve: el equivocado, o uno crudo/quemado que cuesta el strike.</summary>
         public const int CutBlocked = -1;
     }
@@ -402,6 +408,7 @@ public class GameManager : MonoBehaviour
         // cada corte por su desfase, y los crudos/quemados van en rojo.
         bool isSandwich = customer.order.IsSandwich;
         result.cutOffsets = new int[cuts.Count];
+        result.cutPayments = new float[cuts.Count];
 
         // Parte del pago que todavía cobra precio completo: es la única que los extras pueden
         // recortar. Lo que ya se recortó por cocción (desfase >= 2) no se vuelve a partir.
@@ -423,6 +430,7 @@ public class GameManager : MonoBehaviour
 
             var cutResult = CookingDeliveryEvaluator.EvaluateCut(sideStates[i].sideA, sideStates[i].sideB, requested, basePrice);
             result.cutOffsets[i] = cutResult.worstOffset;
+            result.cutPayments[i] = cutResult.price;
             result.payment += cutResult.price;
             if (cutResult.worstOffset < 2)
                 unreducedPayment += cutResult.price;
@@ -445,8 +453,19 @@ public class GameManager : MonoBehaviour
             result.worstOffset = result.extras.offset;
 
         if (result.extras.offset >= 2)
-            result.payment = (result.payment - unreducedPayment)
-                           + CookingDeliveryEvaluator.ApplyReducedPrice(unreducedPayment);
+        {
+            float reduced = CookingDeliveryEvaluator.ApplyReducedPrice(unreducedPayment);
+            result.payment = (result.payment - unreducedPayment) + reduced;
+
+            // El recorte se reparte entre los cortes que cobraban completo, en proporción.
+            if (unreducedPayment > 0f)
+            {
+                float factor = reduced / unreducedPayment;
+                for (int i = 0; i < result.cutOffsets.Length; i++)
+                    if (result.cutOffsets[i] >= 0 && result.cutOffsets[i] < 2)
+                        result.cutPayments[i] *= factor;
+            }
+        }
 
         // ── Crudo/Quemado: la entrega se concreta, pero no paga y cuesta un strike ──
         // El plato se consume igual y el cliente se retira enojado, como el que no fue atendido.
@@ -458,6 +477,7 @@ public class GameManager : MonoBehaviour
                 ? Loc.Get(result.validation.rawCount > 0 ? "delivery.strike.raw_and_burnt" : "cooking.burnt")
                 : Loc.Get("cooking.raw");
             result.payment = 0f;
+            System.Array.Clear(result.cutPayments, 0, result.cutPayments.Length);
             result.tip = 0f;
             result.worstOffset = 0;
             result.extrasNote = null;
@@ -587,6 +607,10 @@ public class GameManager : MonoBehaviour
                     : eval.extrasNote + "\n" + eval.tipNote;
         if (!eval.causesStrike && !string.IsNullOrEmpty(note))
             DeliveryFeedbackText.Instance?.Show(note);
+
+        // Ticket de la tienda: cada corte entregado, cobrado o no (crudo/quemado en $0).
+        // Antes de limpiar el armado, que es de donde salen los cortes.
+        DayStats.RegisterCutsDelivered(buildStationSystem.AssembledCuts, eval.cutPayments);
 
         ClearBuildAssembly();
         if (meatTransferBuffer != null) meatTransferBuffer.ClearPlateMeatVisuals();
