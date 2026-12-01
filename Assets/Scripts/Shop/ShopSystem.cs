@@ -147,9 +147,23 @@ public class ShopSystem : MonoBehaviour
         if (item == null) return false;
         if (item is CoalSO) return true;
         if (item is MeatCutSO cut) return cut.isUnlocked;
-        if (item is UpgradeSO up) return up.isUnlocked && !up.IsMaxed;
+        if (item is UpgradeSO up)
+            return up.isUnlocked && !up.IsMaxed && GetStopLockingNextLevel(up) == null && up.MeetsNextLevelRequirement;
         if (item is LocationSO stop) return LocationProgression.IsNext(catalog, stop);
         return false;
+    }
+
+    /// <summary>
+    /// Parada todavía no alcanzada desde la que se compra el próximo nivel de la mejora
+    /// (<see cref="LocationSO.unlockedUpgradeLevels"/>); null si la ruta no lo frena.
+    /// </summary>
+    public LocationSO GetStopLockingNextLevel(UpgradeSO up)
+    {
+        LocationRouteSO route = catalog != null ? catalog.LocationRoute : null;
+        if (route == null || up == null || up.IsMaxed) return null;
+
+        LocationSO stop = route.FindStopUnlockingLevel(up, up.CurrentLevel + 1);
+        return stop != null && !LocationProgression.IsReached(catalog, stop) ? stop : null;
     }
 
     /// <summary>La compra rellena el frasco: con el frasco lleno no hay nada que comprar.</summary>

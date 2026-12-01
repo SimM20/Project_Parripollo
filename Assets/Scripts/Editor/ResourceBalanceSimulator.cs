@@ -198,6 +198,7 @@ public static class ResourceBalanceSimulator
         public List<float> stopPrices = new List<float>();
         public List<string> stopNames = new List<string>();
         public Dictionary<UpgradeSO, int> upgradeStop = new Dictionary<UpgradeSO, int>();
+        public List<(UpgradeSO upgrade, int fromLevel, int stop)> upgradeLevelStops = new List<(UpgradeSO, int, int)>();
         public Dictionary<UpgradeSO, float> upgradePrice = new Dictionary<UpgradeSO, float>();
         public int maxSim, firstNight, perNight, maxNight, maxToppings, maxSides, maxStrikes, unitsPerBag, estimatedCoal;
         public Dictionary<CutData, int> initialMeat = new Dictionary<CutData, int>();
@@ -271,6 +272,8 @@ public static class ResourceBalanceSimulator
                 if (c != null) { unlockNights[c] = 1 + i * NightsPerStop; cutStops[c] = i; }
             foreach (UpgradeSO u in stop.unlockedUpgrades)
                 if (u != null) d.upgradeStop[u] = i;
+            foreach (UpgradeLevelUnlock lu in stop.unlockedUpgradeLevels)
+                if (lu.upgrade != null) d.upgradeLevelStops.Add((lu.upgrade, lu.fromLevel, i));
         }
         var cutsProp = so.FindProperty("availableOrderCuts");
         for (int i = 0; i < cutsProp.arraySize; i++)
@@ -912,8 +915,19 @@ public static class ResourceBalanceSimulator
 
     static bool Unlocked(GameData d, RunState s, CutData c, int night) => d.fixedSchedule ? night >= c.unlockNight : c.stop <= s.stop;
 
-    static bool UpgradeAvailable(GameData d, RunState s, UpgradeSO u) =>
-        !d.fixedSchedule && d.upgradeStop.TryGetValue(u, out int st) ? st <= s.stop : u.isUnlocked;
+    static bool UpgradeAvailable(GameData d, RunState s, UpgradeSO u)
+    {
+        bool unlocked = !d.fixedSchedule && d.upgradeStop.TryGetValue(u, out int st) ? st <= s.stop : u.isUnlocked;
+        if (!unlocked) return false;
+
+        // Mismos frenos que la tienda: parada por nivel (ruta) y nivel de otra mejora (UpgradeSO).
+        int next = s.Level(u) + 1;
+        if (!d.fixedSchedule)
+            foreach (var (lu, from, stop) in d.upgradeLevelStops)
+                if (lu == u && from <= next && stop > s.stop) return false;
+
+        return u.requiredUpgrade == null || s.Level(u.requiredUpgrade) >= u.RequiredUpgradeLevelFor(next);
+    }
 
     static void Shop(GameData d, Profile p, RunState s, NightResult r)
     {
