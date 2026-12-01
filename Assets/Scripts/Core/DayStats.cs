@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -22,6 +23,29 @@ public static class DayStats
     /// <summary>Racha más larga de la jornada, para el resumen.</summary>
     public static int BestStreak { get; private set; }
 
+    /// <summary>Cortes entregados en la jornada, uno por tipo (en el orden en que salió el primero).</summary>
+    public readonly struct CutLine
+    {
+        public readonly MeatCutSO Cut;
+        /// <summary>Cuántos se entregaron, cobrados o no (los crudos/quemados van en $0).</summary>
+        public readonly int Count;
+        /// <summary>Lo cobrado por esos cortes, sin propinas.</summary>
+        public readonly float Payment;
+
+        public CutLine(MeatCutSO cut, int count, float payment)
+        {
+            Cut = cut;
+            Count = count;
+            Payment = payment;
+        }
+    }
+
+    // Pocos tipos de corte por jornada: la búsqueda lineal alcanza y mantiene el orden de llegada.
+    private static readonly List<CutLine> cutsToday = new List<CutLine>(8);
+
+    /// <summary>Desglose por corte de la jornada, para el ticket de la tienda.</summary>
+    public static IReadOnlyList<CutLine> CutsToday => cutsToday;
+
     /// <summary>Arranca una jornada nueva: todo vuelve a cero.</summary>
     public static void ResetDay()
     {
@@ -30,6 +54,36 @@ public static class DayStats
         TipsToday = 0f;
         PerfectStreak = 0;
         BestStreak = 0;
+        cutsToday.Clear();
+    }
+
+    /// <summary>
+    /// Suma al desglose los cortes de un plato entregado. <paramref name="payments"/> va alineado
+    /// con <paramref name="cuts"/> (lo cobrado por cada uno); si falta, el corte cuenta en $0.
+    /// </summary>
+    public static void RegisterCutsDelivered(IReadOnlyList<MeatCutSO> cuts, float[] payments)
+    {
+        if (cuts == null) return;
+
+        for (int i = 0; i < cuts.Count; i++)
+        {
+            MeatCutSO cut = cuts[i];
+            if (cut == null) continue;
+
+            float payment = payments != null && i < payments.Length ? Mathf.Max(0f, payments[i]) : 0f;
+            int index = IndexOfCut(cut);
+            if (index < 0)
+                cutsToday.Add(new CutLine(cut, 1, payment));
+            else
+                cutsToday[index] = new CutLine(cut, cutsToday[index].Count + 1, cutsToday[index].Payment + payment);
+        }
+    }
+
+    private static int IndexOfCut(MeatCutSO cut)
+    {
+        for (int i = 0; i < cutsToday.Count; i++)
+            if (cutsToday[i].Cut == cut) return i;
+        return -1;
     }
 
     /// <summary>Guarda cuántos clientes aparecieron hasta ahora en la jornada.</summary>
