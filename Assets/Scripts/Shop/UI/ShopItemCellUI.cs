@@ -39,6 +39,10 @@ public class ShopItemCellUI : MonoBehaviour
     [SerializeField] private Color riskTextColor = new Color(1f, 0.42f, 0.35f, 1f);
     [Tooltip("Color del cartel \"Se desbloquea en X\" que va encima de la tarjeta bloqueada.")]
     [SerializeField] private Color lockedLabelColor = new Color(1f, 0.82f, 0.29f, 1f);
+    [Tooltip("Fondo del sello \"¡Nuevo!\" de lo que trae la parada recién comprada.")]
+    [SerializeField] private Color newBadgeColor = new Color(0.86f, 0.25f, 0.2f, 1f);
+    [Tooltip("Texto del sello \"¡Nuevo!\".")]
+    [SerializeField] private Color newBadgeTextColor = new Color(1f, 0.95f, 0.84f, 1f);
 
     private ItemDataSO item;
     private ToppingSO toppingItem;
@@ -46,6 +50,11 @@ public class ShopItemCellUI : MonoBehaviour
     // Cartel sobre el velo de la tarjeta bloqueada. Se crea solo la primera vez que hace falta,
     // clonando el texto del nombre (misma fuente): no hay que tocar el prefab.
     private TextMeshProUGUI lockedLabel;
+
+    // Sello "¡Nuevo!" en la esquina de lo que trae la parada recién comprada: chapa de color con
+    // sombra y el texto clonado del nombre. Mismo criterio: se crea solo, sin tocar el prefab.
+    private GameObject newBadge;
+    private TextMeshProUGUI newBadgeText;
     private ShopSystem shop;
     private int pendingQty = 1;
 
@@ -151,6 +160,7 @@ public class ShopItemCellUI : MonoBehaviour
         string lockedMessage = locked && item != null ? ResolveLockedUntil(item) : null;
         bool showActions = lockedMessage == null;
         ShowLockedLabel(lockedMessage);
+        ShowNewBadge(item != null && shop.GetPendingStop(item) != null);
         if (buyButton != null && buyButton.gameObject.activeSelf != showActions)
             buyButton.gameObject.SetActive(showActions);
         if (nameText != null) nameText.text = name;
@@ -331,12 +341,90 @@ public class ShopItemCellUI : MonoBehaviour
     }
 
     /// <summary>
-    /// "Se desbloquea en X" para un corte o mejora (o el próximo nivel de una mejora) bloqueado por la
+    /// Prende (o apaga) el sello "¡Nuevo!" en la esquina de arriba a la derecha, encima del velo.
+    /// </summary>
+    private void ShowNewBadge(bool show)
+    {
+        if (!show)
+        {
+            if (newBadge != null) newBadge.SetActive(false);
+            return;
+        }
+
+        if (newBadge == null)
+        {
+            if (nameText == null) return;
+
+            newBadge = new GameObject("NewBadge", typeof(RectTransform));
+            newBadge.transform.SetParent(transform, false);
+
+            // Que ningún layout del root lo acomode: va suelto en la esquina.
+            newBadge.AddComponent<LayoutElement>().ignoreLayout = true;
+
+            RectTransform rt = (RectTransform)newBadge.transform;
+            rt.anchorMin = rt.anchorMax = new Vector2(1f, 1f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(-72f, -36f);
+            rt.sizeDelta = new Vector2(116f, 38f);
+            rt.localRotation = Quaternion.Euler(0f, 0f, -10f);
+
+            // Sombra corrida (como la del ticket) y la chapa encima.
+            CreateBadgeImage("Shadow", rt, new Color(0f, 0f, 0f, 0.45f), new Vector2(4f, -4f));
+            CreateBadgeImage("Plate", rt, newBadgeColor, Vector2.zero);
+
+            newBadgeText = Instantiate(nameText, rt);
+            newBadgeText.name = "Label";
+            RectTransform textRt = newBadgeText.rectTransform;
+            textRt.anchorMin = Vector2.zero;
+            textRt.anchorMax = Vector2.one;
+            textRt.pivot = new Vector2(0.5f, 0.5f);
+            textRt.offsetMin = new Vector2(6f, 3f);
+            textRt.offsetMax = new Vector2(-6f, -3f);
+            textRt.localRotation = Quaternion.identity;
+            textRt.localScale = Vector3.one;
+
+            newBadgeText.alignment = TextAlignmentOptions.Center;
+            newBadgeText.enableWordWrapping = false;
+            newBadgeText.overflowMode = TextOverflowModes.Overflow;
+            newBadgeText.enableAutoSizing = true;
+            newBadgeText.fontSizeMin = 12f;
+            newBadgeText.fontSizeMax = 24f;
+            newBadgeText.raycastTarget = false;
+            newBadgeText.color = newBadgeTextColor;
+        }
+
+        newBadgeText.text = Loc.Get("shop.cell.new");
+        newBadge.transform.SetAsLastSibling();
+        newBadge.SetActive(true);
+    }
+
+    /// <summary>Rectángulo lleno del sello (sin sprite: un color plano), corrido <paramref name="offset"/>.</summary>
+    private static void CreateBadgeImage(string name, RectTransform parent, Color color, Vector2 offset)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+        RectTransform rt = (RectTransform)go.transform;
+        rt.SetParent(parent, false);
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = offset;
+        rt.offsetMax = offset;
+
+        Image image = go.GetComponent<Image>();
+        image.color = color;
+        image.raycastTarget = false;
+    }
+
+    /// <summary>
+    /// "Se desbloquea en la próxima compra" para lo que trae la parada recién comprada, "Se
+    /// desbloquea en X" para un corte o mejora (o el próximo nivel de una mejora) bloqueado por la
     /// ruta, "Requiere X Nv N" para una mejora que pide otra, o "Primero: X" para una parada que
     /// todavía no es la próxima; null si no aplica.
     /// </summary>
     private string ResolveLockedUntil(ItemDataSO item)
     {
+        if (shop.GetPendingStop(item) != null)
+            return FormatLockedMessage("shop.cell.pending_title", Loc.Get("shop.cell.pending_subject"));
+
         if (item is UpgradeSO needs && needs.isUnlocked && !needs.IsMaxed &&
             shop.GetStopLockingNextLevel(needs) == null && !needs.MeetsNextLevelRequirement)
             return FormatLockedMessage("shop.cell.upgrade_needs", Loc.Format("shop.cell.upgrade_level",

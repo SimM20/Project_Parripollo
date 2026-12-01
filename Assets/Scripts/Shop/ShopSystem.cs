@@ -154,8 +154,9 @@ public class ShopSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// Parada todavía no alcanzada desde la que se compra el próximo nivel de la mejora
-    /// (<see cref="LocationSO.unlockedUpgradeLevels"/>); null si la ruta no lo frena.
+    /// Parada todavía no habilitada desde la que se compra el próximo nivel de la mejora
+    /// (<see cref="LocationSO.unlockedUpgradeLevels"/>); null si la ruta no lo frena. Una parada
+    /// recién comprada todavía frena (<see cref="LocationProgression.IsPending"/>).
     /// </summary>
     public LocationSO GetStopLockingNextLevel(UpgradeSO up)
     {
@@ -163,7 +164,25 @@ public class ShopSystem : MonoBehaviour
         if (route == null || up == null || up.IsMaxed) return null;
 
         LocationSO stop = route.FindStopUnlockingLevel(up, up.CurrentLevel + 1);
-        return stop != null && !LocationProgression.IsReached(catalog, stop) ? stop : null;
+        return stop != null && !LocationProgression.IsUnlocked(catalog, stop) ? stop : null;
+    }
+
+    /// <summary>
+    /// Parada recién comprada que trae este corte o mejora (o el próximo nivel de la mejora) y
+    /// todavía no lo habilitó; null si no es lo nuevo de la ruta. La tarjeta lo marca como nuevo.
+    /// </summary>
+    public LocationSO GetPendingStop(ItemDataSO item)
+    {
+        LocationRouteSO route = catalog != null ? catalog.LocationRoute : null;
+        if (route == null || item == null) return null;
+
+        LocationSO stop = null;
+        if (item is MeatCutSO cut && !cut.isUnlocked)
+            stop = route.FindStopUnlocking(cut);
+        else if (item is UpgradeSO up)
+            stop = up.isUnlocked ? GetStopLockingNextLevel(up) : route.FindStopUnlocking(up);
+
+        return stop != null && LocationProgression.IsPending(catalog, stop) ? stop : null;
     }
 
     /// <summary>La compra rellena el frasco: con el frasco lleno no hay nada que comprar.</summary>

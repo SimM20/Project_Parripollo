@@ -29,6 +29,14 @@ public class CoalConsumptionTracker : MonoBehaviour
     public int LocationIndex { get; private set; } = 0;
 
     /// <summary>
+    /// Última parada cuyo contenido (cortes, variantes, mejoras) ya está habilitado. Va un paso
+    /// atrás de <see cref="LocationIndex"/>: lo que trae una parada recién comprada se ve en la
+    /// tienda como nuevo, pero se vende y se pide recién después de la jornada siguiente
+    /// (<see cref="RegisterDayCompleted"/> lo pone al día).
+    /// </summary>
+    public int UnlockedLocationIndex { get; private set; } = 0;
+
+    /// <summary>
     /// Promedio de unidades consumidas por día.
     /// </summary>
     public float AverageCoalPerDay =>
@@ -85,6 +93,15 @@ public class CoalConsumptionTracker : MonoBehaviour
 
         DaysPlayed++;
 
+        // Lo de las paradas compradas antes de esta jornada ya se habilita: se vende en la tienda
+        // que viene y se pide desde la noche siguiente.
+        if (UnlockedLocationIndex != LocationIndex)
+        {
+            UnlockedLocationIndex = LocationIndex;
+            LocationProgression.ApplyUnlocks(catalog);
+            Debug.Log("[Progresión] Se habilita lo de la parada " + (UnlockedLocationIndex + 1));
+        }
+
         Debug.Log(
             "[NightProgression] Terminó la noche " + completedNight +
             ". Noches completadas: " + DaysPlayed +
@@ -107,6 +124,7 @@ public class CoalConsumptionTracker : MonoBehaviour
         TotalCoalConsumed = 0;
         DaysPlayed = 0;
         LocationIndex = 0;
+        UnlockedLocationIndex = 0;
 
         LocationProgression.ApplyUnlocks(catalog);
 

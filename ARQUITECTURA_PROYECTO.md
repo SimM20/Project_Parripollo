@@ -2,6 +2,14 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-01** (rama `development`) — **lo de una parada nueva llega una jornada
+> después** y **chorizo en la mano sin girar**. Comprar una parada ya no habilita lo suyo en el momento:
+> `CoalConsumptionTracker.UnlockedLocationIndex` va un paso atrás de `LocationIndex` y se pone al día en
+> `RegisterDayCompleted`. Mientras tanto la tienda muestra sus cortes, mejoras y niveles con el sello "¡NUEVO!" y el
+> cartel "SE DESBLOQUEA EN / LA PRÓXIMA COMPRA" (`ShopSystem.GetPendingStop`); se venden en la tienda siguiente y se
+> piden desde la segunda noche después de la compra. Sección 3.6 → *Ruta de paradas*. Aparte, `StockPlacementMode`
+> dibuja la pieza en la mano con el sprite de la parrilla (`GetSpriteForState(Crudo, cara A)`) y no con el del ícono:
+> el chorizo del panel es horizontal y el de la parrilla (`Chorizo Crudo 90`) vertical, y se veía girar al ponerlo.
 > Última actualización parcial: **2026-12-01** (rama `development`) — **vacío y chinchulín del artista**. Reemplazan a los
 > placeholders de IA (100x100, PPU 100; pasaron con sus `.aseprite` a `_SinUso/Sprites/Food/Cuts/`):
 > `Food/Cuts/Vacio/Vacio <Estado>.png` (24x16, acostado, para su `grillSpace` 2x1) y `Food/Cuts/Chinchulin/Chinchulin
@@ -1802,16 +1810,31 @@ LocationSO FindStopUnlocking(MeatCutSO | UpgradeSO)   // para el "Se desbloquea 
 LocationSO FindStopUnlockingLevel(UpgradeSO, int level) // entrada de unlockedUpgradeLevels con el fromLevel más alto <= level; null = sin freno
 void ApplyUnlocks(int reachedIndex)                   // isUnlocked = (índice de su parada <= reachedIndex). Idempotente
 
-// LocationProgression — static, sin estado propio (el índice vive en CoalConsumptionTracker.LocationIndex)
-int CurrentIndex;  LocationSO GetCurrent(catalog), GetNext(catalog);  bool IsNext(catalog, location)
-void ApplyUnlocks(catalog);  bool TryAdvanceTo(catalog, location)   // no cobra: el precio lo maneja ShopSystem
+// LocationProgression — static, sin estado propio (los índices viven en CoalConsumptionTracker)
+int CurrentIndex;   // parada comprada (LocationIndex)
+int UnlockedIndex;  // parada cuyo contenido ya está habilitado (UnlockedLocationIndex): un paso atrás tras comprar
+LocationSO GetCurrent(catalog), GetNext(catalog);  bool IsNext(catalog, location)
+bool IsUnlocked(catalog, location)   // índice <= UnlockedIndex
+bool IsPending(catalog, location)    // UnlockedIndex < índice <= CurrentIndex: comprada, todavía sin habilitar
+void ApplyUnlocks(catalog)           // aplica UnlockedIndex, no CurrentIndex
+bool TryAdvanceTo(catalog, location) // no cobra (lo maneja ShopSystem) y no habilita lo de la parada
 ```
+
+**Lo de una parada llega una jornada después (desde 2026-12-01).** Comprar la parada en la tienda tras la noche N
+mueve `LocationIndex`, pero sus cortes, variantes, mejoras y niveles siguen bloqueados: en esa misma tienda se ven con
+el sello "¡NUEVO!" (esquina, `shop.cell.new`) y el cartel "SE DESBLOQUEA EN / LA PRÓXIMA COMPRA"
+(`shop.cell.pending_title` + `pending_subject`) en lugar del −/+ y el Agregar. Lo decide `ShopSystem.GetPendingStop(item)`
+(la parada que lo trae, si `IsPending`); `GetStopLockingNextLevel` usa `IsUnlocked`, así que los niveles de
+`unlockedUpgradeLevels` esperan igual. La noche N+1 no se piden. Al terminarla, `RegisterDayCompleted` iguala
+`UnlockedLocationIndex` a `LocationIndex` y aplica: en la tienda siguiente ya se venden (sin sello) y desde la noche
+N+2 se piden. El fondo de la parada (`LocationEnvironment`) y los logros siguen usando la parada comprada.
+⚠️ Los simuladores de balance (`EconomySimulator`, `ResourceBalanceSimulator`) no modelan esta espera.
 
 | Pieza | Dónde vive |
 |---|---|
 | Qué ruta se usa | `FoodCatalogSO.LocationRoute` (`locationRoute`). El modo historia tendrá otra `LocationRouteSO` con las mismas `LocationSO` u otras y sus precios |
 | Parada alcanzada | `CoalConsumptionTracker.LocationIndex`. Se reinicia sola: el tracker se destruye en `RestartRun` y en `ReturnToMainMenu` |
-| Quién aplica los desbloqueos | `ApplyUnlocks` es idempotente y se llama en: `CoalConsumptionTracker.Awake`, `CustomerSystem.Start` (antes de `GetUnlockedOrderCuts`), `ShopSystem.Start` y `TryAdvanceTo` |
+| Quién aplica los desbloqueos | `ApplyUnlocks` es idempotente y se llama en: `CoalConsumptionTracker.Awake` y `RegisterDayCompleted`, `CustomerSystem.Start` (antes de `GetUnlockedOrderCuts`), `ShopSystem.Start` y `TryAdvanceTo` (este último ya no cambia nada: la parada recién comprada queda pendiente) |
 | Qué queda afuera | Lo que **no figura en ninguna parada** no se toca: conserva el `isUnlocked` de su asset (Paty, Chinchulín, Pechuga, Matambre siguen bloqueados a mano) |
 | Pestaña propia | `ShopTabType.Route` ("4. Ruta", entre Mejoras y Toppings). El enum la tiene **al final** (los botones lo serializan como int); el orden en pantalla y el de "Siguiente" los da `ShopTabs` (`OrderOf`, `Next`). El botón **no está en el prefab**: `ShopBreadcrumbUI.EnsureRouteTab` clona el de Mejoras en `Awake` y reparte las 5 pestañas en el mismo ancho. Solo aparece si `ShopSystem.HasRouteTab` |
 | Compra | La pestaña lista **toda la ruta** (`GetItemsForTab(Route)`), una tarjeta por parada. `IsPurchasable` = es la próxima; cantidad máxima 1; al pagar el carrito `Deliver` → `TryAdvanceTo` → `OnCatalogChanged` → `ShopGridUI.RebuildAll` |

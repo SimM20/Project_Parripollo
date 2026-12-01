@@ -14,6 +14,35 @@ public static class LocationProgression
     public static int CurrentIndex =>
         CoalConsumptionTracker.Instance != null ? CoalConsumptionTracker.Instance.LocationIndex : 0;
 
+    /// <summary>
+    /// Índice de la última parada cuyo contenido ya está habilitado (se vende y se pide). Va un
+    /// paso atrás de <see cref="CurrentIndex"/> desde que se compra una parada hasta que termina la
+    /// jornada siguiente: mientras tanto lo suyo se ve en la tienda como nuevo, sin venderse.
+    /// </summary>
+    public static int UnlockedIndex =>
+        CoalConsumptionTracker.Instance != null
+            ? Mathf.Min(CoalConsumptionTracker.Instance.UnlockedLocationIndex, CurrentIndex)
+            : 0;
+
+    /// <summary>True si lo que trae esa parada ya está habilitado.</summary>
+    public static bool IsUnlocked(FoodCatalogSO catalog, LocationSO location)
+    {
+        LocationRouteSO route = RouteOf(catalog);
+        int index = route != null ? route.IndexOf(location) : -1;
+        return index >= 0 && index <= UnlockedIndex;
+    }
+
+    /// <summary>
+    /// True si la parada ya se compró pero lo suyo todavía no se habilitó: la tienda lo muestra
+    /// como nuevo, "se desbloquea en la próxima compra".
+    /// </summary>
+    public static bool IsPending(FoodCatalogSO catalog, LocationSO location)
+    {
+        LocationRouteSO route = RouteOf(catalog);
+        int index = route != null ? route.IndexOf(location) : -1;
+        return index > UnlockedIndex && index <= CurrentIndex;
+    }
+
     /// <summary>La parada en la que está el puesto, o null sin ruta.</summary>
     public static LocationSO GetCurrent(FoodCatalogSO catalog)
     {
@@ -41,20 +70,22 @@ public static class LocationProgression
     }
 
     /// <summary>
-    /// Deja los desbloqueos de la ruta al día con la parada alcanzada. Lo llaman el tracker al
-    /// nacer y cada escena al arrancar (GameScene antes de sortear pedidos, la tienda antes de
-    /// listar): es idempotente, y así ninguna escena depende de cómo quedaron los assets.
+    /// Deja los desbloqueos de la ruta al día con la parada habilitada (<see cref="UnlockedIndex"/>,
+    /// no la comprada). Lo llaman el tracker al nacer y al terminar cada jornada, y cada escena al
+    /// arrancar (GameScene antes de sortear pedidos, la tienda antes de listar): es idempotente, y
+    /// así ninguna escena depende de cómo quedaron los assets.
     /// </summary>
     public static void ApplyUnlocks(FoodCatalogSO catalog)
     {
         LocationRouteSO route = RouteOf(catalog);
         if (route != null)
-            route.ApplyUnlocks(CurrentIndex);
+            route.ApplyUnlocks(UnlockedIndex);
     }
 
     /// <summary>
-    /// Avanza a esa parada si es la próxima y aplica sus desbloqueos. No cobra: el precio lo
-    /// maneja la tienda. Devuelve false si no era la próxima.
+    /// Avanza a esa parada si es la próxima. No cobra (el precio lo maneja la tienda) y **no
+    /// habilita** lo que trae: eso pasa al terminar la jornada siguiente
+    /// (<see cref="CoalConsumptionTracker.RegisterDayCompleted"/>). Devuelve false si no era la próxima.
     /// </summary>
     public static bool TryAdvanceTo(FoodCatalogSO catalog, LocationSO location)
     {

@@ -433,7 +433,10 @@ public class StockPlacementMode : MonoBehaviour
             ghostRenderer = new GameObject("StockPlacementGhost").AddComponent<SpriteRenderer>();
 
         SpriteRenderer icon = sourceCell.IconRenderer;
-        ghostRenderer.sprite = item is CoalSO coal ? coal.coalSprite : ((MeatCutSO)item).GetDefaultSprite();
+        // La carne va con el sprite que va a tener en la parrilla (crudo, cara A), no con el del
+        // ícono: en algunos cortes son dibujos distintos (el chorizo del panel es horizontal y el
+        // de la parrilla, "Chorizo Crudo 90", vertical) y se veía girar al ponerlo.
+        ghostRenderer.sprite = item is CoalSO coal ? coal.coalSprite : ResolveGrillSprite((MeatCutSO)item);
         ghostRenderer.sortingOrder = ghostSortingOrder;
         if (icon != null)
             ghostRenderer.sortingLayerID = icon.sortingLayerID;
@@ -447,6 +450,10 @@ public class StockPlacementMode : MonoBehaviour
         ghostRenderer.gameObject.SetActive(true);
         AnimateGhost(point, 0f);
     }
+
+    /// <summary>El mismo sprite con el que <see cref="Meat"/> dibuja el corte recién puesto.</summary>
+    private static Sprite ResolveGrillSprite(MeatCutSO cut) =>
+        cut.GetSpriteForState(MeatStates.Crudo, true) ?? cut.GetDefaultSprite();
 
     /// <summary>Escala del prefab que se va a spawnear, así la pieza del puntero mide lo mismo que la puesta.</summary>
     private Vector3 ResolveGhostScale()

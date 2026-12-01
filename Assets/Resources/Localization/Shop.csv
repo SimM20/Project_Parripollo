@@ -22,6 +22,10 @@ shop.cell.stop_needs,Primero comprá,Buy first
 shop.cell.upgrade_needs,Requiere,Requires
 shop.cell.upgrade_level,{0} Nv {1},{0} Lv {1}
 shop.cell.stop_risk,Ojo: te deja sin el mínimo para mañana,Careful: leaves you short of tomorrow's minimum
+# Lo que trae la parada recién comprada: se ve en la tienda pero se habilita en la próxima
+shop.cell.new,¡NUEVO!,NEW!
+shop.cell.pending_title,Se desbloquea en,Unlocks with
+shop.cell.pending_subject,la próxima compra,your next purchase
 # Carrito (ShopCartUI / ShopCartRowUI)
 shop.cart.title,Carrito,Cart
 shop.cart.empty,Todavía no agregaste nada.,Nothing added yet.
