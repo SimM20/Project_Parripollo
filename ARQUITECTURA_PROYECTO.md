@@ -2,6 +2,13 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-01** (rama `development`) — **vacío y chinchulín del artista**. Reemplazan a los
+> placeholders de IA (100x100, PPU 100; pasaron con sus `.aseprite` a `_SinUso/Sprites/Food/Cuts/`):
+> `Food/Cuts/Vacio/Vacio <Estado>.png` (24x16, acostado, para su `grillSpace` 2x1) y `Food/Cuts/Chinchulin/Chinchulin
+> <Estado>.png` (21x22), 6 estados cada uno, PPU 25, Point, sin compresión, con su `.ase` al lado. `Vacio.asset` y
+> `Vacio al plato.asset` ahora tienen `quemado`; `Chinchulin.asset` tiene `cookingSpritesB` (= A) y `Chinchulin al
+> plato.asset` pasó a tener `variantSprite` (hecho) y `cookingSprites`. El chinchulín pasó de `grillSpace` 1x1 (valor
+> por defecto) a **2x2**, igual que la costillita: en una celda (~17x17 px) el dibujo se salía y pisaba a los vecinos.
 > Última actualización parcial: **2026-12-01** (rama `TicketCarne`) — **radio por niveles y mejoras con requisitos**.
 > `UpgradeSO` suma `requiredUpgrade` + `requiredUpgradeLevels` (nivel de otra mejora que pide cada nivel) y `LocationSO`
 > suma `unlockedUpgradeLevels` (niveles de una mejora que se habilitan recién en esa parada). Radio: 2 niveles (+10% / +20%

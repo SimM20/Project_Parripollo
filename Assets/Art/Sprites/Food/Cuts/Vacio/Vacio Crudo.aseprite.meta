@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 3608778b31d688548b24ac5b2b2f5d53
+guid: 0e4ce24e830b8284a827e78fd22060c4
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -122,18 +122,18 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: Corte Carne Pre  Alpha 1
+  - name: Vacio Crudo
     originalName: 
-    pivot: {x: 0.5, y: -0.3559322}
+    pivot: {x: 0.54166675, y: -7.875}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 92
-      height: 59
-    spriteID: f3f8bf1cc46052944b116711f6df368e
+      width: 24
+      height: 16
+    spriteID: 987c7b181ce14a942b37cfafb4b8fbae
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -146,12 +146,12 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 681015422
+      value0: 1193913997
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: Corte Carne Pre  Alpha 1
+    name: Vacio Crudo
     layerFlags: 0
     layerType: 0
     blendMode: 0
@@ -160,11 +160,11 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 4
-        y: 21
-        width: 92
-        height: 59
-      spriteId: f3f8bf1cc46052944b116711f6df368e
+        x: 227
+        y: 126
+        width: 24
+        height: 16
+      spriteId: 987c7b181ce14a942b37cfafb4b8fbae
     linkedCells: []
     parentIndex: -1
   platformSettings:
@@ -183,5 +183,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 100, y: 100}
-  previousTextureSize: {x: 128, y: 128}
+  canvasSize: {x: 480, y: 270}
+  previousTextureSize: {x: 32, y: 32}

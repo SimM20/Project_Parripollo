@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Vacio al plato
   m_EditorClassIdentifier: 
   displayName: "Vac\xEDo al plato"
-  variantSprite: {fileID: 21300000, guid: 130fcf45a0e926f4bb5102b6fa08bb28, type: 3}
+  variantSprite: {fileID: 21300000, guid: 05cdcdb2bd20a6e45b270b16fa135b17, type: 3}
   cookingSprites:
-    crudo: {fileID: 21300000, guid: a5bfd5a8325b8a140973565e6a79a8f4, type: 3}
-    jugoso: {fileID: 21300000, guid: d440372c0d9090b48b2723ecda226272, type: 3}
-    hecho: {fileID: 21300000, guid: 130fcf45a0e926f4bb5102b6fa08bb28, type: 3}
-    muyHecho: {fileID: 21300000, guid: fe0237e711856bf468a8075954e81304, type: 3}
-    pasado: {fileID: 21300000, guid: c5ec22eaf1f2d6d4ebf02a1b3ba0b036, type: 3}
-    quemado: {fileID: 0}
+    crudo: {fileID: 21300000, guid: 74c8bdef89dcd1e40a2c8652f269f121, type: 3}
+    jugoso: {fileID: 21300000, guid: b5ac0d70b4a5f8e46ba671d8023fa836, type: 3}
+    hecho: {fileID: 21300000, guid: 05cdcdb2bd20a6e45b270b16fa135b17, type: 3}
+    muyHecho: {fileID: 21300000, guid: d3d52b70ad2a8c647a39c99086c948a1, type: 3}
+    pasado: {fileID: 21300000, guid: 0f21d5dd9297b8242b4644251e5e84f7, type: 3}
+    quemado: {fileID: 21300000, guid: d4d19d8791a5951478bcf141f1ddf103, type: 3}
   cut: {fileID: 11400000, guid: dc27fa04205906749bd98c03e2f832a5, type: 2}
   bread: {fileID: 0}
   sellPrice: 100
