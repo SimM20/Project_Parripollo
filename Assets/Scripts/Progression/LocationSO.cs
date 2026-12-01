@@ -29,6 +29,10 @@ public class LocationSO : ItemDataSO
     [Tooltip("Mejoras que pasan a venderse en la tienda desde esta parada.")]
     public List<UpgradeSO> unlockedUpgrades = new List<UpgradeSO>();
 
+    [Tooltip("Mejoras que ya se venden desde una parada anterior y suben de nivel acá: los niveles " +
+             "desde From Level se compran recién desde esta parada.")]
+    public List<UpgradeLevelUnlock> unlockedUpgradeLevels = new List<UpgradeLevelUnlock>();
+
     [Header("Entorno")]
     [Tooltip("Fondo de la jornada (GameScene) en esta parada: un prefab como FondoCicloDia, con " +
              "DayCycleBackground en la raíz. Vacío = sigue el de la parada anterior; si ninguna " +
@@ -56,6 +60,23 @@ public class LocationSO : ItemDataSO
                 names.Add(unlockedUpgrades[i].DisplayName);
         }
 
+        for (int i = 0; i < unlockedUpgradeLevels.Count; i++)
+        {
+            UpgradeLevelUnlock entry = unlockedUpgradeLevels[i];
+            if (entry.upgrade != null)
+                names.Add(Loc.Format("shop.cell.upgrade_level", entry.upgrade.DisplayName, entry.fromLevel));
+        }
+
         return string.Join(", ", names);
     }
+}
+
+/// <summary>Niveles de una mejora que una parada habilita (<see cref="LocationSO.unlockedUpgradeLevels"/>).</summary>
+[System.Serializable]
+public struct UpgradeLevelUnlock
+{
+    public UpgradeSO upgrade;
+
+    [Tooltip("Primer nivel que se habilita en esta parada: 2 = los niveles 2 en adelante.")]
+    [Min(2)] public int fromLevel;
 }

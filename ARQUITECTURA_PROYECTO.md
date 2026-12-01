@@ -2,6 +2,11 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-01** (rama `TicketCarne`) — **radio por niveles y mejoras con requisitos**.
+> `UpgradeSO` suma `requiredUpgrade` + `requiredUpgradeLevels` (nivel de otra mejora que pide cada nivel) y `LocationSO`
+> suma `unlockedUpgradeLevels` (niveles de una mejora que se habilitan recién en esa parada). Radio: 2 niveles (+10% / +20%
+> de paciencia), Nv 1 pide Mesa extra Nv 1 y Nv 2 pide Mesa extra Nv 3. Mesa extra y Radio pasan a Cafayate; sus niveles
+> 2+ se compran desde Bariloche. Cartel nuevo "REQUIERE / MESA EXTRA NV N". Sección 3.7 (*Ruta de paradas*, `UpgradeSO`).
 > Última actualización parcial: **2026-11-25** (rama `development`) — **HUD y choripán del artista**. Reemplazan a los
 > placeholders con el mismo nombre (los viejos, y los `.aseprite` del choripán, pasaron a `_SinUso/Sprites/`): `UI/HUD/HUD
 > Placa.png` (68x19, separador en la columna 23) e íconos `HUD Icono Dia` (16x13), `Dinero` (19x20), `Clientes` (16x15) y
@@ -1781,11 +1786,13 @@ abajo); hoy ninguna tiene uno asignado. Nombres, precios y repartos son placehol
 ```csharp
 // LocationSO : ItemDataSO — una parada. basePrice = su precio (pasa por tarjeta, carrito y mínimos como cualquier item)
 Sprite icon;  List<MeatCutSO> unlockedCuts;  List<ProductVariantSO> unlockedVariants;  List<UpgradeSO> unlockedUpgrades;
-string DescribeUnlocks()                       // "Vacío, Radio": cortes + mejoras, para la tarjeta
+List<UpgradeLevelUnlock> unlockedUpgradeLevels;   // { UpgradeSO upgrade; int fromLevel } — niveles >= fromLevel se compran desde acá
+string DescribeUnlocks()                       // "Vacío, Mesa extra, Radio" / "Mesa extra Nv 2": cortes + mejoras + niveles, para la tarjeta
 
 // LocationRouteSO — la ruta de UN modo de juego. stops[0] es la inicial (no se cobra)
 int Count;  LocationSO GetStop(int);  int IndexOf(LocationSO);
 LocationSO FindStopUnlocking(MeatCutSO | UpgradeSO)   // para el "Se desbloquea en X" de la tienda
+LocationSO FindStopUnlockingLevel(UpgradeSO, int level) // entrada de unlockedUpgradeLevels con el fromLevel más alto <= level; null = sin freno
 void ApplyUnlocks(int reachedIndex)                   // isUnlocked = (índice de su parada <= reachedIndex). Idempotente
 
 // LocationProgression — static, sin estado propio (el índice vive en CoalConsumptionTracker.LocationIndex)
@@ -1802,7 +1809,7 @@ void ApplyUnlocks(catalog);  bool TryAdvanceTo(catalog, location)   // no cobra:
 | Pestaña propia | `ShopTabType.Route` ("4. Ruta", entre Mejoras y Toppings). El enum la tiene **al final** (los botones lo serializan como int); el orden en pantalla y el de "Siguiente" los da `ShopTabs` (`OrderOf`, `Next`). El botón **no está en el prefab**: `ShopBreadcrumbUI.EnsureRouteTab` clona el de Mejoras en `Awake` y reparte las 5 pestañas en el mismo ancho. Solo aparece si `ShopSystem.HasRouteTab` |
 | Compra | La pestaña lista **toda la ruta** (`GetItemsForTab(Route)`), una tarjeta por parada. `IsPurchasable` = es la próxima; cantidad máxima 1; al pagar el carrito `Deliver` → `TryAdvanceTo` → `OnCatalogChanged` → `ShopGridUI.RebuildAll` |
 | Riesgo | Una parada se puede comprar aunque deje los mínimos del próximo día fuera de alcance (`CanAddToCart` no la frena). `StopRisksRun` pinta el aviso rojo en la tarjeta; `CartRisksRun` hace que "Comprar carrito" pida un segundo click (`shop.next.buy_cart_risk` → `shop.next.risk_confirm`). Si se paga, `RunDefeatScreen` escucha `OnPurchaseResult` y muestra la derrota por recursos ahí mismo |
-| Tarjeta | `ShopItemCellUI`: nombre `shop.cell.stop_name` ("Parada: X"), descripción `shop.cell.stop_unlocks` ("Desbloquea: …"). Parada ya alcanzada (`ShopSystem.IsStopOwned`): sin velo ni precio, stock "ESTÁS ACÁ" / "YA PASASTE" y botón "Ya es tuya". La próxima: "PARADA 2/4" y Agregar. Las de más adelante: velo + cartel "PRIMERO: X". Los cortes y mejoras bloqueados por la ruta llevan el cartel `shop.cell.locked_until` ("SE DESBLOQUEA EN X") **encima del velo**: es un TMP que la celda crea sola clonando el nombre (`ShowLockedLabel`) |
+| Tarjeta | `ShopItemCellUI`: nombre `shop.cell.stop_name` ("Parada: X"), descripción `shop.cell.stop_unlocks` ("Desbloquea: …"). Parada ya alcanzada (`ShopSystem.IsStopOwned`): sin velo ni precio, stock "ESTÁS ACÁ" / "YA PASASTE" y botón "Ya es tuya". La próxima: "PARADA 2/4" y Agregar. Las de más adelante: velo + cartel "PRIMERO: X". Los cortes y mejoras bloqueados por la ruta (o el próximo nivel de una mejora, `ShopSystem.GetStopLockingNextLevel`) llevan el cartel `shop.cell.locked_until` ("SE DESBLOQUEA EN X"); una mejora frenada por otra (`UpgradeSO.MeetsNextLevelRequirement`), `shop.cell.upgrade_needs` + `shop.cell.upgrade_level` ("REQUIERE / MESA EXTRA NV 1"). Van **encima del velo**: es un TMP que la celda crea sola clonando el nombre (`ShowLockedLabel`) |
 | Editor | `UpgradeStateResetter` devuelve los `isUnlocked` de cada ruta a "solo la parada inicial" al salir de Play, para que los assets en disco no cambien por jugar |
 | Simuladores | No modelan la decisión de comprar paradas: suponen una cada 2 noches (`NightsPerStop`) |
 
@@ -1814,9 +1821,13 @@ reponer y cumplir los mínimos (la fila *Simuladores* de arriba describe el supu
 | Parada | Precio | Cortes | Mejoras |
 |---|---|---|---|
 | 1 · La Quiaca (inicial) | — | Chorizo, Tira de asado | Frasco de propinas |
-| 2 · Cafayate | `$1800` | Vacío | Radio |
+| 2 · Cafayate | `$1800` | Vacío | Mesa extra (Nv 1), Radio (Nv 1, pide Mesa extra Nv 1) |
 | 3 · Malargüe | `$3000` | Costillita de cerdo | Carbón de quebracho |
-| 4 · Bariloche | `$5000` | — (falta un corte balanceado) | Mesa extra |
+| 4 · Bariloche | `$5000` | — (falta un corte balanceado) | Mesa extra Nv 2-3, Radio Nv 2 (pide Mesa extra Nv 3) — vía `unlockedUpgradeLevels` |
+
+> ⚠️ Los números de arriba (llegadas por noche) son de antes de mover Mesa extra y Radio a Cafayate: volver a pasar el
+> simulador. `ResourceBalanceSimulator` ya respeta `unlockedUpgradeLevels` y `requiredUpgrade` (aunque puede comprar
+> el requisito y la mejora en la misma tienda; el juego real no, ver `UpgradeSO`).
 
 ##### Entorno por parada — `Progression/LocationEnvironment.cs` · **static**
 
@@ -1866,6 +1877,8 @@ diseño: se pueden cambiar todos.
 | Traducir el nombre | Por defecto no se traduce (sale `Item Name` tal cual). Para traducirlo, cargar una clave en `Name Key` y agregarla a `Resources/Localization/Items.csv` |
 | Cambiar el precio | Campo **`Base Price`** de la parada. El de la primera no se usa (es la inicial, no se compra) |
 | Cambiar qué desbloquea | Listas `Unlocked Cuts`, `Unlocked Variants` y `Unlocked Upgrades` de la parada. Las variantes (plato / sándwich) conviene ponerlas junto con su corte |
+| Que los niveles altos de una mejora lleguen después | La mejora va en `Unlocked Upgrades` de una parada (habilita el Nv 1) y en `Unlocked Upgrade Levels` de otra más adelante, con `From Level` = primer nivel que se habilita ahí. Es la excepción a "no repetir mejoras": son listas distintas |
+| Que una mejora pida otra | En el asset de la mejora: `Required Upgrade` + `Required Upgrade Levels` (elemento 0 = lo que pide el Nv 1, elemento 1 = el Nv 2…; 0 = nada) |
 | Cambiar el orden, agregar o sacar paradas | Lista `Stops` de `RutaModoRapido.asset`. El orden de la lista **es** el orden de la ruta; la primera es donde se arranca. Para una parada nueva: *Create → Asado → Progresión → Parada* y sumarla a la lista. La tienda muestra una tarjeta por parada, cuatro por fila |
 | Ponerle un fondo propio | Campos `Background Prefab` / `Shop Background Prefab` (ver *Entorno por parada*) |
 | Otra ruta para otro modo de juego | *Create → Asado → Progresión → Ruta*, con las mismas paradas u otras, y asignarla en `FoodCatalog.asset` → `Location Route` |
@@ -1898,8 +1911,11 @@ CoalSO targetCoal;  float upgradedMaxBurnTime;               // efecto CoalBurnT
 int customersPerLevel = 1;                                   // efecto MaxSimultaneousCustomers
 float tipBonusPerLevel = 0.5f;                               // efecto TipPercent
 float patienceBonusPerLevel = 0.15f;                         // efecto CustomerPatience
+UpgradeSO requiredUpgrade;  int[] requiredUpgradeLevels;     // [i] = nivel de requiredUpgrade que pide el nivel i+1 (0 = nada)
 
 int   CurrentLevel { get; }  int MaxLevel { get; }  bool IsMaxed { get; }
+int   RequiredUpgradeLevelFor(int level)      // 0 si ese nivel no pide nada
+int   NextLevelRequiredUpgradeLevel { get; }  bool MeetsNextLevelRequirement { get; }   // lee el nivel COMPRADO, no el carrito
 int   MaxSimultaneousCustomersBonus { get; }  // CurrentLevel × customersPerLevel, 0 si no aplica
 float TipMultiplierBonus { get; }             // CurrentLevel × tipBonusPerLevel, 0 si no aplica
 float PatienceMultiplierBonus { get; }       // CurrentLevel × patienceBonusPerLevel, 0 si no aplica
@@ -1924,7 +1940,11 @@ Dos maneras de aplicar el efecto, según a quién le pertenezca la variable:
 | `CoalBurnTimeUpgrade` | `maxBurnTime` del carbón → `200` | `$1200` | 1 |
 | `CustomerCapacityUpgrade` | `+1` cliente simultáneo por nivel | `$2500` / nivel | 3 |
 | `TipUpgrade` | `+25%` de propina por nivel (**aditivo**: ×1.25 / ×1.5 / ×1.75) | `$400` / nivel | 3 |
-| `RadioUpgrade` | `+20%` de paciencia total + activa el GO `Radio` de `GameScene` (una radio que suena de verdad, 3.8 → *Radio*) | `$1500` | 1 |
+| `RadioUpgrade` | `+10%` de paciencia por nivel (+20% en Nv 2) + desde Nv 1 activa el GO `Radio` de `GameScene` (una radio que suena de verdad, 3.8 → *Radio*). Nv 1 pide Mesa extra Nv 1; Nv 2 pide Mesa extra Nv 3 | `$1500` / nivel | 2 |
+
+`ShopSystem.IsPurchasable(UpgradeSO)` = `isUnlocked && !IsMaxed && GetStopLockingNextLevel == null && MeetsNextLevelRequirement`.
+El requisito mira el nivel **ya comprado**: comprar Mesa extra y Radio en el mismo carrito no se puede (la radio se
+habilita en la tienda siguiente).
 
 ⚠️ `currentLevel` se serializa en el asset: **si se compra en el Editor, queda comprado**.
 `Scripts/Editor/UpgradeStateResetter.cs` lo limpia solo al salir del Play Mode (ver abajo).

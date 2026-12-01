@@ -55,6 +55,15 @@ public class UpgradeSO : ItemDataSO
     [Tooltip("Fraccion extra de paciencia que suma cada nivel comprado. 0.15 = +15% por nivel (aditivo).")]
     [Min(0f)] public float patienceBonusPerLevel = 0.15f;
 
+    [Header("Requisito: otra mejora")]
+    [Tooltip("Mejora que hay que tener para comprar niveles de esta. Vacío = sin requisito. " +
+             "El freno por parada de cada nivel va en la ruta (LocationSO.unlockedUpgradeLevels).")]
+    public UpgradeSO requiredUpgrade;
+
+    [Tooltip("Nivel de Required Upgrade que pide cada nivel: elemento 0 = para comprar el nivel 1, " +
+             "elemento 1 = el nivel 2… Sin elemento o 0 = ese nivel no pide nada.")]
+    public int[] requiredUpgradeLevels = new int[0];
+
     /// <summary>Niveles comprados, saneado contra maxLevel.</summary>
     public int CurrentLevel => Mathf.Clamp(currentLevel, 0, MaxLevel);
 
@@ -87,6 +96,23 @@ public class UpgradeSO : ItemDataSO
         effectType == UpgradeEffectType.CustomerPatience
             ? CurrentLevel * Mathf.Max(0f, patienceBonusPerLevel)
             : 0f;
+
+    /// <summary>Nivel de <see cref="requiredUpgrade"/> que pide comprar ese nivel (1 = el primero); 0 si no pide nada.</summary>
+    public int RequiredUpgradeLevelFor(int level)
+    {
+        int index = level - 1;
+        if (requiredUpgrade == null || requiredUpgradeLevels == null ||
+            index < 0 || index >= requiredUpgradeLevels.Length) return 0;
+
+        return Mathf.Max(0, requiredUpgradeLevels[index]);
+    }
+
+    /// <summary>Nivel de <see cref="requiredUpgrade"/> que pide el próximo nivel; 0 si no pide nada o ya está al máximo.</summary>
+    public int NextLevelRequiredUpgradeLevel => IsMaxed ? 0 : RequiredUpgradeLevelFor(CurrentLevel + 1);
+
+    /// <summary>True si el próximo nivel no pide otra mejora o ya se tiene el nivel que pide.</summary>
+    public bool MeetsNextLevelRequirement =>
+        requiredUpgrade == null || requiredUpgrade.CurrentLevel >= NextLevelRequiredUpgradeLevel;
 
     /// <summary>Sube un nivel y aplica el efecto. Devuelve false si ya estaba al maximo.</summary>
     public bool Purchase()
@@ -121,5 +147,6 @@ public class UpgradeSO : ItemDataSO
         currentLevel = Mathf.Clamp(currentLevel, 0, maxLevel);
         tipBonusPerLevel = Mathf.Max(0f, tipBonusPerLevel);
         patienceBonusPerLevel = Mathf.Max(0f, patienceBonusPerLevel);
+        if (requiredUpgrade == this) requiredUpgrade = null;
     }
 }

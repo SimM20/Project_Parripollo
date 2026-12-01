@@ -46,6 +46,33 @@ public class LocationRouteSO : ScriptableObject
     }
 
     /// <summary>
+    /// La parada desde la que se compra ese nivel de la mejora (la entrada de
+    /// <see cref="LocationSO.unlockedUpgradeLevels"/> con el From Level más alto que no lo supere),
+    /// o null si ninguna parada limita ese nivel.
+    /// </summary>
+    public LocationSO FindStopUnlockingLevel(UpgradeSO upgrade, int level)
+    {
+        LocationSO found = null;
+        int bestFrom = 0;
+        for (int i = 0; i < stops.Count; i++)
+        {
+            LocationSO stop = stops[i];
+            if (stop == null) continue;
+
+            for (int j = 0; j < stop.unlockedUpgradeLevels.Count; j++)
+            {
+                UpgradeLevelUnlock entry = stop.unlockedUpgradeLevels[j];
+                if (entry.upgrade == upgrade && entry.fromLevel <= level && entry.fromLevel > bestFrom)
+                {
+                    found = stop;
+                    bestFrom = entry.fromLevel;
+                }
+            }
+        }
+        return found;
+    }
+
+    /// <summary>
     /// Fondo que corresponde a la parada alcanzada: el suyo o, si no tiene, el de la parada
     /// anterior más cercana que sí tenga (una parada sin fondo propio hereda el paisaje).
     /// Null si ninguna tiene: la escena se queda con su fondo.

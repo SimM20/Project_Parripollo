@@ -19,6 +19,8 @@ shop.cell.stop_owned,Ya es tuya,Already yours
 shop.cell.stop_here,ESTÁS ACÁ,YOU ARE HERE
 shop.cell.stop_visited,YA PASASTE,ALREADY VISITED
 shop.cell.stop_needs,Primero comprá,Buy first
+shop.cell.upgrade_needs,Requiere,Requires
+shop.cell.upgrade_level,{0} Nv {1},{0} Lv {1}
 shop.cell.stop_risk,Ojo: te deja sin el mínimo para mañana,Careful: leaves you short of tomorrow's minimum
 # Carrito (ShopCartUI / ShopCartRowUI)
 shop.cart.title,Carrito,Cart

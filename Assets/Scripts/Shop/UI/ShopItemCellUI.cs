@@ -331,11 +331,17 @@ public class ShopItemCellUI : MonoBehaviour
     }
 
     /// <summary>
-    /// "Se desbloquea en X" para un corte o mejora bloqueado por la ruta, o "Primero: X" para una
-    /// parada que todavía no es la próxima; null si no aplica.
+    /// "Se desbloquea en X" para un corte o mejora (o el próximo nivel de una mejora) bloqueado por la
+    /// ruta, "Requiere X Nv N" para una mejora que pide otra, o "Primero: X" para una parada que
+    /// todavía no es la próxima; null si no aplica.
     /// </summary>
     private string ResolveLockedUntil(ItemDataSO item)
     {
+        if (item is UpgradeSO needs && needs.isUnlocked && !needs.IsMaxed &&
+            shop.GetStopLockingNextLevel(needs) == null && !needs.MeetsNextLevelRequirement)
+            return FormatLockedMessage("shop.cell.upgrade_needs", Loc.Format("shop.cell.upgrade_level",
+                needs.requiredUpgrade.DisplayName, needs.NextLevelRequiredUpgradeLevel));
+
         LocationRouteSO route = shop.Catalog != null ? shop.Catalog.LocationRoute : null;
         if (route == null) return null;
 
@@ -347,14 +353,18 @@ public class ShopItemCellUI : MonoBehaviour
 
         LocationSO stop = null;
         if (item is MeatCutSO cut && !cut.isUnlocked) stop = route.FindStopUnlocking(cut);
-        else if (item is UpgradeSO up && !up.isUnlocked) stop = route.FindStopUnlocking(up);
+        else if (item is UpgradeSO up)
+            stop = up.isUnlocked ? shop.GetStopLockingNextLevel(up) : route.FindStopUnlocking(up);
 
         return stop != null ? FormatLockedMessage("shop.cell.locked_until", stop) : null;
     }
 
     /// <summary>Dos renglones: la frase en chico y el nombre de la parada en grande.</summary>
     private static string FormatLockedMessage(string titleKey, LocationSO stop) =>
-        "<size=60%>" + Loc.Get(titleKey).ToUpper() + "</size>\n" + stop.DisplayName.ToUpper();
+        FormatLockedMessage(titleKey, stop.DisplayName);
+
+    private static string FormatLockedMessage(string titleKey, string subject) =>
+        "<size=60%>" + Loc.Get(titleKey).ToUpper() + "</size>\n" + subject.ToUpper();
 
     private string ResolveStock(ItemDataSO item)
     {
