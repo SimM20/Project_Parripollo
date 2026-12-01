@@ -17,6 +17,10 @@
 > `Vacio al plato.asset` ahora tienen `quemado`; `Chinchulin.asset` tiene `cookingSpritesB` (= A) y `Chinchulin al
 > plato.asset` pasó a tener `variantSprite` (hecho) y `cookingSprites`. El chinchulín pasó de `grillSpace` 1x1 (valor
 > por defecto) a **2x2**, igual que la costillita: en una celda (~17x17 px) el dibujo se salía y pisaba a los vecinos.
+> Mismo día, **matambre**: `Food/Cuts/Matambre/Matambre <Estado>.png` (16x22; la spec decía 22x22), 6 estados, mismo
+> tratamiento (viejos a `_SinUso`). `Matambre.asset` tiene `cookingSpritesB` (= A) y `Matambre al plato.asset` pasó a tener
+> `variantSprite` y `cookingSprites`. Su `grillSpace` pasó de 1x1 (valor por defecto) a **2x2**: con 22 px de alto no
+> entraba en una celda (en 2x1 se pisaban entre filas; 1x2 también entraba, se eligió 2x2).
 > Última actualización parcial: **2026-12-01** (rama `TicketCarne`) — **radio por niveles y mejoras con requisitos**.
 > `UpgradeSO` suma `requiredUpgrade` + `requiredUpgradeLevels` (nivel de otra mejora que pide cada nivel) y `LocationSO`
 > suma `unlockedUpgradeLevels` (niveles de una mejora que se habilitan recién en esa parada). Radio: 2 niveles (+10% / +20%

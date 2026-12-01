@@ -13,6 +13,14 @@ MonoBehaviour:
   m_Name: Matambre al plato
   m_EditorClassIdentifier: 
   displayName: Matambre al plato
+  variantSprite: {fileID: 21300000, guid: c0175d33e51f4dae98f9606bc626b34d, type: 3}
+  cookingSprites:
+    crudo: {fileID: 21300000, guid: cea349244c614771b31fd8ad263e2150, type: 3}
+    jugoso: {fileID: 21300000, guid: a5ab5a7c32f9448d9bd33d1f801bf9fa, type: 3}
+    hecho: {fileID: 21300000, guid: c0175d33e51f4dae98f9606bc626b34d, type: 3}
+    muyHecho: {fileID: 21300000, guid: 73e1aabed5fe49bcb240464dd2e6f3a8, type: 3}
+    pasado: {fileID: 21300000, guid: 0a970eb1f55245f381d425c5e684ac27, type: 3}
+    quemado: {fileID: 21300000, guid: 7c8f9f615e354c44acb7871a9fd1f5db, type: 3}
   cut: {fileID: 11400000, guid: 8b8f10511e0bbdd428c59c72eac942b7, type: 2}
   bread: {fileID: 0}
   sellPrice: 100
