@@ -420,7 +420,10 @@ Assets/Scripts/
 ```
 Assets/
 ├── Art/
-│   ├── Fonts/          Bungee, Nunito, ParripolloPixel (+ sus SDF de TextMesh Pro)
+│   ├── Fonts/          Bungee, Nunito, ParripolloPixel (+ sus SDF de TextMesh Pro). El `.ttf` no trae `$`: el glifo
+│   │                   (S + barra de 1 unidad) se dibujó a mano en el atlas de `ParripolloPixel SDF` (2026-12-03,
+│   │                   índice 66). ⚠️ "Update Atlas" / regenerar el SDF desde el TTF lo borra: volver a agregarlo
+│   │                   después. `ParripolloPixel SDF Sombra.mat` = mismo atlas con underlay
 │   ├── Materials/      Materiales de VFX, humo, distorsión de calor y fondo de la tienda
 │   ├── Shaders/        Distorsión de calor (URP 2D) y dither de la tienda
 │   ├── Textures/       Ruido de calor; VFX/ texturas de humo
@@ -2246,7 +2249,8 @@ pantalla de derrota es `DaysPlayed`.
 | Gate de "arrancar el día" | `ShopNextButtonUI`: en el tab `Toppings` pide `MeetsMinimums`. Ahora escucha además `OnMoneyChanged` / `OnInventoryChanged` y usa `SceneManagementUtils.LoadSceneByName` |
 | Estado visual en tienda | `ShopRequirementsUI` en `ShopCanvas.prefab/.../ShopContent/Requirements` (abajo a la izquierda, 924×160, termina a 194 del borde = donde termina la grilla). Desde 2026-10-31 son **5 carteles** `Panel_Ruta_Noche` (`Sliced`, `pixelsPerUnitMultiplier = 2`, el marco del "Hoy vinieron") colgados de `Panel` (contenedor sin imagen; `ShopRequirementsUI.Panel` lo sigue devolviendo): arriba, alto 50, `TitlePlate` ("PARA ARRANCAR MAÑANA", `LocalizedText`) y `StreakPlate` (`"NOCHES SEGUIDAS CON STRIKES: N / M"`, `strikeStreakRoot`: se prende entero **solo con racha > 0** y es lo que devuelve `StreakLine`); abajo, alto 100, `MeatCard` y `CoalCard` (etiqueta `shop.req.*.label` por `LocalizedText` + número `shop.req.amount` `"{0} / {1}"`) y `StatusCard` (etiqueta `deficitLabelText`: `shop.req.status` "ESTADO" o `shop.req.missing` "FALTA COMPRAR"; valor "LISTO PARA ARRANCAR" o la lista de faltantes). Verde/rojo según se cumpla. Fuente ParripolloPixel |
 | Pantalla de derrota | `EndScene/RunDefeatCanvas` (order **30**, sobre `StrikeEndPopupCanvas` 20 y `ShopCanvas` 10) + `RunDefeatScreen`. Clon del popup de strikes: hijo `Popup` inactivo con fondo opaco `raycastTarget` |
-| Botones | *Menú principal* → `ReturnToMainMenu()` · *Reintentar* → `SceneManagementUtils.RestartRun(catalog)` |
+| Arte (desde 2026-12-03) | "Cartel clausurado": `Panel` 1120×840 con `Art/Sprites/UI/Menus/Panel_Ruta_Clausurado.png` (el `Panel_Ruta` de Opciones sucio: óxido, barro, chorreado, perdigonazos; **Simple**, no 9-slice, porque la mugre no se puede estirar) y `Faja` encima (`Faja_Clausurado.png`, rotada −38°, `Shadow`, texto TMP `defeat.closed`). Todo en `ParripolloPixel SDF` en mayúsculas (`FontStyles.UpperCase`: en minúscula la fuente dibuja versalitas) con el material `Art/Fonts/ParripolloPixel SDF Sombra.mat` (underlay). Las cajas de texto miden ~1,7× la fuente: el autosize de TMP achica si la línea no entra en alto. Sprites generados por script a partir de la paleta de `Panel_Ruta` (pixel de arte = 4 px) |
+| Botones | *Menú principal* → `ReturnToMainMenu()` · *Reintentar* → `SceneManagementUtils.RestartRun(catalog)`. `Boton_Ruta` Sliced 460×100 + `RetroMenuButton` (como la pausa; *Reintentar* con `selectOnEnable`). Sin `MenuButtonHover`: los dos tocan la escala |
 | Reset de run | `RunStateReset`: snapshot de `CoalSO.maxBurnTime` (lo toma `ShopSystem.Start`, primera llamada gana) y vuelta de `UpgradeSO.currentLevel` a 0. Los `isUnlocked` (cortes, variantes, mejoras) se corrigen solos: la ruta vuelve a la parada inicial con el tracker nuevo |
 | QA | `StrikeSystem` → *QA/Sumar noche cerrada por strikes*, *QA/Reiniciar racha de noches*. `RunDefeatScreen` → *QA/Forzar derrota por recursos*, *QA/Forzar derrota por racha de strikes* |
 

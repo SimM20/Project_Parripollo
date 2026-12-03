@@ -52,10 +52,9 @@ public class RunDefeatScreen : MonoBehaviour
     {
         if (root == null) root = gameObject;
 
-        // Presentación: la ventana entra con un pop y los botones responden como los del resto de los menús.
+        // Presentación: la ventana entra con un pop. Los botones traen RetroMenuButton en la escena
+        // (cartel de ruta, igual que pausa y menú principal); no sumar MenuButtonHover: los dos tocan la escala.
         UIPopIn.Ensure(root.transform.Find("Panel"));
-        MenuButtonHover.Ensure(mainMenuButton);
-        MenuButtonHover.Ensure(retryButton);
 
         if (mainMenuButton != null) mainMenuButton.onClick.AddListener(GoToMainMenu);
         if (retryButton != null) retryButton.onClick.AddListener(RestartRun);
