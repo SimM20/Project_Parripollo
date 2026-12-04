@@ -2,6 +2,12 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-04** (rama `development`) — **tienda ordenada por parada**. En las pestañas
+> Carnes y Mejoras, `ShopSystem.GetItemsForTab` ordena por la parada que desbloquea cada cosa (`SortByUnlockStop`) y,
+> dentro de una parada, por su posición en `unlockedCuts` / `unlockedUpgrades`; lo que ninguna parada menciona va
+> primero, en el orden del catálogo. Así lo comprable queda antes que lo bloqueado sin depender del orden de
+> `FoodCatalog.allCuts` / `allUpgrades` (que no se tocó). Hoy: Chorizo, Tira, Vacío, Paty, Costillita, Chinchulín,
+> Pata de pollo, Matambre; Frasco de propinas, Mesa extra, Radio, Carbón de quebracho.
 > Última actualización parcial: **2026-12-04** (rama `development`) — **cortes nuevos en la ruta y "Pata de pollo"**.
 > Paty (+ `Hamburguesa de paty`) se desbloquea en **Cafayate**, Chinchulín (+ `al plato`) en **Malargüe**, Pata de pollo
 > (+ `al plato`) y Matambre (+ `al plato`) en **Bariloche**: solo datos en `unlockedCuts` /

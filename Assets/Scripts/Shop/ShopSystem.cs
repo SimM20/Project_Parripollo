@@ -124,7 +124,58 @@ public class ShopSystem : MonoBehaviour
                 break;
         }
 
+        if (tab == ShopTabType.Meat || tab == ShopTabType.Upgrades)
+            SortByUnlockStop(list);
+
         return list;
+    }
+
+    /// <summary>
+    /// Ordena cortes y mejoras por la parada que los desbloquea, así lo que ya se puede comprar
+    /// queda antes que lo bloqueado. Dentro de una parada sigue el orden de su lista
+    /// (<see cref="LocationSO.unlockedCuts"/> / <see cref="LocationSO.unlockedUpgrades"/>). Lo que
+    /// ninguna parada menciona va al principio, en el orden del catálogo.
+    /// </summary>
+    private void SortByUnlockStop(List<ItemDataSO> list)
+    {
+        LocationRouteSO route = catalog != null ? catalog.LocationRoute : null;
+        if (route == null || list.Count < 2) return;
+
+        const int PerStop = 1000;
+        var keys = new int[list.Count];
+        for (int i = 0; i < list.Count; i++)
+        {
+            LocationSO stop = null;
+            int position = -1;
+            if (list[i] is MeatCutSO cut)
+            {
+                stop = route.FindStopUnlocking(cut);
+                if (stop != null) position = stop.unlockedCuts.IndexOf(cut);
+            }
+            else if (list[i] is UpgradeSO upgrade)
+            {
+                stop = route.FindStopUnlocking(upgrade);
+                if (stop != null) position = stop.unlockedUpgrades.IndexOf(upgrade);
+            }
+
+            keys[i] = stop != null ? Mathf.Max(0, route.IndexOf(stop)) * PerStop + position + 1 : 0;
+        }
+
+        // Inserción: estable y las listas son cortas.
+        for (int i = 1; i < list.Count; i++)
+        {
+            ItemDataSO item = list[i];
+            int key = keys[i];
+            int j = i - 1;
+            while (j >= 0 && keys[j] > key)
+            {
+                list[j + 1] = list[j];
+                keys[j + 1] = keys[j];
+                j--;
+            }
+            list[j + 1] = item;
+            keys[j + 1] = key;
+        }
     }
 
     /// <summary>Hay una ruta con algo para comprar: la tienda muestra la pestaña de la ruta.</summary>
