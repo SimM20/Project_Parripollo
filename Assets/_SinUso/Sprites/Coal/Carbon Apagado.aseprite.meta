@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: aea78489546b85445aa7f3d4f7e83189
+guid: 7cd56ab679557754dabef2bf6392e580
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -156,7 +156,7 @@ ScriptedImporter:
     layerType: 0
     blendMode: 0
     cells:
-    - name: Carbon Ceniza
+    - name: Carbon Apagado
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:

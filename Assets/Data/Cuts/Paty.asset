@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Paty
   nameKey: 
-  basePrice: 0
+  basePrice: 60
   category: 0
   _visualOffset: {x: 0, y: 0, z: 0}
   meatSpriteA: {fileID: 21300000, guid: bca4c17648151b343adecd0852585853, type: 3}
@@ -33,12 +33,12 @@ MonoBehaviour:
     muyHecho: {fileID: 21300000, guid: 97ee150ec73de2244952f005a748d92d, type: 3}
     pasado: {fileID: 21300000, guid: f9e00d03b0a3bf042b55d10c940f53f0, type: 3}
     quemado: {fileID: 21300000, guid: f6ed35345dc5e8f498b49e9852a8e840, type: 3}
-  timeHeatA: 0
-  timeHeatB: 0
+  timeHeatA: 50
+  timeHeatB: 38
   heatScale: 0
   grillSpace: {x: 1, y: 1}
   servingMode: 1
   requiredBread: {fileID: 11400000, guid: ad1426bab9d987d409a72bbbe745f760, type: 2}
   isUnlocked: 0
   sellPricePlate: 0
-  sellPriceSandwich: 100
+  sellPriceSandwich: 135

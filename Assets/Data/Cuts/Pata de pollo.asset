@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1405610c36759ba479e08c316fd0cc0e, type: 3}
+  m_Name: Pata de pollo
+  m_EditorClassIdentifier: 
+  itemName: Pata de pollo
+  nameKey: 
+  basePrice: 75
+  category: 0
+  _visualOffset: {x: 0, y: 0, z: 0}
+  meatSpriteA: {fileID: 21300000, guid: 81ba64d3be2a5a1469001cd5184d3eed, type: 3}
+  meatSpriteB: {fileID: 21300000, guid: 81ba64d3be2a5a1469001cd5184d3eed, type: 3}
+  cookingSpritesA:
+    crudo: {fileID: 21300000, guid: 81ba64d3be2a5a1469001cd5184d3eed, type: 3}
+    jugoso: {fileID: 21300000, guid: 7e7b608084811694e8bc9577ddadca6f, type: 3}
+    hecho: {fileID: 21300000, guid: 5585172cb2e822347be7dd579740ecb4, type: 3}
+    muyHecho: {fileID: 21300000, guid: ef29bd45e26745d47bfa873ebabecd01, type: 3}
+    pasado: {fileID: 21300000, guid: fdc22421cdc08554484629404c329dd4, type: 3}
+    quemado: {fileID: 21300000, guid: 9b8f1f014284af84eab9ffdf7f865c91, type: 3}
+  cookingSpritesB:
+    crudo: {fileID: 21300000, guid: 81ba64d3be2a5a1469001cd5184d3eed, type: 3}
+    jugoso: {fileID: 21300000, guid: 7e7b608084811694e8bc9577ddadca6f, type: 3}
+    hecho: {fileID: 21300000, guid: 5585172cb2e822347be7dd579740ecb4, type: 3}
+    muyHecho: {fileID: 21300000, guid: ef29bd45e26745d47bfa873ebabecd01, type: 3}
+    pasado: {fileID: 21300000, guid: fdc22421cdc08554484629404c329dd4, type: 3}
+    quemado: {fileID: 21300000, guid: 9b8f1f014284af84eab9ffdf7f865c91, type: 3}
+  timeHeatA: 60
+  timeHeatB: 45
+  heatScale: 0
+  grillSpace: {x: 1, y: 1}
+  servingMode: 0
+  requiredBread: {fileID: 0}
+  isUnlocked: 0
+  sellPricePlate: 160
+  sellPriceSandwich: 0

@@ -19,9 +19,12 @@ MonoBehaviour:
   icon: {fileID: 0}
   unlockedCuts:
   - {fileID: 11400000, guid: 653773d762bd72547b1d4628df28fa18, type: 2}
+  - {fileID: 11400000, guid: 23bd588946e2334459cbad161c0cc4a1, type: 2}
   unlockedVariants:
   - {fileID: 11400000, guid: 48c5257db93d4344cbc8274d8a7ffa9b, type: 2}
+  - {fileID: 11400000, guid: f6f43bccafed25b4fa5d1fd47b67c97e, type: 2}
   unlockedUpgrades:
   - {fileID: 11400000, guid: f39cb61e368c4cceb8401abd02fd27a8, type: 2}
+  unlockedUpgradeLevels: []
   backgroundPrefab: {fileID: 0}
   shopBackgroundPrefab: {fileID: 0}

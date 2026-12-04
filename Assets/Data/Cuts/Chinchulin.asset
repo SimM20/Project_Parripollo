@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: "Chinchul\xEDn"
   nameKey: 
-  basePrice: 0
+  basePrice: 90
   category: 0
   _visualOffset: {x: 0, y: 0, z: 0}
   meatSpriteA: {fileID: 21300000, guid: baead47cc15e0954ea5c302fc2cf99ee, type: 3}
@@ -33,12 +33,12 @@ MonoBehaviour:
     muyHecho: {fileID: 21300000, guid: cc6a016276b09ca4cb9618db2a51176a, type: 3}
     pasado: {fileID: 21300000, guid: 849dc8bc864631e42a743573e4f9548a, type: 3}
     quemado: {fileID: 21300000, guid: 17453dbd978fe214e85a9850a8e92caa, type: 3}
-  timeHeatA: 0
-  timeHeatB: 0
+  timeHeatA: 170
+  timeHeatB: 130
   heatScale: 0
   grillSpace: {x: 2, y: 2}
   servingMode: 0
   requiredBread: {fileID: 0}
   isUnlocked: 0
-  sellPricePlate: 100
+  sellPricePlate: 190
   sellPriceSandwich: 0

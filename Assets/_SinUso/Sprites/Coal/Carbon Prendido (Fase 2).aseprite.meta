@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f1d81d12e560f384891a5dde81a5b9ad
+guid: 5b3292c529347fb4591c017a8cf7304a
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -156,7 +156,7 @@ ScriptedImporter:
     layerType: 0
     blendMode: 0
     cells:
-    - name: Carbon Prendido (Fase 1)
+    - name: Carbon Prendido (Fase 2)
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:

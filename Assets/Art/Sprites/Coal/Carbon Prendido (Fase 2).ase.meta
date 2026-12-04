@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c8a74e4c3396a13448a8fd0a59f1b022
+guid: c04a47b13958e224e8867dc54e75fc2f
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -124,15 +124,15 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: 'Carbon 1 '
     originalName: 
-    pivot: {x: 0.50617284, y: -0.034090906}
+    pivot: {x: 0.538461, y: -9.142858}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 162
-      height: 176
+      width: 13
+      height: 14
     spriteID: 8e198c0c50b41fa479f58d4b90ee0750
     spriteBone: []
     spriteOutline: []
@@ -156,14 +156,14 @@ ScriptedImporter:
     layerType: 0
     blendMode: 0
     cells:
-    - name: Carbon Prendido (Fase 3)
+    - name: Carbon Prendido (Fase 2)
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 18
-        y: 6
-        width: 162
-        height: 176
+        x: 233
+        y: 128
+        width: 13
+        height: 14
       spriteId: 8e198c0c50b41fa479f58d4b90ee0750
     linkedCells: []
     parentIndex: -1
@@ -183,5 +183,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 200, y: 200}
-  previousTextureSize: {x: 256, y: 256}
+  canvasSize: {x: 480, y: 270}
+  previousTextureSize: {x: 32, y: 32}

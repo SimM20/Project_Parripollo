@@ -2,6 +2,37 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-04** (rama `development`) — **cortes nuevos en la ruta y "Pata de pollo"**.
+> Paty (+ `Hamburguesa de paty`) se desbloquea en **Cafayate**, Chinchulín (+ `al plato`) en **Malargüe**, Pata de pollo
+> (+ `al plato`) y Matambre (+ `al plato`) en **Bariloche**: solo datos en `unlockedCuts` /
+> `unlockedVariants` de cada parada, con el retraso de una jornada de siempre. Esas variantes quedaron en
+> `isUnlocked = 0`, como las deja `UpgradeStateResetter`. La **pechuga pasó a llamarse "Pata de pollo"** (el dibujo
+> del artista es una pata): `Cuts/Pata de pollo.asset` y `Variants/Pata de pollo al plato.asset` (renombrados, mismos
+> GUID) y `MeatTypes.Pata_De_Pollo` (el enum no lo usa nadie). **El matambre tampoco va en sándwich**: `PlatedOnly`, sin pan,
+> `sellPriceSandwich` = 0; `Sandwich de matambre.asset` salió del catálogo y de Bariloche y pasó a
+> `_SinUso/Data/Variants/`. `Hamburguesa de paty` sigue con el placeholder de fuego como `variantSprite`, igual que
+> `Sandwich de vacio`: falta el dibujo del artista.
+> Última actualización parcial: **2026-12-04** (rama `development`) — **carbón y pechuga de pollo del artista**.
+> Recortados del lienzo de 480x270, PPU 25, Point, sin compresión, Full Rect, con su `.ase` al lado. **Carbón**: los 5
+> `Coal/Carbon <Estado>.png` (13x14; la spec decía 15x16) se pisaron en el lugar, así `CoalData.asset` conserva las
+> referencias; los `.aseprite` pasaron a `.ase` con el mismo `.meta` (el ícono de `CoalBurnTimeUpgrade` sigue
+> resolviendo, ahora al dibujo nuevo). Los viejos (200x200, PPU 100) están en `_SinUso/Sprites/Coal/`. `Coal.prefab`
+> (y `CoalVisual.prefab`, sin uso) pasó de escala 0,35 a **1** (1:1 en pantalla); el `BoxCollider2D` pasó de 2x2 a
+> 0,7x0,7, la misma zona de click en mundo. **Pechuga de pollo**: `Food/Cuts/Pollo/Pollo <Estado>.png` (20x20; spec
+> 22x22), 6 estados. `Pechuga de pollo.asset` tiene `meatSprite` y `cookingSprites` A = B; `Pechuga de pollo al
+> plato.asset` tiene `variantSprite` (hecho) y `cookingSprites`. `grillSpace` sigue 1x1, como el paty (22x22).
+> **La pechuga no va en sándwich**: `servingMode` = `PlatedOnly`, sin `requiredBread`, `sellPriceSandwich` = 0;
+> `Sandwich de pechuga de pollo.asset` salió de `FoodCatalog.allVariants` y pasó a `_SinUso/Data/Variants/`.
+> **Balance provisorio de los cortes que estaban en 0** (estimado a mano, todavía no pasado por el
+> simulador). Misma idea que los existentes: escala de calor por celda entre la del chorizo (120) y la del vacío
+> (195), venta ≈ 2× el costo. `timeHeatB` ≈ 0,75 × A.
+>
+> | Corte | Celdas | Servicio | `timeHeatA` / `B` (escala) | Costo | Plato / Sándwich |
+> |---|---|---|---|---|---|
+> | Paty | 1x1 | Solo sándwich (pan de paty) | 50 / 38 (150) | $60 | — / $135 |
+> | Pata de pollo | 1x1 | Solo plato | 60 / 45 (180) | $75 | $160 / — |
+> | Chinchulín | 2x2 | Solo plato | 170 / 130 (510) | $90 | $190 / — |
+> | Matambre | 2x2 | Solo plato | 220 / 165 (660) | $125 | $250 / — |
 > Última actualización parcial: **2026-12-01** (rama `development`) — **lo de una parada nueva llega una jornada
 > después** y **chorizo en la mano sin girar**. Comprar una parada ya no habilita lo suyo en el momento:
 > `CoalConsumptionTracker.UnlockedLocationIndex` va un paso atrás de `LocationIndex` y se pone al día en
@@ -452,7 +483,7 @@ código: si se mueve adentro de una subcarpeta hay que actualizar la ruta del `R
 
 ```
 Assets/Data/
-├── Cuts/            MeatCutSO   — Chinchulin, Chorizo, ChorizoTutorial, Costillita de cerdo, Matambre, Paty, Pechuga de pollo, Tira de asado, Vacio
+├── Cuts/            MeatCutSO   — Chinchulin, Chorizo, ChorizoTutorial, Costillita de cerdo, Matambre, Pata de pollo, Paty, Tira de asado, Vacio
 ├── Breads/          BreadSO     — Pan de paty, Pan flauta
 ├── Sides/           SideSO      — Fritas, Ensalada verde, Ensalada de papa y huevo
 ├── Toppings/        ToppingSO   — Chimichurri, Salsa criolla
@@ -1842,7 +1873,7 @@ N+2 se piden. El fondo de la parada (`LocationEnvironment`) y los logros siguen 
 | Qué ruta se usa | `FoodCatalogSO.LocationRoute` (`locationRoute`). El modo historia tendrá otra `LocationRouteSO` con las mismas `LocationSO` u otras y sus precios |
 | Parada alcanzada | `CoalConsumptionTracker.LocationIndex`. Se reinicia sola: el tracker se destruye en `RestartRun` y en `ReturnToMainMenu` |
 | Quién aplica los desbloqueos | `ApplyUnlocks` es idempotente y se llama en: `CoalConsumptionTracker.Awake` y `RegisterDayCompleted`, `CustomerSystem.Start` (antes de `GetUnlockedOrderCuts`), `ShopSystem.Start` y `TryAdvanceTo` (este último ya no cambia nada: la parada recién comprada queda pendiente) |
-| Qué queda afuera | Lo que **no figura en ninguna parada** no se toca: conserva el `isUnlocked` de su asset (Paty, Chinchulín, Pechuga, Matambre siguen bloqueados a mano) |
+| Qué queda afuera | Lo que **no figura en ninguna parada** no se toca: conserva el `isUnlocked` de su asset. Desde 2026-12-04 todos los cortes de juego están en alguna parada |
 | Pestaña propia | `ShopTabType.Route` ("4. Ruta", entre Mejoras y Toppings). El enum la tiene **al final** (los botones lo serializan como int); el orden en pantalla y el de "Siguiente" los da `ShopTabs` (`OrderOf`, `Next`). El botón **no está en el prefab**: `ShopBreadcrumbUI.EnsureRouteTab` clona el de Mejoras en `Awake` y reparte las 5 pestañas en el mismo ancho. Solo aparece si `ShopSystem.HasRouteTab` |
 | Compra | La pestaña lista **toda la ruta** (`GetItemsForTab(Route)`), una tarjeta por parada. `IsPurchasable` = es la próxima; cantidad máxima 1; al pagar el carrito `Deliver` → `TryAdvanceTo` → `OnCatalogChanged` → `ShopGridUI.RebuildAll` |
 | Riesgo | Una parada se puede comprar aunque deje los mínimos del próximo día fuera de alcance (`CanAddToCart` no la frena). `StopRisksRun` pinta el aviso rojo en la tarjeta; `CartRisksRun` hace que "Comprar carrito" pida un segundo click (`shop.next.buy_cart_risk` → `shop.next.risk_confirm`). Si se paga, `RunDefeatScreen` escucha `OnPurchaseResult` y muestra la derrota por recursos ahí mismo |
@@ -1858,9 +1889,9 @@ reponer y cumplir los mínimos (la fila *Simuladores* de arriba describe el supu
 | Parada | Precio | Cortes | Mejoras |
 |---|---|---|---|
 | 1 · La Quiaca (inicial) | — | Chorizo, Tira de asado | Frasco de propinas |
-| 2 · Cafayate | `$1800` | Vacío | Mesa extra (Nv 1), Radio (Nv 1, pide Mesa extra Nv 1) |
-| 3 · Malargüe | `$3000` | Costillita de cerdo | Carbón de quebracho |
-| 4 · Bariloche | `$5000` | — (falta un corte balanceado) | Mesa extra Nv 2-3, Radio Nv 2 (pide Mesa extra Nv 3) — vía `unlockedUpgradeLevels` |
+| 2 · Cafayate | `$1800` | Vacío, Paty | Mesa extra (Nv 1), Radio (Nv 1, pide Mesa extra Nv 1) |
+| 3 · Malargüe | `$3000` | Costillita de cerdo, Chinchulín | Carbón de quebracho |
+| 4 · Bariloche | `$5000` | Pata de pollo, Matambre | Mesa extra Nv 2-3, Radio Nv 2 (pide Mesa extra Nv 3) — vía `unlockedUpgradeLevels` |
 
 > ⚠️ Los números de arriba (llegadas por noche) son de antes de mover Mesa extra y Radio a Cafayate: volver a pasar el
 > simulador. `ResourceBalanceSimulator` ya respeta `unlockedUpgradeLevels` y `requiredUpgrade` (aunque puede comprar
@@ -1925,7 +1956,7 @@ Reglas a tener en cuenta:
 - **Todo lo que figura en una parada queda bloqueado hasta llegar a ella.** Un corte o una mejora que tiene que estar
   desde el arranque va en la **primera** parada.
 - **Lo que no figura en ninguna parada no lo maneja la ruta**: queda como diga el `Is Unlocked` de su propio asset.
-  Hoy es el caso de Paty, Chinchulín, Pechuga y Matambre (bloqueados a mano, sin precio cargado).
+  Desde 2026-12-04 todos los cortes (salvo `ChorizoTutorial`) están en alguna parada.
 - **No poner el mismo corte o mejora en dos paradas**: gana la última de la lista y el cartel de la tienda puede
   nombrar la parada equivocada.
 - **No hace falta mantener el `Is Unlocked`** de los cortes, variantes y mejoras de la ruta: el juego lo recalcula
@@ -2259,9 +2290,9 @@ pantalla de derrota es `DaysPlayed`.
 **Sin tope de carbón.** Desde 2026-11-03 el stock de carbón no tiene máximo: antes `CoolerSystem.CoalStorageCap`
 (40) lo recortaba y, como el mínimo es `10 + (N-1)`, desde el día 32 la run quedaba perdida sí o sí.
 
-⚠️ **Varios cortes tienen `basePrice = 0`** (`Paty`, `Chinchulín`, `Pechuga de pollo`, `Matambre`; la
-Costillita ya tiene precio: `$135`). Como el costo de la carne faltante usa el corte comprable más barato, hoy completar el mínimo de
-carne sale **$0** y la derrota económica depende solo del carbón. Es un tema de datos, no de código.
+Desde 2026-12-04 **todos los cortes tienen `basePrice`** (`Paty` $60, `Pata de pollo` $75, `Chinchulín` $90 y
+`Matambre` $125 son provisorios, ver la entrada de esa fecha arriba). Antes estaban en 0 y, como el costo de la carne
+faltante usa el corte comprable más barato, completar el mínimo de carne podía salir **$0** si alguno se desbloqueaba.
 
 ---
 
@@ -3091,7 +3122,7 @@ SceneManagementUtils.ReturnToMainMenu()   ← reset total
 | 26 | El feedback de clientes ocupa el slot 4 s (`IsInFeedback`): `MaxSimultaneousCustomers` los cuenta, `SpawnLoop` no spawnea en su lugar hasta que se van, y `OnNightEnded` espera a que termine el último feedback. `IsCustomerActive`, `SetDeliveryDragHover` y `EvaluateDelivery` los excluyen |
 | 35 | **Input: nada de `UnityEngine.Input` ni `OnMouseXXX`.** Todo pasa por `InputManager` (3.1 → *Input*): posición con `InputManager.PointerPosition`, botones con `PrimaryPressed/Held/Released` y `SecondaryPressed`, teclas con `WasPressed(GameAction)`. Un collider del mundo nuevo implementa `OnWorldPointerDown/Drag/Up/Click/Enter/Over/Exit` (mismos contratos que los `OnMouseXXX`); un `OnMouseDown` nuevo **no se dispara con el gamepad** (y con el mouse funcionaría de casualidad, porque *Active Input Handling* está en *Both*). Una acción nueva: agregarla al enum `GameAction` **y** al mapa `Gameplay` del asset con el mismo nombre (si falta, `InputManager` loguea error al arrancar). **Un elemento interactivo nuevo (algo que se agarra, se clickea o donde se suelta) hay que sumarlo a `GamepadNavTargets`** (idle o el `DragKind` que corresponda), o con gamepad no se va a poder seleccionar; los botones de UI entran solos. **Pendientes:** (a) ~~los textos del tutorial nombran teclas~~ resuelto con los tokens `[[Accion]]` (3.11 → `InputPrompts`); quedan los **íconos dibujados** de teclas en algunos paneles (la "Q" de `AbrirInventario2`), que son sprites. Los íconos que dependen del control (carteles e `InputPromptBadge`) ya cambian solos con `InputGlyphSetSO`, pero el arte de joystick (`Sprites/UI/Input/`) es **placeholder**. (b) Menú principal y tienda ya se recorren con los saltos (sus botones son `Selectable`), pero falta adaptarlos: scroll de la grilla de la tienda hasta lo que no se ve, orden de selección pensado y botón B para volver. (c) Cambiar *Active Input Handling* requiere reiniciar el Editor: sin reinicio el Input System no recibe dispositivos nativos |
 | 36 | **Opciones del jugador: todo pasa por `GameSettings`** (3.10). Nadie más escribe `init.cfg`, `Screen.SetResolution`, `QualitySettings.vSyncCount` ni `Application.targetFrameRate`. Una opción nueva: campo en `SettingsData` (+ `Equals` y `Defaults`), clave en `EnsureLoaded`/`Save`/`IsKnownKey`, efecto en `Apply`, y fila en el prefab `OptionsPanel` + su `OptionSelectorUI` en `OptionsMenuPanel`. El idioma se aplica con `Loc.SetLanguage` desde `GameSettings.Apply`; la fila lista los idiomas de las tablas (3.11). El prefab `OptionsPanel` está en `MainMenuScene` y anidado en `PauseCanvas`: los cambios de layout se hacen en el prefab. Una pantalla nueva que lo use y escuche Esc/Pause tiene que respetar `OptionsMenuPanel.AnyOpen` como hace `GameManager` |
-| 34 | **La tienda es un prefab (`Prefabs/UI/ShopCanvas.prefab`) compartido por `EndScene` y `ShopTutorial`.** Editar el prefab, no la instancia: las escenas solo deben pisar la referencia `shop` (más los valores que Unity maneja solo en el `RectTransform` raíz y en el `Handle` del scrollbar). Referencias de escena que apuntan adentro del canvas: `RunDefeatScreen.shopCanvas` (`EndScene`) y `TutorialManager.canvasParent` (`ShopTutorial`). **Chinchulín, Costillita de cerdo, Pechuga de pollo y Matambre no tienen ningún sprite** (ni `meatSprite*` ni `cookingSprites*`) y están desbloqueados: en la tienda salen sin icono (segunda fila de Carnes). Es un tema de datos |
+| 34 | **La tienda es un prefab (`Prefabs/UI/ShopCanvas.prefab`) compartido por `EndScene` y `ShopTutorial`.** Editar el prefab, no la instancia: las escenas solo deben pisar la referencia `shop` (más los valores que Unity maneja solo en el `RectTransform` raíz y en el `Handle` del scrollbar). Referencias de escena que apuntan adentro del canvas: `RunDefeatScreen.shopCanvas` (`EndScene`) y `TutorialManager.canvasParent` (`ShopTutorial`). ~~Chinchulín, Costillita de cerdo, Pechuga de pollo y Matambre no tienen ningún sprite~~: desde 2026-12-04 todos los cortes tienen sus sprites |
 | 37 | **Localización: ningún texto visible en literales** (3.11). En código, `Loc.Get("clave")` / `Loc.Format("clave", args)`; en un texto fijo de escena o prefab, el componente `LocalizedText`. La clave nueva va en la tabla que corresponda de `Resources/Localization/` **con todas las columnas llenas**, y después *Tools/Localización/Validar tablas*. Un texto que puede quedar en pantalla mientras cambia el idioma (la pausa tiene Opciones) o el control escucha `Loc.OnTextsChanged`. Para mostrar un ítem: `DisplayName` / `DisplayDescription` del SO, **nunca** `itemName` / `breadName` / `sideName` / `description`. **Cortes y toppings no se traducen**: no llevan `nameKey`. Para nombrar una tecla o botón: token `[[GameAction]]`, nunca la letra escrita. Cambiar un binding en `GameControls.inputactions` actualiza los textos solo; un control físico nuevo necesita su fila `input.*`. `ShopRoot` (tienda 2D deshabilitada, nota 8) y los 6 paneles de tutorial sin uso (`CanvaPanelCoolerInfo`, `DragCarbon`, `DragCarne`, `Panel`, `Pasar a Cooler`, `Volver al Grill`) **no** están traducidos |
 | 38 | **La radio es una emisora que no se corta** (3.8 → *Radio*). La música vive en `RadioStation` (DDOL), no en la `Radio` de la escena: no le pongas un `AudioSource` a la radio ni la pares al apagarla, porque al prenderla tiene que seguir por donde iba. Para cambiar las canciones, el array `songs` del componente `Radio` en `GameScene` (cualquier cantidad, incluso ninguna); temas largos con *Load Type = Streaming*. Una mejora o cartel que necesite saber si suena: `RadioStation.IsOn` |
 | 39 | **Un topping se compra para rellenar el frasco, no se acumula.** `ToppingStock` (DDOL) guarda la salsa que queda en cada frasco (`GetSauceAmount` / `GetFillRatio` / `IsFull` / `SetSauceAmount` / `Refill`). Un topping que todavía no tiene entrada cuenta como **lleno**: es el frasco con el que arranca la run, así que no hace falta stock inicial en escena. Lo que sobra en el frasco **pasa al día siguiente**. `ToppingDraggable` lee el valor en **`Start`** (no en `Awake`: en la primera escena el `Awake` del `ToppingStock` puede correr después) y lo guarda **una vez por vertida**, en `StopPouring` (soltar, cancelar o frasco vacío) y en `SetSauceAmount` (undo). Nunca por frame. `RefillSauce()` sigue sin llamadores. **El tutorial no gasta salsa**: sus frascos llevan `ignoreStock` (tabla de 3.7). Un frasco nuevo en `GameScene` no necesita nada; en `TutorialScene` hay que marcarle `ignoreStock`. Los clientes **siguen pidiendo salsas aunque el frasco esté vacío**: es una decisión de diseño, no un olvido |

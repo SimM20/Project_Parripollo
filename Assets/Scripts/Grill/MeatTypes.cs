@@ -6,7 +6,7 @@ public enum MeatTypes
     Vacio,
     Chinchulin,
     Costilla_De_Cerdo,
-    Pechuga_De_Pollo,
+    Pata_De_Pollo,
     Matambre
 }
 

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Matambre
   nameKey: 
-  basePrice: 0
+  basePrice: 125
   category: 0
   _visualOffset: {x: 0, y: 0, z: 0}
   meatSpriteA: {fileID: 21300000, guid: cea349244c614771b31fd8ad263e2150, type: 3}
@@ -33,12 +33,12 @@ MonoBehaviour:
     muyHecho: {fileID: 21300000, guid: 73e1aabed5fe49bcb240464dd2e6f3a8, type: 3}
     pasado: {fileID: 21300000, guid: 0a970eb1f55245f381d425c5e684ac27, type: 3}
     quemado: {fileID: 21300000, guid: 7c8f9f615e354c44acb7871a9fd1f5db, type: 3}
-  timeHeatA: 0
-  timeHeatB: 0
+  timeHeatA: 220
+  timeHeatB: 165
   heatScale: 0
   grillSpace: {x: 2, y: 2}
-  servingMode: 2
-  requiredBread: {fileID: 11400000, guid: 829722caacc1e9745856c2faeb47f743, type: 2}
+  servingMode: 0
+  requiredBread: {fileID: 0}
   isUnlocked: 0
-  sellPricePlate: 100
-  sellPriceSandwich: 100
+  sellPricePlate: 250
+  sellPriceSandwich: 0

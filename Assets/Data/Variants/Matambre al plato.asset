@@ -24,4 +24,4 @@ MonoBehaviour:
   cut: {fileID: 11400000, guid: 8b8f10511e0bbdd428c59c72eac942b7, type: 2}
   bread: {fileID: 0}
   sellPrice: 100
-  isUnlocked: 1
+  isUnlocked: 0
