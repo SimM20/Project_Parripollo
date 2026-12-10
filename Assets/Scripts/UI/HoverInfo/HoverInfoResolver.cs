@@ -316,21 +316,46 @@ public static class HoverInfoResolver
         Builder.Append(cut != null ? CutName(cut) : Loc.Get("order.no_cut"));
         if (cut != null)
             Builder.Append(" · ").Append(MeatHoverText.GetStateDisplayName(order.GetRequestedState(0)));
-        Builder.Append(" · ").Append(order.IsSandwich
-            ? Loc.Format("order.in_bread", order.bread.DisplayName)
-            : Loc.Get("order.plated"));
-
-        int patience = Mathf.RoundToInt(customer.Patience01 * 100f);
-        Builder.Append("  ·  ").Append(Loc.Format("hover.customer.patience", patience));
+        // "Al plato" solo dice algo si el corte también podría ir en pan: en uno que va siempre al plato
+        // (costillita, tira...) se omite y deja lugar para los extras.
+        if (order.IsSandwich)
+            Builder.Append(" · ").Append(Loc.Format("order.in_bread", order.bread.DisplayName));
+        else if (cut == null || cut.servingMode != ServingMode.PlatedOnly)
+            Builder.Append(" · ").Append(Loc.Get("order.plated"));
         info.Status = Builder.ToString();
+
+        // Los extras van aparte: si la barra no da abasto se achica la letra antes de sacarlos.
+        Builder.Clear();
+        for (int i = 0; i < order.sides.Count; i++)
+            if (order.sides[i] != null)
+                AppendListItem(order.sides[i].DisplayName);
+        info.AddDetail(Builder.ToString());
+
+        Builder.Clear();
+        for (int i = 0; i < order.toppings.Count; i++)
+            if (order.toppings[i] != null)
+                AppendListItem(order.toppings[i].toppingName);
+        info.AddDetail(Builder.ToString());
+
+        // La paciencia ya se ve en la barrita sobre el cliente: es lo primero que se saca.
+        int patience = Mathf.RoundToInt(customer.Patience01 * 100f);
+        info.AddDetail(Loc.Format("hover.customer.patience", patience), minor: true);
         info.Warning = customer.Patience01 < LowPatience;
 
-        info.Add(HintInput.Drag, "hover.customer.deliver");
+        info.Add(HintInput.Drag, "hover.customer.deliver", "hover.customer.deliver.short");
 
         bool outOfStock = cut != null && CoolerSystem.Instance != null && CoolerSystem.Instance.GetCount(cut) <= 0;
         if (outOfStock)
-            info.Add(HintInput.RightClick, "hover.customer.change_order");
+            info.Add(HintInput.RightClick, "hover.customer.change_order", "hover.customer.change_order.short");
         return true;
+    }
+
+    private static void AppendListItem(string name)
+    {
+        if (string.IsNullOrEmpty(name)) return;
+        if (Builder.Length > 0)
+            Builder.Append(", ");
+        Builder.Append(name);
     }
 
     // ── Plato y extras ──────────────────────────────────────────────────────

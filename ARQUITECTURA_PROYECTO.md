@@ -774,7 +774,10 @@ corte: el ticket la muestra aparte con `DayStats.TipsToday`.
 `MeatTransferBuffer.SetPlateMeatTints(List<Color>)`; al salir del cliente `ClearDeliveryPreviewOnPlate` →
 `ClearPlateMeatTints`. Un tinte nuevo corta un flash en curso; un `Clear` con flash en curso no hace nada.
 
-`MissingCut` (`M` / View-Share): busca un sustituto con stock en `foodAvailabilityService.GetAvailableCuts()` y llama
+`MissingCut` (`M` / View-Share): busca un sustituto con `FindSubstituteCut`: primero un corte sin quemar en la
+parrilla (`grillSystem.slots[].currentMeat`), después uno sin quemar en el plato (`buildStationSystem.AssembledCuts`) y
+recién al final stock de heladera (`foodAvailabilityService.GetAvailableCuts()`); hasta 2026-12-10 miraba solo la
+heladera y decía "no hay otros cortes" con carne en la parrilla. Después llama
 `customerSystem.TriggerMissingCutChange(cliente, sustituto)` (cambia el pedido, anula la propina, burbuja de
 feedback amarilla). Sin sustituto, solo avisa.
 

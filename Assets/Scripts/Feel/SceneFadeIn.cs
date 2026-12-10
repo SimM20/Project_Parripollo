@@ -32,6 +32,13 @@ public sealed class SceneFadeIn : MonoBehaviour
     private float outSeconds;
     private Action pendingLoad;
 
+    /// <summary>True mientras la escena actual funde a negro antes de cargar otra.</summary>
+    public static bool IsFadingOut => instance != null && instance.phase == Phase.Out;
+
+    /// <summary>De 0 a 1, cuánto avanzó el fundido de salida en curso (0 si no hay ninguno).</summary>
+    public static float FadeOutProgress =>
+        IsFadingOut ? (instance.pendingLoad == null ? 1f : Mathf.Clamp01(instance.elapsed / instance.outSeconds)) : 0f;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() => instance = null;
 

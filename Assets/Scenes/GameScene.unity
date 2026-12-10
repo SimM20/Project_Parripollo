@@ -6805,9 +6805,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   songs:
-  - {fileID: 8300000, guid: 78b4e2772ed451c4fa3a60d0182aa755, type: 3}
-  - {fileID: 8300000, guid: efd7389611bdab24d99f668b1fee20a7, type: 3}
-  - {fileID: 8300000, guid: 37f6e5bf477d88d4fbab9a1cd2973fea, type: 3}
+  - {fileID: 8300000, guid: eb38b06c51d84a5ba9dbe7d60dad6fd2, type: 3}
+  - {fileID: 8300000, guid: 6f6f25c178ee4de6a7a109c7399c2840, type: 3}
+  - {fileID: 8300000, guid: 19259dc35fec4ce4b5f8c1973e53e181, type: 3}
   volume: 0.5
   fadeDuration: 0.4
   spriteRenderer: {fileID: 702729974}

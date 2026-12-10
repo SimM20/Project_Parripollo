@@ -220,20 +220,7 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("[Plato] Corte faltante informado: " + missingCut.cutName);
 
-        // Buscar un corte sustituto disponible con stock
-        MeatCutSO substituteCut = null;
-        if (foodAvailabilityService != null)
-        {
-            var available = foodAvailabilityService.GetAvailableCuts();
-            for (int i = 0; i < available.Count; i++)
-            {
-                if (available[i] != missingCut)
-                {
-                    substituteCut = available[i];
-                    break;
-                }
-            }
-        }
+        MeatCutSO substituteCut = FindSubstituteCut(missingCut);
 
         if (substituteCut != null)
         {
@@ -249,6 +236,49 @@ public class GameManager : MonoBehaviour
 
         TutorialSignals.Raise(TutorialSignal.MissingCutUsed, cut: missingCut);
         return true;
+    }
+
+    /// <summary>
+    /// Corte que se le puede ofrecer al cliente en lugar de <paramref name="missingCut"/>. Primero lo que
+    /// el jugador ya tiene a mano: carne en la parrilla y después en el plato (sin quemar, que no se
+    /// puede entregar). Recién después, lo que queda en la heladera. Null si no hay nada.
+    /// </summary>
+    private MeatCutSO FindSubstituteCut(MeatCutSO missingCut)
+    {
+        if (grillSystem != null && grillSystem.slots != null)
+        {
+            for (int i = 0; i < grillSystem.slots.Count; i++)
+            {
+                GridSlot slot = grillSystem.slots[i];
+                Meat meat = slot != null ? slot.currentMeat : null;
+                if (meat != null && meat.cut != null && meat.cut != missingCut && !meat.IsAnySideBurned)
+                    return meat.cut;
+            }
+        }
+
+        if (buildStationSystem != null)
+        {
+            var cuts = buildStationSystem.AssembledCuts;
+            var sides = buildStationSystem.AssembledCutSideStates;
+            for (int i = 0; i < cuts.Count; i++)
+            {
+                bool burned = i < sides.Count && sides[i].IsBurned;
+                if (cuts[i] != null && cuts[i] != missingCut && !burned)
+                    return cuts[i];
+            }
+        }
+
+        if (foodAvailabilityService != null)
+        {
+            var available = foodAvailabilityService.GetAvailableCuts();
+            for (int i = 0; i < available.Count; i++)
+            {
+                if (available[i] != missingCut)
+                    return available[i];
+            }
+        }
+
+        return null;
     }
 
     /// <summary>

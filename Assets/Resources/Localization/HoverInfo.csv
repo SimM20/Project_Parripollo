@@ -44,6 +44,8 @@ hover.customer,Cliente,Customer
 hover.customer.patience,Paciencia {0}%,Patience {0}%
 hover.customer.deliver,Entregar con el plato,Serve with the plate
 hover.customer.change_order,Pedir otro corte (sin stock),Ask for another cut (out of stock)
+hover.customer.deliver.short,Entregar,Serve
+hover.customer.change_order.short,Cambiar corte,Change cut
 # Plato y extras
 hover.plate,Plato,Plate
 hover.plate.empty,Vacío: soltá acá la carne cocida,Empty: drop the cooked meat here

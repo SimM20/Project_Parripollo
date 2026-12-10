@@ -36,6 +36,9 @@ public class HoverInfoLayer : MonoBehaviour
              "que quede encima de la barra; si es menor que el padding, se usa el padding.")]
     [SerializeField] private float contentLeftInset = 0f;
     [SerializeField] private float barFontSize = 24f;
+    [Tooltip("Hasta dónde se achica la letra de la barra cuando un texto largo no entra. Con 17 entra el " +
+             "pedido más largo (costillita, ensalada de papa y huevo, dos salsas) aun con dos acciones.")]
+    [SerializeField] private float minBarFontSize = 17f;
     [SerializeField] private float actionFontSize = 21f;
     [SerializeField] private float glyphHeight = 34f;
     [SerializeField] private float glyphTextSpacing = 8f;
@@ -68,6 +71,8 @@ public class HoverInfoLayer : MonoBehaviour
         public TMP_Text keyLabel;
         public TMP_Text text;
     }
+
+    private static readonly System.Text.StringBuilder Builder = new System.Text.StringBuilder(128);
 
     private readonly HoverInfo resolved = new HoverInfo();
     private readonly HoverInfo shown = new HoverInfo();
@@ -248,49 +253,130 @@ public class HoverInfoLayer : MonoBehaviour
 
     private void RebuildBar(bool fade)
     {
-        bool empty = shown.IsEmpty;
+        barText.fontSize = barFontSize;
 
-        if (empty)
+        if (shown.IsEmpty)
         {
             barText.text = showIdleText ? Loc.Get("hover.empty") : string.Empty;
             barText.color = idleColor;
+            FillActions(false);
+            FitTextToActions();
         }
         else
         {
             barText.color = textColor;
-            string status = string.Empty;
-            if (!string.IsNullOrEmpty(shown.Status))
-            {
-                Color baseColor = shown.Warning ? warningColor : statusColor;
-                // La fuente pixel no tiene peso bold: el tramo <b> del estado se resalta con un color
-                // a mitad de camino entre el del estado y el del título.
-                string highlight = ColorUtility.ToHtmlStringRGBA(Color.Lerp(baseColor, textColor, 0.5f));
-                string body = shown.Status.Replace("<b>", $"<b><color=#{highlight}>").Replace("</b>", "</color></b>");
-                status = $"   <color=#{ColorUtility.ToHtmlStringRGBA(baseColor)}>{body}</color>";
-            }
-            barText.text = $"<b>{shown.Title}</b>{status}";
+            FitBarText();
         }
-
-        for (int i = 0; i < entries.Length; i++)
-        {
-            bool used = !empty && i < shown.Actions.Count;
-            entries[i].root.gameObject.SetActive(used);
-            if (used)
-                FillEntry(entries[i], shown.Actions[i]);
-        }
-
-        LayoutRebuilder.ForceRebuildLayoutImmediate(actionsRow);
-
-        // El texto de la izquierda llega hasta las acciones; si no entra, termina en "...".
-        float actionsWidth = empty ? 0f : actionsRow.rect.width;
-        RectTransform textRect = barText.rectTransform;
-        textRect.offsetMax = new Vector2(-(barPadding + (actionsWidth > 0f ? actionsWidth + columnGap : 0f)), 0f);
 
         if (fade)
             barContentGroup.alpha = 0f;
     }
 
-    private void FillEntry(ActionEntry entry, HoverInfo.Action action)
+    /// <summary>
+    /// Elige cómo escribir la barra para que entre lo más posible sin cortar palabras. Va cediendo de a
+    /// un paso y para en el primero que entra:
+    ///  1. todo, con las acciones completas;
+    ///  2. las acciones en su versión corta (el ícono del control ya dice cómo);
+    ///  3. sin los detalles menores (la paciencia, que también está sobre el cliente);
+    ///  4. la letra más chica, hasta <see cref="minBarFontSize"/>.
+    /// Si ni así entra, el texto termina en "...": mejor que sacar un extra sin avisar (el jugador
+    /// creería que el pedido no lo lleva).
+    /// </summary>
+    private void FitBarText()
+    {
+        FillActions(false);
+        float available = FitTextToActions();
+        string text = ComposeBarText(true);
+
+        if (!Fits(text, available, barFontSize) && HasShortActions())
+        {
+            FillActions(true);
+            available = FitTextToActions();
+        }
+
+        if (!Fits(text, available, barFontSize))
+            text = ComposeBarText(false);
+
+        float size = barFontSize;
+        if (!Fits(text, available, size))
+        {
+            // El ancho crece en proporción a la letra: se calcula directo el tamaño que entra.
+            float width = PreferredWidth(text);
+            size = Mathf.Max(minBarFontSize, Mathf.Floor(barFontSize * (available - 2f) / Mathf.Max(1f, width)));
+        }
+
+        barText.fontSize = size;
+        barText.text = text;
+    }
+
+    private bool HasShortActions()
+    {
+        for (int i = 0; i < shown.Actions.Count; i++)
+            if (!string.IsNullOrEmpty(shown.Actions[i].ShortText)) return true;
+        return false;
+    }
+
+    private string ComposeBarText(bool withMinor)
+    {
+        Builder.Clear();
+        if (!string.IsNullOrEmpty(shown.Status))
+            Builder.Append(shown.Status);
+
+        for (int i = 0; i < shown.Details.Count; i++)
+        {
+            HoverInfo.Detail detail = shown.Details[i];
+            if (detail.Minor && !withMinor)
+                continue;
+            if (Builder.Length > 0)
+                Builder.Append(detail.Minor ? "  ·  " : " · ");
+            Builder.Append(detail.Text);
+        }
+
+        if (Builder.Length == 0)
+            return $"<b>{shown.Title}</b>";
+
+        Color baseColor = shown.Warning ? warningColor : statusColor;
+        // La fuente pixel no tiene peso bold: el tramo <b> del estado se resalta con un color
+        // a mitad de camino entre el del estado y el del título.
+        string highlight = ColorUtility.ToHtmlStringRGBA(Color.Lerp(baseColor, textColor, 0.5f));
+        string body = Builder.ToString().Replace("<b>", $"<b><color=#{highlight}>").Replace("</b>", "</color></b>");
+        return $"<b>{shown.Title}</b>   <color=#{ColorUtility.ToHtmlStringRGBA(baseColor)}>{body}</color>";
+    }
+
+    private float PreferredWidth(string text)
+    {
+        barText.fontSize = barFontSize;
+        return barText.GetPreferredValues(text).x;
+    }
+
+    // Medido a la letra normal y escalado: un par de px de margen para que el redondeo no lo corte.
+    private bool Fits(string text, float available, float size) =>
+        PreferredWidth(text) * size / barFontSize <= available - 2f;
+
+    private void FillActions(bool compact)
+    {
+        bool empty = shown.IsEmpty;
+        for (int i = 0; i < entries.Length; i++)
+        {
+            bool used = !empty && i < shown.Actions.Count;
+            entries[i].root.gameObject.SetActive(used);
+            if (used)
+                FillEntry(entries[i], shown.Actions[i], compact);
+        }
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(actionsRow);
+    }
+
+    /// <summary>El texto de la izquierda llega hasta las acciones. Devuelve el ancho que le queda.</summary>
+    private float FitTextToActions()
+    {
+        float actionsWidth = shown.IsEmpty ? 0f : actionsRow.rect.width;
+        RectTransform textRect = barText.rectTransform;
+        textRect.offsetMax = new Vector2(-(barPadding + (actionsWidth > 0f ? actionsWidth + columnGap : 0f)), 0f);
+        return bar.rect.width - textRect.offsetMin.x + textRect.offsetMax.x;
+    }
+
+    private void FillEntry(ActionEntry entry, HoverInfo.Action action, bool compact)
     {
         HintGlyph glyph = glyphs != null ? glyphs.Resolve(action.Prompt) : default;
         bool drawn = glyph.Sprite != null;
@@ -317,7 +403,7 @@ public class HoverInfoLayer : MonoBehaviour
 
         entry.glyphSlot.preferredWidth = width;
         entry.glyphSlot.preferredHeight = glyphHeight;
-        entry.text.text = action.Text;
+        entry.text.text = action.Label(compact);
         entry.text.color = textColor;
     }
 

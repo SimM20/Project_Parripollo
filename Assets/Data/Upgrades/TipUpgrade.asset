@@ -29,3 +29,5 @@ MonoBehaviour:
   customersPerLevel: 1
   tipBonusPerLevel: 0.25
   patienceBonusPerLevel: 0.15
+  requiredUpgrade: {fileID: 0}
+  requiredUpgradeLevels: 
