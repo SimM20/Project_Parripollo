@@ -11,6 +11,20 @@ public class Coal : Item, IWorldPointerOverHandler
 
     [Header("Visual")]
     [SerializeField] private SpriteRenderer spriteRenderer;
+    [Tooltip("Aviso de ceniza (hijo con el shader Ash Alert). Si queda vacío se busca en los hijos.")]
+    [SerializeField] private AshAlert ashAlert;
+
+    [Header("Apagado (paso a ceniza)")]
+    [Tooltip("Saltito del carbón al hacerse ceniza (unidades de mundo). 0 = sin saltito.")]
+    [Min(0f)] [SerializeField] private float ashHop = 0.07f;
+    [Tooltip("Segundos del saltito al hacerse ceniza.")]
+    [Min(0f)] [SerializeField] private float ashHopSeconds = 0.18f;
+    [Tooltip("Hasta cuánto crece la onda gris que se abre al hacerse ceniza (1 = no crece).")]
+    [SerializeField] private float ashEchoScale = 1.9f;
+    [Tooltip("Opacidad inicial de la onda gris.")]
+    [Range(0f, 1f)] [SerializeField] private float ashEchoAlpha = 0.6f;
+    [Tooltip("Segundos de la onda gris.")]
+    [Min(0.01f)] [SerializeField] private float ashEchoSeconds = 0.4f;
 
     [Header("Combustion")]
     [Tooltip("Fallback: solo se usa si coalData es null. El valor real sale de CoalSO.maxBurnTime.")]
@@ -45,6 +59,9 @@ public class Coal : Item, IWorldPointerOverHandler
         ownCollider = GetComponent<Collider2D>();
         if (ownCollider != null)
             baseColliderOffset = ownCollider.offset;
+
+        if (ashAlert == null)
+            ashAlert = GetComponentInChildren<AshAlert>(true);
     }
 
     void OnEnable()
@@ -199,11 +216,37 @@ public class Coal : Item, IWorldPointerOverHandler
 
         currentBurnTime += Time.deltaTime;
 
-        if (currentBurnTime >= MaxBurnTime)
+        bool turnedToAsh = false;
+        if (currentBurnTime >= MaxBurnTime && state != CoalStates.Ceniza)
+        {
             state = CoalStates.Ceniza;
+            turnedToAsh = true;
+        }
 
         // Encendido muestra Fase 1 → 2 → 3 según el tiempo quemado (solo visual).
         spriteRenderer.sprite = coalData.GetSpriteForBurn(state, currentBurnTime);
+
+        if (turnedToAsh)
+            PlayTurnedToAsh();
+    }
+
+    /// <summary>
+    /// Feedback del apagado, para que no pase desapercibido: saltito, onda gris que se abre y el
+    /// destello del aviso de ceniza (que después queda latiendo, ver <see cref="AshAlert"/>).
+    /// Solo visual: el carbón no se mueve de su hueco.
+    /// </summary>
+    private void PlayTurnedToAsh()
+    {
+        if (!isActiveAndEnabled || spriteRenderer == null || !spriteRenderer.enabled) return;
+
+        // Agarrado no salta: lo maneja el puntero.
+        if (!IsHeld && ashHop > 0f && ashHopSeconds > 0f)
+            BeginSettle(transform.position, ashHopSeconds, ashHop);
+
+        SpriteGhost.Spawn(spriteRenderer, SpriteGhost.Motion.Echo(ashEchoScale, ashEchoAlpha, ashEchoSeconds));
+
+        if (ashAlert != null)
+            ashAlert.Play();
     }
 
     // ── Limpieza de cenizas ──────────────────────────────────────────────────
