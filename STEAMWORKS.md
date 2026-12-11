@@ -158,8 +158,8 @@ textos los muestra Steam, no el juego: hay que cargarlos en el panel. El CSV es 
 | `ACH_FIRST_NIGHT` | Primera jornada / First Shift | Terminar una jornada (sin cortarla desde la pausa) | `STAT_NIGHTS_COMPLETED` | No |
 | `ACH_CLEAN_NIGHT` | Sin quejas / No Complaints | Jornada completa, con ventas y 0 strikes | | No |
 | `ACH_NIGHTS_7` | Una semana en la ruta / A Week on the Road | 7 jornadas en una misma partida | | No |
-| `ACH_FIRST_STOP` | Arranca el viaje / Hitting the Road | Comprar la segunda parada (Cafayate) | | No |
-| `ACH_ROUTE_END` | Fin de la ruta / End of the Road | Llegar a la última parada (Bariloche) | | No |
+| `ACH_FIRST_STOP` | Arranca el viaje / Hitting the Road | Comprar la segunda parada (Bariloche) | | No |
+| `ACH_ROUTE_END` | Fin de la ruta / End of the Road | Llegar a la última parada (Cachi) | | No |
 | `ACH_FIRST_UPGRADE` | A mejorar el puesto / Upgrading the Stand | Comprar una mejora | | No |
 | `ACH_ALL_UPGRADES` | Puesto tuneado / Fully Loaded | Todas las mejoras al máximo | | No |
 | `ACH_STRIKE_LIMIT` | Te clavaron el cartel / Shut Down | Una jornada cerrada por el límite de strikes | | Sí |

@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 544d95657ca2400497d91da0e87f90b9, type: 3}
-  m_Name: Parada 1 - La Quiaca
-  m_EditorClassIdentifier:
-  itemName: La Quiaca
-  nameKey:
+  m_Name: Parada 1 - Rio Gallegos
+  m_EditorClassIdentifier: 
+  itemName: "R\xEDo Gallegos"
+  nameKey: 
   basePrice: 0
   category: 0
   icon: {fileID: 0}
@@ -23,3 +23,6 @@ MonoBehaviour:
   unlockedVariants: []
   unlockedUpgrades:
   - {fileID: 11400000, guid: b3a3f539efd64a06ba2f6583161427b9, type: 2}
+  unlockedUpgradeLevels: []
+  backgroundPrefab: {fileID: 0}
+  shopBackgroundPrefab: {fileID: 0}

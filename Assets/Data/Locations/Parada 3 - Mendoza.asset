@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 544d95657ca2400497d91da0e87f90b9, type: 3}
-  m_Name: Parada 3 - Malargue
+  m_Name: Parada 3 - Mendoza
   m_EditorClassIdentifier: 
-  itemName: "Malarg\xFCe"
+  itemName: Mendoza
   nameKey: 
   basePrice: 3000
   category: 0
@@ -26,5 +26,5 @@ MonoBehaviour:
   unlockedUpgrades:
   - {fileID: 11400000, guid: f39cb61e368c4cceb8401abd02fd27a8, type: 2}
   unlockedUpgradeLevels: []
-  backgroundPrefab: {fileID: 0}
-  shopBackgroundPrefab: {fileID: 0}
+  backgroundPrefab: {fileID: 533350280753470239, guid: dc258ae671562d44084f431ce0a897f0, type: 3}
+  shopBackgroundPrefab: {fileID: 533350280753470239, guid: dc258ae671562d44084f431ce0a897f0, type: 3}

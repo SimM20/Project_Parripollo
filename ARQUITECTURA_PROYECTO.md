@@ -2,6 +2,16 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-10** (rama `development`) — **paradas renombradas y fondo de Bariloche**.
+> Las paradas ahora son **1 · Río Gallegos, 2 · Bariloche, 3 · Mendoza, 4 · Cachi** (solo `itemName` y nombre de archivo;
+> precios y desbloqueos siguen en la misma posición). Fondo nuevo del artista: `Environment/DayCycle/PaisajeBariloche.png`
+> (480x270, PPU 25, pivote abajo, mismos ajustes que `PaisajeRuta`), sacado de `PaisajeBariloche.ase` **sin la capa `Cielo`**
+> (el cielo lo sigue pintando el ciclo de día). Va en dos variantes de `FondoCicloDia`: `FondoBariloche.prefab` (jornada,
+> solo cambia el sprite de `Paisaje`) y `FondoBarilocheTienda.prefab` (tienda: guardada desde la instancia de `EndScene`,
+> así que trae su encuadre y `fallbackHour = 22`). La ruta del dibujo cae en las mismas filas que la de `PaisajeRuta`:
+> los carriles del tránsito no cambian. `PaisajeRuta` (el fondo que ya traen las escenas) pasa a ser el de **Mendoza**:
+> Parada 3 tiene `FondoCicloDia` en sus dos campos (mismo nombre que el de la escena → no reemplaza nada), así la 4
+> (Cachi) lo hereda. Parada 1 (Río Gallegos) sin fondo → el de la escena. Gallegos y Cachi esperan su arte.
 > Última actualización parcial: **2026-12-04** (rama `development`) — **tienda ordenada por parada**. En las pestañas
 > Carnes y Mejoras, `ShopSystem.GetItemsForTab` ordena por la parada que desbloquea cada cosa (`SortByUnlockStop`) y,
 > dentro de una parada, por su posición en `unlockedCuts` / `unlockedUpgrades`; lo que ninguna parada menciona va
@@ -9,8 +19,8 @@
 > `FoodCatalog.allCuts` / `allUpgrades` (que no se tocó). Hoy: Chorizo, Tira, Vacío, Paty, Costillita, Chinchulín,
 > Pata de pollo, Matambre; Frasco de propinas, Mesa extra, Radio, Carbón de quebracho.
 > Última actualización parcial: **2026-12-04** (rama `development`) — **cortes nuevos en la ruta y "Pata de pollo"**.
-> Paty (+ `Hamburguesa de paty`) se desbloquea en **Cafayate**, Chinchulín (+ `al plato`) en **Malargüe**, Pata de pollo
-> (+ `al plato`) y Matambre (+ `al plato`) en **Bariloche**: solo datos en `unlockedCuts` /
+> Paty (+ `Hamburguesa de paty`) se desbloquea en **Bariloche**, Chinchulín (+ `al plato`) en **Mendoza**, Pata de pollo
+> (+ `al plato`) y Matambre (+ `al plato`) en **Cachi**: solo datos en `unlockedCuts` /
 > `unlockedVariants` de cada parada, con el retraso de una jornada de siempre. Esas variantes quedaron en
 > `isUnlocked = 0`, como las deja `UpgradeStateResetter`. La **pechuga pasó a llamarse "Pata de pollo"** (el dibujo
 > del artista es una pata): `Cuts/Pata de pollo.asset` y `Variants/Pata de pollo al plato.asset` (renombrados, mismos
@@ -61,8 +71,8 @@
 > Última actualización parcial: **2026-12-01** (rama `TicketCarne`) — **radio por niveles y mejoras con requisitos**.
 > `UpgradeSO` suma `requiredUpgrade` + `requiredUpgradeLevels` (nivel de otra mejora que pide cada nivel) y `LocationSO`
 > suma `unlockedUpgradeLevels` (niveles de una mejora que se habilitan recién en esa parada). Radio: 2 niveles (+10% / +20%
-> de paciencia), Nv 1 pide Mesa extra Nv 1 y Nv 2 pide Mesa extra Nv 3. Mesa extra y Radio pasan a Cafayate; sus niveles
-> 2+ se compran desde Bariloche. Cartel nuevo "REQUIERE / MESA EXTRA NV N". Sección 3.7 (*Ruta de paradas*, `UpgradeSO`).
+> de paciencia), Nv 1 pide Mesa extra Nv 1 y Nv 2 pide Mesa extra Nv 3. Mesa extra y Radio pasan a Bariloche; sus niveles
+> 2+ se compran desde Cachi. Cartel nuevo "REQUIERE / MESA EXTRA NV N". Sección 3.7 (*Ruta de paradas*, `UpgradeSO`).
 > Última actualización parcial: **2026-11-25** (rama `development`) — **HUD y choripán del artista**. Reemplazan a los
 > placeholders con el mismo nombre (los viejos, y los `.aseprite` del choripán, pasaron a `_SinUso/Sprites/`): `UI/HUD/HUD
 > Placa.png` (68x19, separador en la columna 23) e íconos `HUD Icono Dia` (16x13), `Dinero` (19x20), `Clientes` (16x15) y
@@ -1843,7 +1853,7 @@ por número de noche (se fueron `cutUnlocks` / `ConfigureCutUnlocks` y `NightUnl
 #### Ruta de paradas — `Progression/` (desde 2026-11-13)
 Progresión del modo rápido: se junta plata y se compran **ubicaciones** en orden; cada una habilita cortes,
 variantes y mejoras. Ruta **lineal**. Cada parada puede además cambiar el fondo (ver *Entorno por parada*, más
-abajo); hoy ninguna tiene uno asignado. Nombres, precios y repartos son placeholders: ver *Guía para diseño*.
+abajo); hoy Bariloche y Mendoza. Precios y repartos son placeholders: ver *Guía para diseño*.
 
 ```csharp
 // LocationSO : ItemDataSO — una parada. basePrice = su precio (pasa por tarjeta, carrito y mínimos como cualquier item)
@@ -1891,26 +1901,27 @@ N+2 se piden. El fondo de la parada (`LocationEnvironment`) y los logros siguen 
 | Simuladores | No modelan la decisión de comprar paradas: suponen una cada 2 noches (`NightsPerStop`) |
 
 Ruta del modo rápido (`Data/Locations/RutaModoRapido.asset`). Precios pasados por el simulador el 2026-11-17
-(`Docs/Balance/balance_economia.md`): el jugador promedio llega a Cafayate en la noche 4 y a Malargüe en la 10;
-el eficiente, a Bariloche en la 11. `ResourceBalanceSimulator` compra la próxima parada cuando le alcanza para
+(`Docs/Balance/balance_economia.md`, que usa los nombres viejos La Quiaca / Cafayate / Malargüe / Bariloche): el
+jugador promedio llega a la parada 2 en la noche 4 y a la 3 en la 10; el eficiente, a la 4 en la 11. `ResourceBalanceSimulator` compra la próxima parada cuando le alcanza para
 reponer y cumplir los mínimos (la fila *Simuladores* de arriba describe el supuesto viejo del `EconomySimulator`):
 
 | Parada | Precio | Cortes | Mejoras |
 |---|---|---|---|
-| 1 · La Quiaca (inicial) | — | Chorizo, Tira de asado | Frasco de propinas |
-| 2 · Cafayate | `$1800` | Vacío, Paty | Mesa extra (Nv 1), Radio (Nv 1, pide Mesa extra Nv 1) |
-| 3 · Malargüe | `$3000` | Costillita de cerdo, Chinchulín | Carbón de quebracho |
-| 4 · Bariloche | `$5000` | Pata de pollo, Matambre | Mesa extra Nv 2-3, Radio Nv 2 (pide Mesa extra Nv 3) — vía `unlockedUpgradeLevels` |
+| 1 · Río Gallegos (inicial) | — | Chorizo, Tira de asado | Frasco de propinas |
+| 2 · Bariloche | `$1800` | Vacío, Paty | Mesa extra (Nv 1), Radio (Nv 1, pide Mesa extra Nv 1) |
+| 3 · Mendoza | `$3000` | Costillita de cerdo, Chinchulín | Carbón de quebracho |
+| 4 · Cachi | `$5000` | Pata de pollo, Matambre | Mesa extra Nv 2-3, Radio Nv 2 (pide Mesa extra Nv 3) — vía `unlockedUpgradeLevels` |
 
-> ⚠️ Los números de arriba (llegadas por noche) son de antes de mover Mesa extra y Radio a Cafayate: volver a pasar el
+> ⚠️ Los números de arriba (llegadas por noche) son de antes de mover Mesa extra y Radio a la parada 2: volver a pasar el
 > simulador. `ResourceBalanceSimulator` ya respeta `unlockedUpgradeLevels` y `requiredUpgrade` (aunque puede comprar
 > el requisito y la mejora en la misma tienda; el juego real no, ver `UpgradeSO`).
 
 ##### Entorno por parada — `Progression/LocationEnvironment.cs` · **static**
 
-Cada parada puede traer su propio fondo. **Hoy ninguna tiene uno asignado**, así que se ve siempre el fondo de
-la escena aunque se compren paradas; el día que exista un prefab nuevo alcanza con asignarlo en el asset de la
-parada, sin tocar código ni escenas.
+Cada parada puede traer su propio fondo; alcanza con asignar el prefab en el asset de la parada, sin tocar código ni
+escenas. Hoy: 1 · Río Gallegos sin fondo (el de la escena, `PaisajeRuta`), 2 · Bariloche `FondoBariloche` /
+`FondoBarilocheTienda`, 3 · Mendoza `FondoCicloDia` en los dos campos (es el de la escena: no reemplaza nada, pero
+corta la herencia de Bariloche) y 4 · Cachi sin fondo (hereda Mendoza).
 
 ```csharp
 // LocationSO
@@ -1950,7 +1961,7 @@ diseño: se pueden cambiar todos.
 
 | Quiero… | Qué tocar |
 |---|---|
-| Cambiar el nombre de una parada (p. ej. "Bariloche" → "La Boca") | Campo **`Item Name`** del asset de la parada. Es lo único que ve el jugador. El nombre del archivo (`Parada 4 - Bariloche.asset`) es solo para ordenarse en el proyecto: renombrarlo desde Unity es opcional y no rompe nada |
+| Cambiar el nombre de una parada (p. ej. "Cachi" → "La Boca") | Campo **`Item Name`** del asset de la parada. Es lo único que ve el jugador. El nombre del archivo (`Parada 4 - Cachi.asset`) es solo para ordenarse en el proyecto: renombrarlo desde Unity es opcional y no rompe nada |
 | Traducir el nombre | Por defecto no se traduce (sale `Item Name` tal cual). Para traducirlo, cargar una clave en `Name Key` y agregarla a `Resources/Localization/Items.csv` |
 | Cambiar el precio | Campo **`Base Price`** de la parada. El de la primera no se usa (es la inicial, no se compra) |
 | Cambiar qué desbloquea | Listas `Unlocked Cuts`, `Unlocked Variants` y `Unlocked Upgrades` de la parada. Las variantes (plato / sándwich) conviene ponerlas junto con su corte |

@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 544d95657ca2400497d91da0e87f90b9, type: 3}
-  m_Name: Parada 4 - Bariloche
+  m_Name: Parada 4 - Cachi
   m_EditorClassIdentifier: 
-  itemName: Bariloche
+  itemName: Cachi
   nameKey: 
   basePrice: 5000
   category: 0
