@@ -6,7 +6,7 @@ using UnityEngine;
 ///
 /// Los DDOL (<see cref="PlayerWallet"/>, <see cref="CoolerSystem"/>,
 /// <see cref="CoalConsumptionTracker"/>, <see cref="ToppingStock"/>) se destruyen y se
-/// recrean solos, pero las mejoras viven en assets: sin esto, "Reintentar" arrancaría el
+/// recrean solos, pero las mejoras viven en assets: sin esto, "Nueva partida" arrancaría el
 /// Día 1 con todas las mejoras ya compradas (ver nota 5 de ARQUITECTURA_PROYECTO.md).
 ///
 /// Los <c>isUnlocked</c> de cortes, variantes y mejoras NO se tocan acá a propósito: los fija

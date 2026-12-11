@@ -54,7 +54,7 @@ public static class SceneManagementUtils
     public static string GetCurrentName() => SceneManager.GetActiveScene().name;
 
     /// <summary>
-    /// Reinicia la run entera y arranca de nuevo en el Día 1. Lo usa el botón "Reintentar"
+    /// Reinicia la run entera y arranca de nuevo en el Día 1. Lo usa el botón "Nueva partida"
     /// de la pantalla de Derrota Total.
     ///
     /// Hace lo mismo que <see cref="ReturnToMainMenu"/> con los DDOL, y además limpia lo que

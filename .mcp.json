@@ -2,7 +2,7 @@
   "mcpServers": {
     "UnityMCP": {
       "type": "stdio",
-      "command": "C:\\Users\\carge\\.local\\bin\\uvx.exe",
+      "command": "uvx",
       "args": ["--from", "mcpforunityserver==10.3.0", "mcp-for-unity", "--transport", "stdio"],
       "env": { "UV_LINK_MODE": "copy" }
     }

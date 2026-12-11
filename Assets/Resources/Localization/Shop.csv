@@ -106,7 +106,7 @@ defeat.coal,Carbón: {0} / {1} (faltan {2}),Charcoal: {0} / {1} ({2} short)
 defeat.deficit,Te faltaban ${0:N0} para llegar al mínimo,You were ${0:N0} short of the minimum
 defeat.unreachable,El mínimo del próximo día ya no se puede alcanzar,The next day's minimum can no longer be reached
 defeat.main_menu,Menú principal,Main menu
-defeat.retry,Reintentar,Try again
+defeat.retry,Nueva partida,New run
 defeat.closed,CLAUSURADO,CLOSED
 "# Pantalla de cierre vieja (EndScreen: canvas deshabilitado en EndScene y ShopTutorial, se entra directo a la tienda)"
 endscreen.day,DÍA,DAY
