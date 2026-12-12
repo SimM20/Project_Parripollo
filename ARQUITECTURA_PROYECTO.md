@@ -2,6 +2,20 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-11** (rama `development`) — **fondo de Río Gallegos con pingüinos**. Parada 1
+> usa `FondoRioGallegos.prefab` / `FondoRioGallegosTienda.prefab` (variantes de `FondoCicloDia`, la de tienda guardada
+> desde la instancia de `EndScene`). `Environment/DayCycle/PaisajeRioGallegos.png` (480x270, PPU 25, pivote abajo) sale de
+> `PaisajeRioGallegos.ase` sin la capa `Pinguinos` y **sin la parte de cielo de la capa `Cielo`**: esa capa trae también el
+> agua de la ría, así que se conservan sus filas 60+ (desde el pie de las montañas). Los pingüinos pintados pasan a ser
+> animados: `Background/PenguinWalkers.cs`, en `Paisaje/Pinguinos` (hijo de la capa, para seguirla en el encuadre de la
+> tienda). Crea 5 `SpriteRenderer` (repartidos por la playa) con los cuadros de `Pinguino/Pinguino.png` (8 cuadros de
+> 12x14, idle 0-3 con las duraciones del `.ase`, caminata 4-7 a 0,13 s; pivote en el borde de abajo de los pies). **Van y
+> vuelven** entre x = 266 y x = 462 del lienzo (desde x ≈ 451 el panel lateral los tapa: a propósito, se meten detrás) por las filas
+> 77-78, alternando tramos a 6-9 px/s y pausas al azar; al arrancar cada tramo se dan vuelta con 40% de probabilidad
+> (`flipX`: el dibujo mira a la derecha). Si llegan a una punta o tienen a otro a menos de 13 px adelante, frenan y el
+> próximo tramo va al revés. Nunca desaparecen. Toman tinte, material y orden (+1) del `Paisaje`;
+> el tránsito los tapa. Usan `Time.deltaTime` (la pausa los frena). **Solo en la jornada**: `FondoRioGallegosTienda` no
+> los tiene (en la tienda es de noche, "se fueron a dormir").
 > Última actualización parcial: **2026-12-10** (rama `development`) — **paradas renombradas y fondo de Bariloche**.
 > Las paradas ahora son **1 · Río Gallegos, 2 · Bariloche, 3 · Mendoza, 4 · Cachi** (solo `itemName` y nombre de archivo;
 > precios y desbloqueos siguen en la misma posición). Fondo nuevo del artista: `Environment/DayCycle/PaisajeBariloche.png`
@@ -445,7 +459,7 @@ Assets/Scripts/
 | **Progression/** | Progresión por **paradas de la ruta** (ver 3.6 → *Ruta de paradas*): datos (`LocationSO`, `LocationRouteSO`) y lógica estática (`LocationProgression`) y **entorno por parada** (`LocationEnvironment`: cambia el fondo de la escena). Reemplaza al desbloqueo por número de noche | `LocationSO.cs`, `LocationRouteSO.cs`, `LocationProgression.cs`, `LocationEnvironment.cs` |
 | **Run/** | Estado de la run entre noches: billetera (`PlayerWallet`, DDOL), derrota (`RunDefeatConfigSO`, `RunDefeatScreen`), evaluación económica (`RunEconomyEvaluator`), reseteo (`RunStateReset`) | `PlayerWallet.cs`, `RunEconomyEvaluator.cs`, `RunStateReset.cs` |
 | **Strikes/** | Penalización de jornada por clientes que se van con paciencia 0 (`StrikeSystem`, singleton de escena), HUD de X (`StrikeHudView`), aviso “¡Te clavaron el cartel!” (`StrikeLimitNotice`) y popup modal de cierre anticipado en `EndScene` (`StrikeEndPopup`) | `StrikeSystem.cs`, `StrikeHudView.cs`, `StrikeLimitNotice.cs`, `StrikeEndPopup.cs` |
-| **Background/** | Fondo de `GameScene` en capas (cielo, estrellas, luna, sol, nubes, paisaje). `DayCycleBackground` lee la hora del `DayClock` y se la pasa a las capas; cada `DayCycleLayer` mezcla su color (y opcionalmente su sprite) entre claves horarias; `DayCycleArc` mueve sol y luna; `ParallaxLayer` desliza las nubes; `RoadTraffic` hace pasar vehículos por la ruta. Solo visual: no escribe la hora ni toca el gameplay | `DayCycleBackground.cs`, `DayCycleLayer.cs`, `DayCycleArc.cs`, `ParallaxLayer.cs`, `RoadTraffic.cs` |
+| **Background/** | Fondo de `GameScene` en capas (cielo, estrellas, luna, sol, nubes, paisaje). `DayCycleBackground` lee la hora del `DayClock` y se la pasa a las capas; cada `DayCycleLayer` mezcla su color (y opcionalmente su sprite) entre claves horarias; `DayCycleArc` mueve sol y luna; `ParallaxLayer` desliza las nubes; `RoadTraffic` hace pasar vehículos por la ruta; `PenguinWalkers` hace caminar pingüinos por la playa de Río Gallegos. Solo visual: no escribe la hora ni toca el gameplay | `DayCycleBackground.cs`, `DayCycleLayer.cs`, `DayCycleArc.cs`, `ParallaxLayer.cs`, `RoadTraffic.cs`, `PenguinWalkers.cs` |
 | **Input/** | Única puerta de entrada del input (`InputManager`, DDOL, se crea solo desde `Resources/InputManager.prefab`): puntero unificado mouse / puntero virtual del gamepad, **navegación por saltos entre elementos** (`GamepadNavigator` + reglas en `GamepadNavTargets`), acciones de juego (`GameAction`), eventos de puntero para colliders del mundo (`WorldPointerDispatcher` → `OnWorldPointerXXX`), recuadro de selección y flecha del gamepad (`GamepadCursorView`) y configuración del módulo de UI y **nombres de teclas/botones para los textos** (`InputPrompts`, tokens `[[Accion]]`). Bindings en `Assets/Settings/Input/GameControls.inputactions` | `InputPrompts.cs`, `InputManager.cs`, `GamepadNavigator.cs`, `GamepadNavTargets.cs`, `WorldPointerDispatcher.cs`, `GamepadCursorView.cs`, `InputTypes.cs` |
 | **UI/HUD/** | HUD de la partida (`HudManager`, `HudContainer`, datos en `HudDatabaseSO`), `MoneyPopup`, `RollbackButtonUI` (flecha de deshacer) | `HudManager.cs`, `HudContainer.cs`, `MoneyPopup.cs`, `RollbackButtonUI.cs` |
 | **UI/Menus/** | Menú principal (`MainMenuPanel`), pausa (`PauseMenuHandler`), pantalla final (`EndScreen`), `UIManager`, `MenuButtonHover` (escala al hover/click de los botones del menú y de la tienda; no reacciona si el `Selectable` está deshabilitado), `RetroMenuButton` | `MainMenuPanel.cs`, `PauseMenuHandler.cs`, `EndScreen.cs`, `MenuButtonHover.cs` |
@@ -1853,7 +1867,7 @@ por número de noche (se fueron `cutUnlocks` / `ConfigureCutUnlocks` y `NightUnl
 #### Ruta de paradas — `Progression/` (desde 2026-11-13)
 Progresión del modo rápido: se junta plata y se compran **ubicaciones** en orden; cada una habilita cortes,
 variantes y mejoras. Ruta **lineal**. Cada parada puede además cambiar el fondo (ver *Entorno por parada*, más
-abajo); hoy Bariloche y Mendoza. Precios y repartos son placeholders: ver *Guía para diseño*.
+abajo); hoy Río Gallegos, Bariloche y Mendoza. Precios y repartos son placeholders: ver *Guía para diseño*.
 
 ```csharp
 // LocationSO : ItemDataSO — una parada. basePrice = su precio (pasa por tarjeta, carrito y mínimos como cualquier item)
@@ -1919,7 +1933,7 @@ reponer y cumplir los mínimos (la fila *Simuladores* de arriba describe el supu
 ##### Entorno por parada — `Progression/LocationEnvironment.cs` · **static**
 
 Cada parada puede traer su propio fondo; alcanza con asignar el prefab en el asset de la parada, sin tocar código ni
-escenas. Hoy: 1 · Río Gallegos sin fondo (el de la escena, `PaisajeRuta`), 2 · Bariloche `FondoBariloche` /
+escenas. Hoy: 1 · Río Gallegos `FondoRioGallegos` (con pingüinos, `PenguinWalkers`) / `FondoRioGallegosTienda` (sin pingüinos), 2 · Bariloche `FondoBariloche` /
 `FondoBarilocheTienda`, 3 · Mendoza `FondoCicloDia` en los dos campos (es el de la escena: no reemplaza nada, pero
 corta la herencia de Bariloche) y 4 · Cachi sin fondo (hereda Mendoza).
 

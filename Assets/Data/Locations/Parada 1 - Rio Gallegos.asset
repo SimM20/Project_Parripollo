@@ -24,5 +24,5 @@ MonoBehaviour:
   unlockedUpgrades:
   - {fileID: 11400000, guid: b3a3f539efd64a06ba2f6583161427b9, type: 2}
   unlockedUpgradeLevels: []
-  backgroundPrefab: {fileID: 0}
-  shopBackgroundPrefab: {fileID: 0}
+  backgroundPrefab: {fileID: 6666705621780227080, guid: 3522f07e1e03a51428f34e21b6dd3308, type: 3}
+  shopBackgroundPrefab: {fileID: 2723992697463310822, guid: ecc5eb909f851334b82d2baf2fd0c08d, type: 3}
