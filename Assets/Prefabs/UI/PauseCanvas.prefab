@@ -524,6 +524,7 @@ GameObject:
   - component: {fileID: 6386020895060256311}
   - component: {fileID: 9148789676014728899}
   - component: {fileID: 2140679570592799380}
+  - component: {fileID: 8126471205033550469}
   m_Layer: 5
   m_Name: EndGameButton
   m_TagString: Untagged
@@ -653,6 +654,20 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 0
+--- !u!114 &8126471205033550469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1845393828704409498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!1 &1879383091490973469
 GameObject:
   m_ObjectHideFlags: 0
@@ -1820,6 +1835,7 @@ GameObject:
   - component: {fileID: 642874287747600151}
   - component: {fileID: 5876450530581633884}
   - component: {fileID: 1631127012749017176}
+  - component: {fileID: 2967207375615061803}
   m_Layer: 5
   m_Name: OptionsButton
   m_TagString: Untagged
@@ -1949,6 +1965,20 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 0
+--- !u!114 &2967207375615061803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6493355335644303259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!1 &6587650826039859727
 GameObject:
   m_ObjectHideFlags: 0
@@ -2406,6 +2436,7 @@ GameObject:
   - component: {fileID: 6549120866864470182}
   - component: {fileID: 3569152787974714542}
   - component: {fileID: 2576809286901854571}
+  - component: {fileID: 5949286951899342990}
   m_Layer: 5
   m_Name: BackToMenu
   m_TagString: Untagged
@@ -2535,6 +2566,20 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 0
+--- !u!114 &5949286951899342990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7708949710910683238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 1
+  playHover: 1
 --- !u!1 &8110622448947067943
 GameObject:
   m_ObjectHideFlags: 0
@@ -2771,6 +2816,7 @@ GameObject:
   - component: {fileID: 8058188825052348774}
   - component: {fileID: 6017431633803411770}
   - component: {fileID: 2375816013435178936}
+  - component: {fileID: 2089774761045761487}
   m_Layer: 5
   m_Name: RestartDay
   m_TagString: Untagged
@@ -2900,6 +2946,21 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 1
+--- !u!114 &2089774761045761487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393079794718515131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
+  semitonesAboveLastPress: 4
 --- !u!1 &8586041721093734116
 GameObject:
   m_ObjectHideFlags: 0
