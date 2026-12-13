@@ -1,0 +1,21 @@
+sistema,parametro,valor_actual,conservadora,intermedia_recomendada,profunda,variacion_intermedia_pct,justificacion,impacto_esperado,riesgo,archivo_afectado,requiere_aprobacion
+Tiempo,dayDurationSeconds,300,270,240,210 + 15/noche hasta 270 (codigo),-20,noche real ~5 min,largo 364->298 s (promedio),cola pesa mas,GameScene/DayClock,si
+Clientes,customersFirstNight,21,19,17,21,-19,misma tasa de llegada,presion por minuto igual,ninguno,GameScene/CustomerSystem,si
+Clientes,customersAddedPerNight,4,4,3,4,-25,misma tasa de llegada,igual,ninguno,GameScene/CustomerSystem,si
+Clientes,affluenceCurve,pico de cena 0.93,sin cambio,ultima llamada (pico 0.8; 0.1 al cierre),ultima llamada,n/a,acortar la cola,cola -7 s promedio; -46 s N1 principiante,pico de cena se siente antes,GameScene/CustomerSystem,si
+Clientes,patienceLossPerNight,0.015,0.015,0.025,0.025,+67,recuperar presion perdida al acortar,strikes 0.67->0.77 por noche,mas cierres en N6+,GameScene/CustomerSystem,si
+Clientes,minPatienceFactor,0.85,0.85,0.80,0.80,-6,idem,idem,idem,GameScene/CustomerSystem,si
+Feedback,feedbackDuration,4,4,2.5,2.5,-37.5,menos lugar muerto,+4-5% atendidos/min,legibilidad del feedback,Assets/Data/Customers/CustomerFeedbackSO.asset,si
+Ruta,precio Bariloche,1800,1800,1440,1530,-20,mantener desbloqueos por noche,Parada 2 en N3 (hoy N4),llega antes a Mesa extra,Assets/Data/Locations/Parada 2 - Bariloche.asset,si
+Ruta,precio Mendoza,3000,3000,2400,2550,-20,idem,Parada 3 a N10: 69% (hoy 76%),idem,Assets/Data/Locations/Parada 3 - Mendoza.asset,si
+Ruta,precio Cachi,5000,5000,4000,4250,-20,idem,experto: Cachi 99% a N10,idem,Assets/Data/Locations/Parada 4 - Cachi.asset,si
+Carbon,maxBurnTime / precio / bolsa,100 / 140 / 10,sin cambio,sin cambio,sin cambio,0,consumo por minuto invariante,—,ninguno,Assets/Data/Coal/CoalData.asset,no
+Carbon,coal requirement (base + por dia),10 + 1,10 + 1,TBD — Pendiente de definicion,TBD — Pendiente de definicion,TBD,minimo mayor que el consumo en noches cortas,menos acumulacion,TBD,Assets/Data/Config/RunDefeatConfig.asset,si
+Carbon,estimatedCoalConsumption,8,8,8 (pendiente; no aplicado),16,0,valor de referencia realista,solo texto previo a la N1,ninguno,Assets/Data/Config/ShopConfig.asset,si
+Propinas,TipRules,ver balance-actual,sin cambio,sin cambio,sin cambio,0,economia por minuto invariante,—,ninguno,Assets/Resources/TipRules.asset,no
+Cortes,pool de pedidos,4 cortes,sin cambio,sin cambio,8 cortes con pesos TBD,0,contenido desconectado (R1),variedad,mueve toda la economia,GameScene/CustomerSystem,si (P1)
+Cortes,Paty escala,150,150,150,~90 (TBD tras simular),0,58 s con su unica brasa,rapido de sandwich,TBD,Assets/Data/Cuts/Paty.asset,si
+Cortes,Pata de pollo escala,180,180,180,~100 (TBD tras simular),0,88 s con su unica brasa (trampa),jugable,TBD,Assets/Data/Cuts/Pata de pollo.asset,si
+Cortes,Matambre,igual a Costillita salvo precio,sin cambio,sin cambio,TBD — Pendiente de definicion,0,copia de la Costillita,identidad propia,TBD,Assets/Data/Cuts/Matambre.asset,si
+Pedidos,cambio por faltante,sin verificar stock,sin cambio,sin cambio,solo si falta el corte (codigo),n/a,R3,escape de pedidos dificiles cerrado,mas presion,Assets/Scripts/Core/GameManager.cs,si (P5)
+Clientes,spawnWeight tipos,0/0/0/0,1/1/1/1,1/1/1/1,1/1/1/1,n/a,quitar dependencia de fallback,ninguno (mismo reparto),ninguno,GameScene/CustomerSystem,si (P6)

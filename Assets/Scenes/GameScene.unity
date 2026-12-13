@@ -7755,6 +7755,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: dd74f019187152940a5589cb8c5b392e, type: 2}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: minPatienceFactor
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: autoSlotRowCenter.y
       value: 1.94
       objectReference: {fileID: 0}
@@ -7768,7 +7772,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: customersFirstNight
-      value: 21
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: patienceBonusNights
@@ -7780,7 +7784,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: patienceLossPerNight
-      value: 0.015
+      value: 0.025
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: spawnIntervalSeconds
@@ -7792,7 +7796,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: customersAddedPerNight
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: firstNightPatienceBonus
@@ -7872,7 +7876,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: dc27fa04205906749bd98c03e2f832a5, type: 2}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.size
-      value: 10
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: customerPrefabs.Array.data[0].type
@@ -7984,19 +7988,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[7].time
-      value: 0.75
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[8].time
-      value: 0.93
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[9].time
-      value: 1
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[0].value
       value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: affluenceCurve.m_Curve.Array.data[10].time
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[1].value
@@ -8024,15 +8032,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[7].value
-      value: 1.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
-      propertyPath: affluenceCurve.m_Curve.Array.data[8].value
       value: 2.1
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: affluenceCurve.m_Curve.Array.data[8].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[9].value
-      value: 1.7
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: affluenceCurve.m_Curve.Array.data[10].value
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[0].inSlope
@@ -8060,23 +8072,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[6].inSlope
-      value: 1.5117645
+      value: 2.2117636
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[7].inSlope
-      value: 3.0722218
+      value: -2.7000024
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[8].inSlope
-      value: -1.8849204
+      value: -13.5
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[9].inSlope
-      value: -5.7142844
+      value: -8.999998
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[0].outSlope
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: affluenceCurve.m_Curve.Array.data[10].inSlope
+      value: -1.9999995
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[1].outSlope
@@ -8100,11 +8116,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[6].outSlope
-      value: 1.5117645
+      value: 2.2117636
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[7].outSlope
-      value: 3.0722218
+      value: -2.7000024
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[8].inWeight
@@ -8112,7 +8128,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[8].outSlope
-      value: -1.8849204
+      value: -13.5
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[9].inWeight
@@ -8120,7 +8136,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[9].outSlope
-      value: -5.7142844
+      value: -8.999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: affluenceCurve.m_Curve.Array.data[10].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: affluenceCurve.m_Curve.Array.data[10].outSlope
+      value: -1.9999995
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[7].outWeight
@@ -8128,6 +8152,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: affluenceCurve.m_Curve.Array.data[8].outWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: affluenceCurve.m_Curve.Array.data[9].outWeight
       value: 0.33333334
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
@@ -11443,7 +11471,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   openingHour: 6.5
   closingHour: 21
-  dayDurationSeconds: 300
+  dayDurationSeconds: 240
   displayMinuteStep: 5
   closedLabelKey: hud.closed
 --- !u!4 &1429605290

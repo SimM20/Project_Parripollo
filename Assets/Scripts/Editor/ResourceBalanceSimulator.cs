@@ -157,6 +157,10 @@ public static class ResourceBalanceSimulator
         public int? meatRequirementPerDay;
         public float? patienceLossPerNight;
         public float? patienceFloor;
+        public float? dayDuration;          // DayClock.dayDurationSeconds
+        public float[] dayDurationByNight;  // por noche (la última se repite); pisa dayDuration
+        public int? maxSimultaneous;        // CustomerSystem.maxSimultaneousCustomers
+        public float? feedbackSeconds;      // CustomerFeedbackConfigSO.feedbackDuration (el lugar queda ocupado)
     }
 
     // ── Datos del proyecto ───────────────────────────────────────────────────
@@ -190,6 +194,7 @@ public static class ResourceBalanceSimulator
         public bool strikeStreakDefeat;
         public AnimationCurve affluence;
         public float affluenceAvg = 1f;
+        public float[] dayDurationByNight;
         public float basePatience, dayDuration, toppingChance, sideChance, startMoney, feedbackSeconds, coalBurn, coalPrice;
         public float firstNightPatienceBonus, patienceLossPerNight, patienceFloor = 1f;
         public int patienceBonusNights = 1, simpleOpeningOrders;
@@ -310,7 +315,9 @@ public static class ResourceBalanceSimulator
         if (d.types.Sum(t => Mathf.Max(0f, t.weight)) <= 0.0001f) foreach (var t in d.types) t.weight = 1f;
 
         var clock = UnityEngine.Object.FindFirstObjectByType<DayClock>(FindObjectsInactive.Include);
-        d.dayDuration = clock != null ? clock.DayDurationSeconds : 300f;
+        d.dayDuration = o?.dayDuration ?? (clock != null ? clock.DayDurationSeconds : 300f);
+        d.dayDurationByNight = o?.dayDurationByNight;
+        if (o?.maxSimultaneous != null) d.maxSim = o.maxSimultaneous.Value;
         var wallet = UnityEngine.Object.FindFirstObjectByType<PlayerWallet>(FindObjectsInactive.Include);
         d.startMoney = wallet != null ? new SerializedObject(wallet).FindProperty("startingMoney").floatValue : 1000f;
 
@@ -376,7 +383,9 @@ public static class ResourceBalanceSimulator
             var cd = d.cuts.FirstOrDefault(x => x.so == c);
             if (cd != null) d.substitutionOrder.Add(cd);
         }
-        d.feedbackSeconds = CustomerFeedbackConfigSO.Instance.FeedbackDuration;
+        // El asset que usa la escena (el Instance de Resources no existe y cae al default en memoria).
+        var fbCfg = so.FindProperty("feedbackConfig").objectReferenceValue as CustomerFeedbackConfigSO;
+        d.feedbackSeconds = o?.feedbackSeconds ?? (fbCfg != null ? fbCfg : CustomerFeedbackConfigSO.Instance).FeedbackDuration;
 
         var grill = UnityEngine.Object.FindFirstObjectByType<GrillSystem>(FindObjectsInactive.Include);
         var meatSo = new SerializedObject(grill.meatPrefab.GetComponent<Meat>());
@@ -449,6 +458,8 @@ public static class ResourceBalanceSimulator
         public int turnedAway;              // llegadas que no entraron por falta de lugar (sin strike)
         public int coalEnd, meatEnd;
         public int[] meatEndByCut, takenByCut, ordersByCut;
+        // Ritmo: largo real de la noche, cola después del cierre y uso de los lugares.
+        public float clock, length, tail, idleSeconds, fullSeatsSeconds, seatSeconds, feedbackSeatSeconds;
         public bool AnyScarcityLoss => lostByMeat + lostByCoal > 0;
     }
 
@@ -526,7 +537,11 @@ public static class ResourceBalanceSimulator
         // CustomerSystem.NightPressureFactor: desde que se acaba el bonus, un poco menos de paciencia por noche.
         patienceMult *= Mathf.Max(Mathf.Min(1f, d.patienceFloor), 1f - d.patienceLossPerNight * Mathf.Max(0, s.night - (d.patienceBonusNights + 1)));
         float tipMult = 1f + d.upgrades.Where(u => u.effectType == UpgradeEffectType.TipPercent).Sum(u => s.Level(u) * (d.tipBonusPerLevel ?? u.tipBonusPerLevel));
-        float burnSaved = d.coalBurn;
+        float burnSaved = d.coalBurn, daySaved = d.dayDuration;
+        if (d.dayDurationByNight != null && d.dayDurationByNight.Length > 0)
+            d.dayDuration = d.dayDurationByNight[Mathf.Min(s.night, d.dayDurationByNight.Length) - 1];
+        r.clock = d.dayDuration;
+        float closeAt = -1f;
         foreach (var u in d.upgrades)
             if (u.effectType == UpgradeEffectType.CoalBurnTime && s.Level(u) > 0 && u.upgradedMaxBurnTime > 0f) d.coalBurn = u.upgradedMaxBurnTime;
 
@@ -650,8 +665,10 @@ public static class ResourceBalanceSimulator
         {
             bool doorsOpen = t < d.dayDuration && !blocked;
             bool anyone = seatCust.Any(x => x != null);
-            if (!doorsOpen && !anyone) break;
-            if (t > d.dayDuration * 4f) break;
+            if (!doorsOpen && closeAt < 0f) closeAt = t;
+            // CustomerSystem.RemoveCustomer → TryEndNight: el último en irse lo hace después de su feedback.
+            if (!doorsOpen && !anyone && !feedbackUntil.Any(f => f > t)) { r.length = t; break; }
+            if (t > d.dayDuration * 4f) { r.length = t; break; }
 
             // Llegadas (CustomerSystem.SpawnCustomer: sin lugar libre no entra).
             if (doorsOpen && t >= nextSpawn)
@@ -841,21 +858,30 @@ public static class ResourceBalanceSimulator
                 }
                 waiting.Remove(cu);
                 seatCust[i] = null;
+                feedbackUntil[i] = t + d.feedbackSeconds; // TriggerLeaveWithStrike: también se queda 4 s en su lugar
             }
 
             if (strikes > 0 && r.firstStrikeAt < 0f) r.firstStrikeAt = t;
             int occupied = 0;
             foreach (var x in seatCust) if (x != null) occupied++;
             if (occupied > r.maxWaiting) r.maxWaiting = occupied;
+            int inFeedback = 0;
+            for (int i = 0; i < seats; i++) if (seatCust[i] == null && feedbackUntil[i] > t) inFeedback++;
+            r.seatSeconds += occupied * dt;
+            r.feedbackSeatSeconds += inFeedback * dt;
+            if (occupied + inFeedback >= seats) r.fullSeatsSeconds += dt;
+            if (occupied == 0) r.idleSeconds += dt;
 
             if (strikes >= d.maxStrikes && !blocked) { blocked = true; r.endedByStrikes = true; }
         }
 
         for (int k = 0; k < cells; k++) foreach (var a in g.stacks[k]) if (a < d.coalBurn) r.coalLeftLife += 1f - a / d.coalBurn;
         r.strikes = strikes;
+        r.tail = Mathf.Max(0f, r.length - (closeAt >= 0f ? closeAt : r.length));
         s.strikeNightsInRow = r.endedByStrikes ? s.strikeNightsInRow + 1 : 0;
         s.coalPlacedTotal += r.coalPlaced;
         d.coalBurn = burnSaved;
+        d.dayDuration = daySaved;
         return r;
     }
 
@@ -1457,11 +1483,147 @@ public static class ResourceBalanceSimulator
     /// en el punto pedido (entrando a la banda), dando vuelta apenas la cara de abajo llega.
     /// Casos: una brasa por cada celda de carbón bajo el corte, y una sola brasa bajo el corte.
     /// </summary>
-    public static string CookTimeTable(Dictionary<string, (float a, float b, float s)> overrides = null)
+    // ── Ritmo y duración de la jornada (revisión 2026-12) ────────────────────
+
+    public static readonly Profile Expert = new Profile
+    {
+        name = "Experto", reaction = 3f, maxParallel = 5, aimNoise = .06f, actDelay = 2.5f, forgetProb = .01f,
+        assembly = 5f, extraError = .03f, coalPerSmallCut = 1, coalPerBigCut = 2, bedSize = 0, cleanAshProb = 1f,
+        minLifeToReuse = .2f, refuelBelow = .3f, knowsSubstitution = 1f, reuseLeftover = .9f,
+        coalBuffer = 1.05f, meatBuffer = 1.05f
+    };
+
+    // Juega como el eficiente pero compra solo lo que la tienda marca como mínimo.
+    public static readonly Profile MinimalBuyer = new Profile
+    {
+        name = "Explotador (compra solo el mínimo)", reaction = 4f, maxParallel = 4, aimNoise = .09f, actDelay = 3.5f, forgetProb = .02f,
+        assembly = 6f, extraError = .05f, coalPerSmallCut = 1, coalPerBigCut = 2, bedSize = 0, cleanAshProb = 1f,
+        minLifeToReuse = .25f, refuelBelow = .3f, knowsSubstitution = 1f, reuseLeftover = .8f,
+        trustsShopMinimum = true, coalBuffer = 1f, meatBuffer = 1f
+    };
+
+    public static Profile[] PacingProfiles => new[] { Beginner, Learner, Average, Efficient, Expert, MinimalBuyer };
+
+    static float Q(List<float> xs, float q)
+    {
+        if (xs.Count == 0) return 0f;
+        xs.Sort();
+        return xs[Mathf.Clamp(Mathf.RoundToInt(q * (xs.Count - 1)), 0, xs.Count - 1)];
+    }
+
+    /// <summary>
+    /// Barrido de duración de jornada: una fila por variante × perfil × noche (resultados-simulaciones.csv)
+    /// y una por variante × perfil a nivel run (resultados-runs.csv). Devuelve un resumen en markdown.
+    /// Misma semilla por perfil en todas las variantes (números aleatorios comunes).
+    /// </summary>
+    public static string PacingReport(string relDir, IEnumerable<(string name, Overrides o)> variants, int runs = 1000, int nights = 10, int seed = 40, Profile[] profiles = null)
+    {
+        var inv = System.Globalization.CultureInfo.InvariantCulture;
+        string F(float x) => x.ToString("0.###", inv);
+        profiles = profiles ?? PacingProfiles;
+        var night = new StringBuilder("variante,perfil,noche,runs_vivas,reloj_s,largo_media_s,largo_p10_s,largo_p50_s,largo_p90_s,cola_media_s,cola_p90_s,sin_clientes_pct,lugares_llenos_pct,clientes_sentados_media,lugar_en_feedback_s,llegan,sin_lugar,atendidos_ok,atendidos_por_min,perdidos_paciencia,mala_coccion,perdidos_insumos,cambios_faltante,strikes,cierra_por_strikes_pct,ventas,propinas,propina_sobre_ventas_pct,costo_carne_usada,costo_carbon_usado,resultado_operativo,resultado_por_min,carbon_puesto,carbon_por_atendido,carbon_ocioso_pct,cortes_usados,cortes_desperdiciados,carbon_stock_fin,carne_stock_fin,plata_fin,gasto_mejoras,parada_media,run_termina_pct\n");
+        var run = new StringBuilder("variante,perfil,runs,vivas_fin_pct,bloqueadas_pct,derrota_racha_pct,minutos_jugados_media,parada2_pct,parada2_noche_p50,parada2_min_p50,parada3_pct,parada3_noche_p50,parada3_min_p50,parada4_pct,parada4_noche_p50,parada4_min_p50,plata_fin_media,plata_fin_p10,plata_fin_p90,mejoras_compradas_media\n");
+        var md = new StringBuilder();
+        md.AppendLine("| Variante | Perfil | Largo N1 / N5 / N10 (s) | Cola media (s) | Sin clientes | Atendidos/min | Strikes/noche | Cierra por strikes | Vivas N10 | Res. operativo/min | Parada 2 / 3 (noche · min) |");
+        md.AppendLine("|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|");
+        int checks = 0;
+        foreach (var (vname, o) in variants)
+        {
+            var d = LoadData(o);
+            for (int k = 0; k < profiles.Length; k++)
+            {
+                var p = profiles[k];
+                var sm = SimulateRuns(d, p, runs, nights, seed + k + 1);
+                float MeatCost(NightResult r) { float c = 0f; for (int i = 0; i < r.takenByCut.Length; i++) c += r.takenByCut[i] * d.cuts[i].buy; return c; }
+                float CoalCost(NightResult r) => r.coalPlaced * d.coalPrice / d.unitsPerBag;
+                float Op(NightResult r) => r.sales + r.tips - MeatCost(r) - CoalCost(r);
+                for (int n = 0; n < nights; n++)
+                {
+                    var l = sm.perNight[n];
+                    if (l.Count == 0) continue;
+                    foreach (var r in l)
+                    {
+                        // Autochequeo: una noche que no cerró por strikes dura al menos su reloj, y la cola nunca es negativa.
+                        if (r.tail < 0f || (!r.endedByStrikes && r.length + 0.51f < r.clock))
+                            throw new InvalidOperationException($"Ritmo inconsistente: {vname}/{p.name} noche {r.night} largo {r.length} reloj {r.clock} cola {r.tail}");
+                        checks++;
+                    }
+                    float A(Func<NightResult, float> f) => l.Average(f);
+                    var len = l.Select(r => r.length).ToList();
+                    var tail = l.Select(r => r.tail).ToList();
+                    float okServed = A(r => r.served - r.badCooking);
+                    float sales = A(r => r.sales), tips = A(r => r.tips);
+                    night.AppendLine(string.Join(",", new[] {
+                        vname, p.name.Replace(",", ";"), (n + 1).ToString(), l.Count.ToString(), F(A(r => r.clock)),
+                        F(len.Average()), F(Q(len, .1f)), F(Q(len, .5f)), F(Q(len, .9f)), F(tail.Average()), F(Q(tail, .9f)),
+                        F(100f * A(r => r.idleSeconds / Mathf.Max(1f, r.length))), F(100f * A(r => r.fullSeatsSeconds / Mathf.Max(1f, r.length))),
+                        F(A(r => r.seatSeconds / Mathf.Max(1f, r.length))), F(A(r => r.feedbackSeatSeconds)),
+                        F(A(r => r.arrived)), F(A(r => r.turnedAway)), F(okServed), F(A(r => (r.served - r.badCooking) / Mathf.Max(1f, r.length / 60f))),
+                        F(A(r => r.lostPatience)), F(A(r => r.badCooking)), F(A(r => r.lostByMeat + r.lostByCoal)), F(A(r => r.substitutions)),
+                        F(A(r => r.strikes)), F(100f * l.Count(r => r.endedByStrikes) / l.Count),
+                        F(sales), F(tips), F(sales > 0f ? 100f * tips / sales : 0f), F(A(MeatCost)), F(A(CoalCost)), F(A(Op)),
+                        F(A(r => Op(r) / Mathf.Max(1f, r.length / 60f))), F(A(r => r.coalPlaced)), F(A(r => r.coalPlaced / Mathf.Max(1f, r.served - r.badCooking))),
+                        F(100f * A(r => r.coalBurnSeconds > 0f ? r.coalIdleSeconds / r.coalBurnSeconds : 0f)),
+                        F(A(r => r.cutsTaken)), F(A(r => r.cutsWasted)), F(A(r => r.coalEnd)), F(A(r => r.meatEnd)), F(A(r => r.moneyEnd)),
+                        F(A(r => r.spentUpgrades)), F(A(r => r.stopAfter) + 1f), F(100f * l.Count(r => r.blocked || r.strikeDefeat) / l.Count) }));
+                }
+
+                // Nivel run: minutos jugados (solo servicio, sin tienda) hasta cada parada.
+                var stopCols = new List<string>();
+                var stopMd = new List<string>();
+                for (int st = 1; st <= 3; st++)
+                {
+                    var whenN = new List<float>(); var whenM = new List<float>();
+                    foreach (var list in sm.perNightByRun)
+                    {
+                        int first = list.FindIndex(r => r.stopAfter >= st);
+                        if (first < 0) continue;
+                        whenN.Add(first + 1);
+                        whenM.Add(list.Take(first + 1).Sum(r => r.length) / 60f);
+                    }
+                    float pct = 100f * whenN.Count / sm.runs;
+                    stopCols.Add(F(pct)); stopCols.Add(whenN.Count > 0 ? F(Q(whenN, .5f)) : ""); stopCols.Add(whenM.Count > 0 ? F(Q(whenM, .5f)) : "");
+                    if (st <= 2) stopMd.Add(whenN.Count > 0 ? $"N{Q(whenN, .5f):0} · {Q(whenM, .5f):0} min ({pct:0}%)" : "—");
+                }
+                var last = sm.perNightByRun.Select(lst => lst[lst.Count - 1]).ToList();
+                var money = last.Select(r => r.moneyEnd).ToList();
+                int alive = sm.runs - sm.blockedRuns - sm.strikeDefeatRuns;
+                run.AppendLine(string.Join(",", new[] {
+                    vname, p.name.Replace(",", ";"), sm.runs.ToString(), F(100f * alive / sm.runs), F(100f * sm.blockedRuns / sm.runs), F(100f * sm.strikeDefeatRuns / sm.runs),
+                    F((float)sm.perNightByRun.Average(lst => lst.Sum(r => r.length) / 60f)) }
+                    .Concat(stopCols).Concat(new[] { F(money.Average()), F(Q(money, .1f)), F(Q(money, .9f)),
+                    F((float)sm.perNightByRun.Average(lst => lst.Sum(r => r.spentUpgrades))) })));
+
+                var all = sm.perNight.SelectMany(x => x).ToList();
+                string L(int n) => n <= nights && sm.perNight[n - 1].Count > 0 ? sm.perNight[n - 1].Average(r => r.length).ToString("0") : "—";
+                md.AppendLine($"| {vname} | {p.name} | {L(1)} / {L(5)} / {L(10)} | {all.Average(r => r.tail):0} | {100f * all.Average(r => r.idleSeconds / Mathf.Max(1f, r.length)):0}% | " +
+                              $"{all.Average(r => (r.served - r.badCooking) / Mathf.Max(1f, r.length / 60f)):0.00} | {all.Average(r => r.strikes):0.00} | {Pct(all.Count(r => r.endedByStrikes), all.Count)} | " +
+                              $"{Pct(alive, sm.runs)} | ${all.Average(r => Op(r) / Mathf.Max(1f, r.length / 60f)):0} | {string.Join(" / ", stopMd)} |");
+            }
+        }
+        string dir = Path.Combine(Directory.GetParent(Application.dataPath).FullName, relDir);
+        Directory.CreateDirectory(dir);
+        // Se puede correr por tandas: si el archivo ya existe, se agregan filas sin repetir el encabezado.
+        void Save(string file, StringBuilder sb, int headerLines)
+        {
+            string path = Path.Combine(dir, file), text = sb.ToString();
+            if (File.Exists(path)) for (int i = 0; i < headerLines; i++) text = text.Substring(text.IndexOf('\n') + 1);
+            File.AppendAllText(path, text);
+        }
+        Save("resultados-simulaciones.csv", night, 1);
+        Save("resultados-runs.csv", run, 1);
+        Save("resumen-simulaciones.md", md, 2);
+        return $"OK ({checks} noches verificadas)\n" + md;
+    }
+
+    public static string CookTimeTable(Dictionary<string, (float a, float b, float s)> overrides = null, bool allCatalogCuts = false)
     {
         var d = LoadData(null);
         var sb = new StringBuilder("| Corte | Celdas | Brasas | Hecho (s) | Jugoso (s) | Pasado (s) | Margen antes de quemar (s) | $/s de parrilla (plato, Hecho) |\n|---|---:|---:|---:|---:|---:|---:|---:|\n");
-        foreach (var c in d.cuts)
+        // allCatalogCuts: también los cortes que ningún cliente pide (no están en availableOrderCuts).
+        var cutList = !allCatalogCuts ? d.cuts : AssetDatabase.LoadAssetAtPath<FoodCatalogSO>("Assets/Data/Config/FoodCatalog.asset").GetAllCuts()
+            .Select(m => new CutData { so = m, name = m.itemName, w = Mathf.Max(1, m.GrillSpace.x), h = Mathf.Max(1, m.GrillSpace.y) }).ToList();
+        foreach (var c in cutList)
         foreach (bool rotated in c.w != c.h ? new[] { false, true } : new[] { false })
         {
             float S = c.so.GetHeatScale();

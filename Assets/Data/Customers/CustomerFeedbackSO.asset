@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcd945a0033adae4ba6de1e48d22ee73, type: 3}
   m_Name: CustomerFeedbackSO
   m_EditorClassIdentifier: 
-  feedbackDuration: 4
+  feedbackDuration: 2.5
   economicFeedbackDelay: 0.35
   exitAnimationDuration: 0.25
   positiveColor: {r: 0.18, g: 0.8, b: 0.44, a: 1}

@@ -1,0 +1,49 @@
+sistema,parametro,valor_efectivo,default_codigo,ubicacion,nota
+Tiempo,dayDurationSeconds,300,300,GameScene/DayClock,06:30-21:00
+Tiempo,openingHour/closingHour,6.5/21,6.5/21,GameScene/DayClock,
+Clientes,maxSimultaneousCustomers,3,4,GameScene/CustomerSystem,+1 por nivel de Mesa extra
+Clientes,customersFirstNight,21,20,GameScene/CustomerSystem,solo tasa de llegada
+Clientes,customersAddedPerNight,4,5,GameScene/CustomerSystem,
+Clientes,maximumCustomersPerNight,63,70,GameScene/CustomerSystem,
+Clientes,affluenceCurve,0:0.8 0.1:1.1 0.23:1.61 0.4:2 0.5:1.8 0.53:1.74 0.7:1.54 0.75:1.75 0.93:2.1 1:1.7,ver DefaultAffluenceCurve,GameScene/CustomerSystem,normalizada por su promedio
+Clientes,spawnWeight Apurado/Camionero/Normal/Turista,0/0/0/0,1,GameScene/CustomerSystem,fallback uniforme
+Clientes,patienceMultiplier Apurado/Camionero/Normal/Turista,1/1.9/1.4/1.5,1,GameScene/CustomerSystem,
+Clientes,basePatienceSeconds,95,30,GameScene/CustomerSystem,
+Clientes,firstNightPatienceBonus,0.25,0,GameScene/CustomerSystem,
+Clientes,patienceBonusNights,2,1,GameScene/CustomerSystem,
+Clientes,simpleOpeningOrdersFirstNight,2,0,GameScene/CustomerSystem,
+Clientes,patienceLossPerNight,0.015,0,GameScene/CustomerSystem,desde N4
+Clientes,minPatienceFactor,0.85,0.85,GameScene/CustomerSystem,
+Pedidos,availableOrderCuts (peso),Chorizo 5; Tira 4; Vacio 2; Costillita 2,,GameScene/CustomerSystem,Paty/Chinchulin/Pata/Matambre ausentes
+Pedidos,toppingOrderChance / maxToppings,0.4 / 2,,GameScene/CustomerSystem,
+Pedidos,sideOrderChance / maxSides,0.4 / 1,,GameScene/CustomerSystem,
+Feedback,feedbackDuration,4,4,Assets/Data/Customers/CustomerFeedbackSO.asset,el lugar queda ocupado
+Strikes,maxStrikes,3,,GameScene/StrikeSystem,
+Derrota,baseMeatRequirement / meatRequirementPerDay,5 / 1,,Assets/Data/Config/RunDefeatConfig.asset,
+Derrota,baseCoalRequirement / coalRequirementPerDay,10 / 1,,Assets/Data/Config/RunDefeatConfig.asset,
+Derrota,maxConsecutiveStrikeNights,3,,Assets/Data/Config/RunDefeatConfig.asset,
+Economia,startingMoney,1000,,GameScene/PlayerWallet,
+Economia,initialStock,Chorizo 10; Tira 8; Carbon 24,,GameScene/CoolerSystem,
+Economia,ReducedPriceMultiplier,0.5,0.5,CookingDeliveryEvaluator.cs (const),
+Propinas,normal/camionero/apurado/turista,0.10/0.08/0.12/0.18,,Assets/Resources/TipRules.asset,
+Propinas,offByOneQuality,0.4,,Assets/Resources/TipRules.asset,
+Propinas,speedFactor min/max; excellentPatience,0.35/1.2; 0.5,,Assets/Resources/TipRules.asset,
+Propinas,toppingBonus; streakBonusPerStep; streakMaxSteps,0.02; 0.02; 4,0.02; 0.015; 4,Assets/Resources/TipRules.asset,
+Carbon,maxBurnTime,100,,Assets/Data/Coal/CoalData.asset,
+Carbon,basePrice / unitsPerBag,140 / 10,,Assets/Data/Coal/CoalData.asset,
+Carbon,estimatedCoalConsumption,8,8,Assets/Data/Config/ShopConfig.asset,consumo real 14-20
+Carbon,stackWeights / maxPerCell,1 / 0.307 / 0.153 ; 3,,GridSlot.cs,
+Coccion,cookSpeedBonusPerState / idleSideHeatFactor / idleSideSlowdownPerState,0.07 / 0.3 / 0.3,,Assets/Prefabs/Grill/Meat1.prefab,
+Corte,Chorizo,compra 65; plato 140; sandwich 150; escala 240; 1x2; parada 1,,Assets/Data/Cuts/Chorizo.asset,
+Corte,Tira de asado,compra 118; plato 230; escala 600; 2x2; parada 1,,Assets/Data/Cuts/Tira de asado.asset,
+Corte,Vacio,compra 145; plato 270; sandwich 270; escala 390; 2x1; parada 2,,Assets/Data/Cuts/Vacio.asset,
+Corte,Paty,compra 60; sandwich 135; escala 150; 1x1; parada 2,,Assets/Data/Cuts/Paty.asset,no se pide
+Corte,Costillita de cerdo,compra 135; plato 280; escala 750; 2x2; parada 3,,Assets/Data/Cuts/Costillita de cerdo.asset,
+Corte,Chinchulin,compra 90; plato 190; escala 510; 2x2; parada 3,,Assets/Data/Cuts/Chinchulin.asset,no se pide
+Corte,Pata de pollo,compra 75; plato 160; escala 180; 1x1; parada 4,,Assets/Data/Cuts/Pata de pollo.asset,no se pide
+Corte,Matambre,compra 125; plato 250; escala 660; 2x2; parada 4,,Assets/Data/Cuts/Matambre.asset,no se pide
+Ruta,Rio Gallegos / Bariloche / Mendoza / Cachi,0 / 1800 / 3000 / 5000,,Assets/Data/Locations/*.asset,ruta RutaModoRapido
+Mejora,TipUpgrade (Frasco),400 x3; +25% propina,,Assets/Data/Upgrades/TipUpgrade.asset,parada 1
+Mejora,RadioUpgrade,1500 x2; +10% paciencia,,Assets/Data/Upgrades/RadioUpgrade.asset,parada 2; nivel 2 desde Cachi
+Mejora,CustomerCapacityUpgrade (Mesa extra),2500 x3; +1 lugar,,Assets/Data/Upgrades/CustomerCapacityUpgrade.asset,parada 2; niveles 2-3 desde Cachi
+Mejora,CoalBurnTimeUpgrade (Quebracho),1200 x1; brasa 200 s,,Assets/Data/Upgrades/CoalBurnTimeUpgrade.asset,parada 3
