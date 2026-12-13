@@ -7783,6 +7783,10 @@ PrefabInstance:
       value: 0.015
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: skinIdles.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: spawnIntervalSeconds
       value: 14
       objectReference: {fileID: 0}
@@ -7798,6 +7802,30 @@ PrefabInstance:
       propertyPath: firstNightPatienceBonus
       value: 0.25
       objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: skinIdles.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 1d11191702322d349adebbab3c571816, type: 2}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: skinIdles.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: d0ef36a39590a3c45896bf44f667afad, type: 2}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: skinIdles.Array.data[2]
+      value: 
+      objectReference: {fileID: 11400000, guid: 9066b179f15a47844b26d198ee7d32db, type: 2}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: skinIdles.Array.data[3]
+      value: 
+      objectReference: {fileID: 11400000, guid: 561b709d31664204a8ad77469e18ccf1, type: 2}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: skinIdles.Array.data[4]
+      value: 
+      objectReference: {fileID: 11400000, guid: 344aabd33cb60694d833bc7dacaecd9d, type: 2}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: skinIdles.Array.data[5]
+      value: 
+      objectReference: {fileID: 11400000, guid: acec8b9bc575b16409d3cefd08dd4b29, type: 2}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: customerSkins.Array.size
       value: 5

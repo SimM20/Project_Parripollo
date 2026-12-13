@@ -99,6 +99,10 @@ public class CustomerSystem : MonoBehaviour
              "clientes simultaneos que imagenes en el pool, se repite igual.")]
     [SerializeField] private bool avoidRepeatedSkinsOnScreen = true;
 
+    [Tooltip("Respiración de cada imagen (incluida la del cliente especial). Se busca por la imagen " +
+             "base; una imagen sin entrada acá se queda quieta.")]
+    [SerializeField] private List<CustomerIdleAnimationSO> skinIdles = new List<CustomerIdleAnimationSO>();
+
     [Header("Cliente especial")]
     [Tooltip("Imagen del cliente que viene cada tanto, como evento (el enano bostero). No va en " +
              "Customer Skins: aparece a lo sumo una vez por día y solo los días que sale el sorteo.")]
@@ -769,7 +773,7 @@ public class CustomerSystem : MonoBehaviour
         if (skin != null && skin == specialSkin)
             specialCustomer = customer;
 
-        view.ApplySkin(skin);
+        view.ApplySkin(skin, FindIdleFor(skin));
         view.Init(customer, this);
 
         slotViews[slotIndex] = view;
@@ -1451,6 +1455,20 @@ public class CustomerSystem : MonoBehaviour
 
         DayClock clock = DayClock.Instance;
         return clock != null && clock.Normalized01 >= specialSkinArrivalPoint;
+    }
+
+    /// <summary>Respiración configurada para esa imagen, o null si no tiene.</summary>
+    private CustomerIdleAnimationSO FindIdleFor(Sprite skin)
+    {
+        if (skin == null) return null;
+
+        for (int i = 0; i < skinIdles.Count; i++)
+        {
+            if (skinIdles[i] != null && skinIdles[i].BaseSkin == skin)
+                return skinIdles[i];
+        }
+
+        return null;
     }
 
     /// <summary>True si alguno de los clientes que están en pantalla ya tiene puesta esa imagen.</summary>

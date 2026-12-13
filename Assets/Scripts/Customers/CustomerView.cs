@@ -102,6 +102,15 @@ public class CustomerView : MonoBehaviour, IWorldPointerDownHandler, IWorldPoint
     // Con otra imagen se corren lo mismo que cambia la cabeza (ver AlignOverlaysToSkin).
     private float skinBaseTop;
     private bool hasSkinBaseTop;
+
+    // Respiración: cuadros de la imagen que le tocó. Null = cuerpo quieto.
+    private CustomerIdleAnimationSO idle;
+    private CustomerIdleAnimationSO.Frame[] idleFrames;
+    private bool idleAngry;
+    // Le gustó lo que recibió: durante ese feedback no pone cara de enojado aunque quede poca paciencia.
+    private bool calmedByFeedback;
+    private int idleFrame;
+    private float idleFrameLeft;
     private Vector3 orderBubbleBasePosition;
 
     // Raiz visual: todos los hijos (cuerpo, barra, burbujas) cuelgan de aca. El collider de pick
@@ -125,8 +134,11 @@ public class CustomerView : MonoBehaviour, IWorldPointerDownHandler, IWorldPoint
     /// <summary>Burbuja de pedido de este cliente (base + expandida).</summary>
     public CustomerOrderBubble OrderBubble => orderBubble;
 
-    /// <summary>Imagen que tiene puesta ahora mismo este cliente, o null si no hay renderer de cuerpo.</summary>
-    public Sprite CurrentSkin => skinRenderer != null ? skinRenderer.sprite : null;
+    /// <summary>
+    /// Imagen base que le tocó a este cliente (no el cuadro de idle que se ve ahora), o null si se
+    /// quedó con la del prefab. Es la identidad que usa CustomerSystem para no repetir dibujos.
+    /// </summary>
+    public Sprite CurrentSkin { get; private set; }
 
     // Con "Enter Play Mode" sin domain reload el estatico sobrevive entre sesiones de play.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -301,8 +313,9 @@ public class CustomerView : MonoBehaviour, IWorldPointerDownHandler, IWorldPoint
     /// Pone la imagen del cuerpo. La pinta del cliente no depende de su tipo: el pool vive en
     /// <see cref="CustomerSystem"/> y sortea una al spawnear, asi que el mismo dibujo puede
     /// tocarle a un apurado o a un camionero. Con null se deja la del prefab.
+    /// <paramref name="idleAnimation"/> es la respiración de esa imagen; null = queda quieta.
     /// </summary>
-    public void ApplySkin(Sprite skin)
+    public void ApplySkin(Sprite skin, CustomerIdleAnimationSO idleAnimation = null)
     {
         if (skin == null) return;
 
@@ -319,8 +332,51 @@ public class CustomerView : MonoBehaviour, IWorldPointerDownHandler, IWorldPoint
             return;
         }
 
+        CurrentSkin = skin;
         skinRenderer.sprite = skin;
+        // Con la imagen base puesta: los cuadros de idle no tienen que mover burbuja ni barra.
         AlignOverlaysToSkin();
+        StartIdle(idleAnimation);
+    }
+
+    /// <summary>Arranca en un cuadro al azar, para que los clientes no respiren sincronizados.</summary>
+    private void StartIdle(CustomerIdleAnimationSO animation)
+    {
+        idle = animation != null && animation.GetFrames(false).Length > 0 ? animation : null;
+        if (idle == null) return;
+
+        idleAngry = false;
+        idleFrames = idle.GetFrames(false);
+        ShowIdleFrame(UnityEngine.Random.Range(0, idleFrames.Length));
+    }
+
+    /// <summary>Mismo umbral que la barra: se enoja justo cuando ella empieza a latir y temblar.</summary>
+    private bool IsRunningOutOfPatience =>
+        customer != null && !calmedByFeedback && customer.Patience01 < urgentThreshold;
+
+    private void TickIdle()
+    {
+        if (idle == null || skinRenderer == null) return;
+
+        bool angry = IsRunningOutOfPatience;
+        if (angry != idleAngry)
+        {
+            idleAngry = angry;
+            idleFrames = idle.GetFrames(angry);
+            ShowIdleFrame(0);
+            return;
+        }
+
+        idleFrameLeft -= Time.deltaTime;
+        if (idleFrameLeft <= 0f)
+            ShowIdleFrame((idleFrame + 1) % idleFrames.Length);
+    }
+
+    private void ShowIdleFrame(int index)
+    {
+        idleFrame = index;
+        idleFrameLeft = idleFrames[index].seconds;
+        skinRenderer.sprite = idleFrames[index].sprite;
     }
 
     /// <summary>
@@ -525,6 +581,7 @@ public class CustomerView : MonoBehaviour, IWorldPointerDownHandler, IWorldPoint
     void Update()
     {
         UpdateVisualMotion();
+        TickIdle();
 
         if (customer == null || patienceBar == null) return;
 
@@ -717,6 +774,9 @@ public class CustomerView : MonoBehaviour, IWorldPointerDownHandler, IWorldPoint
 
         // Feedback sonoro por categoría
         CustomerFeedbackCategory category = state.GetCategory();
+        calmedByFeedback = category == CustomerFeedbackCategory.Positive ||
+                           category == CustomerFeedbackCategory.Intermediate;
+
         if (category == CustomerFeedbackCategory.Positive)
             AudioManager.Instance?.PlayPositiveFeedback();
         else if (category == CustomerFeedbackCategory.Intermediate)
@@ -751,6 +811,7 @@ public class CustomerView : MonoBehaviour, IWorldPointerDownHandler, IWorldPoint
                     if (isMissingReplacement && customer != null)
                     {
                         customer.EndFeedback();
+                        calmedByFeedback = false;
                         patienceBar?.Show();
 
                         // El cambio por faltante deja al cliente en su slot con un pedido

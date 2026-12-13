@@ -384,6 +384,15 @@
 > loza, con la paleta de los sprites viejos (`Build/SaucePalette.cs`). Al cortar, la cola termina de caer en gotas. Mismo
 > registro, undo, stock, marcador y arrastre del plato. `BuildFoodDropZone.TryGetNearestPlateSurface` (nuevo). Sección 3.4 →
 > *Verter*.
+> Última actualización parcial: **2026-12-13** (rama `development`) — **respiración (idle) de los clientes**: `Personaje POV 1-6`
+> tienen spritesheet en `Art/Sprites/Customers/Idle/` (cuadros de 300x500, mismo pivote y PPU que la imagen base) y un
+> `CustomerIdleAnimationSO` (imagen base + cuadros + segundos por cuadro) en `Data/Customers/`. `CustomerSystem.skinIdles` los
+> lista y los busca por imagen base; `CustomerView` los reproduce en su `Update` arrancando en un cuadro al azar. Una imagen
+> sin SO queda quieta. `CustomerView.CurrentSkin` es ahora la imagen **base**, no el sprite que se ve: no
+> comparar contra `skinRenderer.sprite`. Los cuadros salen del PNG: si cambia la imagen base hay que rehacer su spritesheet.
+> **Enojo**: el mismo SO lleva `angryFrames` (spritesheets en `Art/Sprites/Customers/Enojado/`: más agitado, cejas, boca y piel
+> roja). `CustomerView` cambia a esos cuadros mientras `Patience01 < urgentThreshold` (el umbral de la barra, 0.2) y vuelve a
+> los tranquilos si la paciencia se recupera o si el feedback es positivo o intermedio. Sin `angryFrames` sigue con la tranquila.
 
 ---
 
