@@ -2,6 +2,13 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-14** (rama `SpriteSheets-Fondo`) — **vacas en el menú principal**.
+> `Background/CowWalkers.cs` en `Prefabs/Environment/Vacas.prefab`, agregado como hijo de `FondoCicloDia/Paisaje` **solo en la
+> instancia de `MainMenuScene`**: el prefab `FondoCicloDia` no las tiene, así que no aparecen en la jornada, en la tienda ni en
+> las variantes. `count` (8 por defecto) reparte las razas parejo; caminan, pastan y mastican por la tierra (filas 138-232 del
+> lienzo). `DayCycle/Vaca/Vaca_Sheet.png`: 6 razas (filas) x 21 cuadros de 46x32 (idle 0-4, caminata 5-12, bajar la cabeza
+> 13-14, comer 15-18, masticar 19-20), mira a la derecha. Avanzan 1 px por cuadro de caminata para que las patas no patinen.
+> `SortingGroup` en -4: delante del `Transito` (-5), porque las de atrás asoman la cabeza sobre la ruta.
 > Última actualización parcial: **2026-12-14** (rama `SpriteSheets-Fondo`) — **pingüinos que se caen al hacerles click**.
 > `PenguinWalkers` suma los estados `Fall` → `Down` (1,2 a 2 s en el piso) → `GetUp` → idle. Cuadros en
 > `DayCycle/Pinguino/Pinguino_Caida_Sheet.png` (7 de 24x16: 0-2 caída, 3-4 tirado en loop, 5-6 se levanta; pivote abajo al centro).
