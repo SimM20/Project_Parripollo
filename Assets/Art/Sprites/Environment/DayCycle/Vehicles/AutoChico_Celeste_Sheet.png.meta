@@ -1,0 +1,655 @@
+fileFormatVersion: 2
+guid: 232d44ee27c5f874488662e935f8705a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.32222223, y: 0}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AutoChico_Celeste_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebaf82ecf37715d4da604f7331e2f67f
+      internalID: -1603212325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_01
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78eca6c292d45ac41bfa389b0fbb378c
+      internalID: 1280281679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_02
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96eb94f5d691e5f45bc643a354082c2d
+      internalID: 1842073036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_03
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9427225fe80ff3344951f14fba66b302
+      internalID: 108568644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_04
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66cb5f34a83bc5f4cb72d706d38ef8f2
+      internalID: 1894618101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_05
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bd1082ab944fcf42affcabe78203dd3
+      internalID: -2122828050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d7d5bfe3ed6d3f4e9ca86bfe86dc29e
+      internalID: -1728680017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_07
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 295efcbcd97b5a44e8a3a0fb479c8d89
+      internalID: -698426827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_08
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a49b02dde1a51d14ab7f6adebb9991ff
+      internalID: 1055376421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_09
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60b7809aa53668b4b97e86555f7d0f18
+      internalID: 1160043622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_10
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e82ce9102729a049a5fd32cf275bd10
+      internalID: -1671206661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 087ea359c56b221489d97dc9279aec7f
+      internalID: -503604906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d90b8cb0368fd4a43b1817aed7856f69
+      internalID: -1590529392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_13
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9c5552555c405c4ca77f80b92c473ef
+      internalID: 1062222626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_14
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91bd2879378fbf04fbcae7ab28b1298b
+      internalID: 1631961231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_15
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0b2cd6b1af11d744ac2eb6bb4a954db
+      internalID: -905136376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_16
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc47be4859cbb714e879b44445e2c6f4
+      internalID: 925662008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_17
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e338b462c60d2a498defd1e0f4f6d31
+      internalID: 1795190785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3258c455907f41741af5c9958eedce28
+      internalID: 1507811075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_19
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4379fc683c77d284aa8d2019a4a4310d
+      internalID: 1181641495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_20
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3db5f47206e93ee4b88e03e5fd9b76e5
+      internalID: -488985793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_21
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f7fd53c3f26d0348b3dec8fe895f905
+      internalID: 1335749618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_22
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15184d19b66587b438edef0fe4fd2a79
+      internalID: -645084137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Celeste_23
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0948d342ade19d54ebfcc1da50e942e3
+      internalID: 551062921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      AutoChico_Celeste_00: -1603212325
+      AutoChico_Celeste_01: 1280281679
+      AutoChico_Celeste_02: 1842073036
+      AutoChico_Celeste_03: 108568644
+      AutoChico_Celeste_04: 1894618101
+      AutoChico_Celeste_05: -2122828050
+      AutoChico_Celeste_06: -1728680017
+      AutoChico_Celeste_07: -698426827
+      AutoChico_Celeste_08: 1055376421
+      AutoChico_Celeste_09: 1160043622
+      AutoChico_Celeste_10: -1671206661
+      AutoChico_Celeste_11: -503604906
+      AutoChico_Celeste_12: -1590529392
+      AutoChico_Celeste_13: 1062222626
+      AutoChico_Celeste_14: 1631961231
+      AutoChico_Celeste_15: -905136376
+      AutoChico_Celeste_16: 925662008
+      AutoChico_Celeste_17: 1795190785
+      AutoChico_Celeste_18: 1507811075
+      AutoChico_Celeste_19: 1181641495
+      AutoChico_Celeste_20: -488985793
+      AutoChico_Celeste_21: 1335749618
+      AutoChico_Celeste_22: -645084137
+      AutoChico_Celeste_23: 551062921
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -20,6 +20,10 @@ using UnityEngine.Rendering;
 /// ruta), así de noche quedan tan oscuros como el asfalto. Las luces (faros con su haz y luces
 /// traseras) no se tiñen: se prenden según <see cref="lightsByHour"/>.
 ///
+/// Animación (opcional, por tipo): <see cref="VehicleType.rollCycles"/> tiene los frames de cada
+/// carrocería con las ruedas girando. El frame sale de la distancia recorrida, no del tiempo: las
+/// ruedas giran según la velocidad del vehículo. Sin frames, se usa el sprite quieto.
+///
 /// <see cref="occluders"/>: recortes del paisaje que están delante de la ruta (el poste del cartel
 /// RUTA 40). Se dibujan encima de los vehículos con el mismo tinte que el paisaje: sin un vehículo
 /// detrás no se distinguen del dibujo de abajo.
@@ -35,6 +39,14 @@ using UnityEngine.Rendering;
 [RequireComponent(typeof(SortingGroup))]
 public class RoadTraffic : MonoBehaviour, IDayCycleVisual
 {
+    /// <summary>Un ciclo de frames con las ruedas girando.</summary>
+    [Serializable]
+    public class RollCycle
+    {
+        [Tooltip("Frames en orden, mirando a la DERECHA. Mismo tamaño en unidades y mismo pivote que la carrocería quieta.")]
+        public Sprite[] frames;
+    }
+
     [Serializable]
     public class VehicleType
     {
@@ -47,6 +59,19 @@ public class RoadTraffic : MonoBehaviour, IDayCycleVisual
 
         [Tooltip("Opcional. Faros con su haz y luces traseras, prendidos. Mismo lienzo y pivote que las carrocerías.")]
         public Sprite lights;
+
+        [Tooltip("Opcional. Ruedas girando: un ciclo por carrocería, en el MISMO orden que Bodies. " +
+                 "La carrocería que no tenga el suyo pasa quieta.")]
+        public RollCycle[] rollCycles;
+
+        [Tooltip("Opcional. Las luces en cada frame del ciclo, para que acompañen el rebote de la " +
+                 "carrocería. Misma cantidad que los frames; si no, se usa Lights.")]
+        public Sprite[] lightsFrames;
+
+        [Tooltip("Distancia que recorre un ciclo completo, en unidades con escala 1. Con un ciclo de " +
+                 "2 vueltas y ruedas de 8 px a PPU 25: 2 x pi x 0,32 = 2,01.")]
+        [Min(0.01f)]
+        public float cycleDistance = 2.01f;
 
         [Tooltip("Peso al sortear el próximo vehículo. 0 = no sale.")]
         [Min(0f)]
@@ -95,6 +120,11 @@ public class RoadTraffic : MonoBehaviour, IDayCycleVisual
         public SpriteRenderer lights;
         public int laneIndex;
         public float speed;
+
+        public Sprite[] frames;        // null = sin animación
+        public Sprite[] lightsFrames;  // null = luces quietas
+        public float cycleLength;      // en unidades locales, ya con la escala del carril
+        public int frame;
 
         // Todo en el sentido de circulación, en unidades locales: x = ±distance.
         public float distance;
@@ -284,7 +314,8 @@ public class RoadTraffic : MonoBehaviour, IDayCycleVisual
         if (type == null)
             return false;
 
-        Sprite body = type.bodies[UnityEngine.Random.Range(0, type.bodies.Length)];
+        int bodyIndex = UnityEngine.Random.Range(0, type.bodies.Length);
+        Sprite body = type.bodies[bodyIndex];
 
         if (body == null)
             return false;
@@ -300,6 +331,14 @@ public class RoadTraffic : MonoBehaviour, IDayCycleVisual
         vehicle.lights.flipX = flip;
         vehicle.lights.sortingOrder = lane.sortingOrder + 1;
         vehicle.gameObject.transform.localScale = new Vector3(lane.scale, lane.scale, 1f);
+
+        vehicle.frames = FramesFor(type, bodyIndex);
+        vehicle.lightsFrames = vehicle.frames != null && type.lightsFrames != null &&
+                               type.lightsFrames.Length == vehicle.frames.Length
+            ? type.lightsFrames
+            : null;
+        vehicle.cycleLength = Mathf.Max(0.01f, type.cycleDistance) * lane.scale;
+        vehicle.frame = -1;
 
         // Los sprites miran a la derecha: en el sentido de circulación, min.x es la cola y max.x la
         // punta (con el haz de luz, si tiene). Espejado vale igual.
@@ -360,11 +399,43 @@ public class RoadTraffic : MonoBehaviour, IDayCycleVisual
     private static bool IsUsable(VehicleType type) =>
         type.weight > 0f && type.bodies != null && type.bodies.Length > 0;
 
+    private static Sprite[] FramesFor(VehicleType type, int bodyIndex)
+    {
+        if (type.rollCycles == null || bodyIndex >= type.rollCycles.Length)
+            return null;
+
+        Sprite[] frames = type.rollCycles[bodyIndex].frames;
+        return frames != null && frames.Length > 0 ? frames : null;
+    }
+
     private void Place(Vehicle vehicle)
     {
         Lane lane = lanes[vehicle.laneIndex];
         float x = lane.towardsRight ? vehicle.distance : -vehicle.distance;
         vehicle.gameObject.transform.localPosition = new Vector3(x, lane.y, 0f);
+        Roll(vehicle);
+    }
+
+    /// <summary>
+    /// El frame según la distancia recorrida. Vale para los dos sentidos: el carril que va a la
+    /// izquierda espeja el sprite, y con él el giro de las ruedas.
+    /// </summary>
+    private static void Roll(Vehicle vehicle)
+    {
+        if (vehicle.frames == null)
+            return;
+
+        float cycle = Mathf.Repeat(vehicle.distance / vehicle.cycleLength, 1f);
+        int frame = Mathf.Min((int)(cycle * vehicle.frames.Length), vehicle.frames.Length - 1);
+
+        if (frame == vehicle.frame)
+            return;
+
+        vehicle.frame = frame;
+        vehicle.body.sprite = vehicle.frames[frame];
+
+        if (vehicle.lightsFrames != null)
+            vehicle.lights.sprite = vehicle.lightsFrames[frame];
     }
 
     private void ApplyLook(Vehicle vehicle)

@@ -1,0 +1,655 @@
+fileFormatVersion: 2
+guid: 00c6157e98e6cd14da405cc38b9a8f76
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.40804598, y: 0}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Micro_Blanco_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 420
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9205b1d2bfba2e4bb8c25ea71e69c29
+      internalID: 776118771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_01
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 420
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10615132aab26c84992ef4956834b4b6
+      internalID: 1114717180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_02
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 420
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 633849a5d5e5cdd43ae780abaabdecf2
+      internalID: -1786438658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_03
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 420
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9695e0ae6eae29a4895cdbb90ac8c9e0
+      internalID: -818791837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3e884de5a009c1449f04678dfa76a38
+      internalID: -1372423355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_05
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 336
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 424600e06a338d64bb44781daa13f8fd
+      internalID: -1354171753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_06
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 336
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1830dcfbe4bb60f49b1b902420364c1a
+      internalID: 1306722500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_07
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 336
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 170f163248108f6478b32dce76a9c655
+      internalID: -1920765795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 252
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d57f8088bc12abe41b177fc9ff2a9346
+      internalID: -854614080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_09
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 252
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3eeff2f6f205e248a7fa1a4fee2f6d5
+      internalID: -1194107593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_10
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 252
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59a02c933f7aa59489992519e512c644
+      internalID: -1289820636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_11
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 252
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0d003c472edd4e41830ff838bc29b1c
+      internalID: 494144937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c51d7740f9143d479c71ba2975f587b
+      internalID: -1095043487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_13
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 168
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1c029712e7cb7e4c8086d7f91ae671a
+      internalID: -2017872479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_14
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 168
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8629af2372274ae48a092200ee673fa6
+      internalID: 1735938657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_15
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 168
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71374f5cc795ec64780ee529b2739f7f
+      internalID: -1861523753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 84
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97f5bb595fc518a458376f35d2692aba
+      internalID: -897798596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_17
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 84
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fdb8c0d3a810ee499cd65695159edb1
+      internalID: -744612421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_18
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 84
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ebfa7db17fc8844895198b0ecb6dc6e
+      internalID: -1188708640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_19
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 84
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c504d840f84dcb4ca34f90db34fcb1b
+      internalID: -2064004256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ff02f5557b18e542ae930130568d193
+      internalID: 717776791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_21
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 0
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a19fcb21292874d48a05272cf7206c2a
+      internalID: 474476343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_22
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 0
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67a03e98db1c5364ca957cf6ea4e76cb
+      internalID: 1559110113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Blanco_23
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 0
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f91edf2fbea5fb40904105d8e48aed6
+      internalID: 641778192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Micro_Blanco_00: 776118771
+      Micro_Blanco_01: 1114717180
+      Micro_Blanco_02: -1786438658
+      Micro_Blanco_03: -818791837
+      Micro_Blanco_04: -1372423355
+      Micro_Blanco_05: -1354171753
+      Micro_Blanco_06: 1306722500
+      Micro_Blanco_07: -1920765795
+      Micro_Blanco_08: -854614080
+      Micro_Blanco_09: -1194107593
+      Micro_Blanco_10: -1289820636
+      Micro_Blanco_11: 494144937
+      Micro_Blanco_12: -1095043487
+      Micro_Blanco_13: -2017872479
+      Micro_Blanco_14: 1735938657
+      Micro_Blanco_15: -1861523753
+      Micro_Blanco_16: -897798596
+      Micro_Blanco_17: -744612421
+      Micro_Blanco_18: -1188708640
+      Micro_Blanco_19: -2064004256
+      Micro_Blanco_20: 717776791
+      Micro_Blanco_21: 474476343
+      Micro_Blanco_22: 1559110113
+      Micro_Blanco_23: 641778192
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

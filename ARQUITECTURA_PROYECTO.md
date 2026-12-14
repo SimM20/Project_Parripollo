@@ -2759,7 +2759,7 @@ Vehículos que pasan cada tanto por la ruta dibujada en el `Paisaje`. Implementa
 
 | Campo de inspector | Valor | |
 |---|---|---|
-| `vehicleTypes` | 6 tipos | `{ label, bodies[], lights, weight, speed (mín, máx) }`. Auto (4 colores, peso 3), Auto chico (3, 2), Camioneta (3, 2), Camión (2, 1,2), Camión con acoplado (2, 1), Micro (2, 0,6). Autos ~2,5–3,6 u/s, camiones ~1,8–2,5 |
+| `vehicleTypes` | 6 tipos | `{ label, bodies[], lights, rollCycles[], lightsFrames[], cycleDistance, weight, speed (mín, máx) }`. Auto (4 colores, peso 3), Auto chico (3, 2), Camioneta (3, 2), Camión (2, 1,2), Camión con acoplado (2, 1), Micro (2, 0,6). Autos ~2,5–3,6 u/s, camiones ~1,8–2,5 |
 | `lanes` | 2 carriles | `{ label, y, towardsRight, scale, speedMultiplier, haze, sortingOrder, spawnInterval }`. **Atrás**: `y = 1.46`, hacia la izquierda, escala 1,6 y velocidad × 0,8, `haze` azulado, order 0, cada 6–16 s. **Adelante**: `y = 0.76`, hacia la derecha, escala 2 y velocidad × 1, order 10, cada 5–14 s. Con escala 2 un pixel de arte mide lo mismo que el de los clientes; el camión con acoplado llega a la altura del cuello de un cliente y deja cielo libre arriba |
 | `roadHalfLength` | `9.6` | Media ruta (el `Paisaje` mide 19,2 u): los vehículos entran y salen justo afuera |
 | `minGap` | `3` | Espacio mínimo con el de adelante para entrar (en unidades: si se cambia la escala de los carriles, escalarlo igual) |
@@ -2777,6 +2777,11 @@ Vehículos que pasan cada tanto por la ruta dibujada en el `Paisaje`. Implementa
   espera `minGap` de espacio (si no, reintenta a los 0,5 s). Con velocidades constantes, nunca se pisan.
 - **Color.** Carrocería = tinte del `Paisaje` × `haze` del carril: de noche quedan tan oscuros como el asfalto. Las luces
   (hijo `Luces`, order del carril + 1) **no se tiñen**: solo cambian de alfa con `lightsByHour`.
+- **Ruedas y rebote.** `rollCycles` tiene un ciclo de frames por carrocería, **en el mismo orden que `bodies`**. El frame
+  sale de la distancia recorrida (`distancia / (cycleDistance × escala del carril)`), no del tiempo: las ruedas giran según
+  la velocidad y se frenan con la pausa. `lightsFrames` trae las luces de cada frame, para que sigan el rebote; tiene que
+  tener la misma cantidad que los frames o se ignora. Lo que no tenga frames pasa quieto, con `bodies` / `lights`.
+  Lo tienen los 6 tipos. `cycleDistance` según la rueda: 2,01 autos y micro (8 px), 2,51 camioneta (10 px), 1,51 camiones (6 px).
 - **Orden de dibujo.** Dentro del `SortingGroup` (-5): carril de atrás 0/1, adelante 10/11, `CartelRuta` 100. El grupo
   entero queda sobre el `Paisaje` (-7) y su fundido (-6), y **debajo del mostrador** (`Mostrador`, -4), de `Grill`/`ToBuild`
   (-3), la parrilla (-2) y los clientes (10/11). Hasta 2026-11-19 el grupo iba en -3 y el paisaje en -5: el mostrador (-4)
@@ -2801,7 +2806,7 @@ Vehículos que pasan cada tanto por la ruta dibujada en el `Paisaje`. Implementa
   necesitarlos y se reusan; los mueve el propio `RoadTraffic` en su `Update`, con `Time.deltaTime` (la pausa los frena).
 - **Arranque.** Simula `prewarmSeconds` en el primer `Update` y no en `Start`: para entonces el `DayCycleBackground` ya
   pasó la hora (en su `Start`), así los primeros vehículos salen con el color que corresponde.
-- Como va en el prefab, hay tránsito también en `MainMenuScene` y `TutorialScene` (a las 06:30, con luces).
+- Como va en el prefab, hay tránsito también en `MainMenuScene` (a las 06:30, con luces) y en `EndScene`.
 
 **Arte — `Sprites/FondoCicloDia/Vehiculos/` (placeholder).** Pixel art generado por script con la paleta del `Paisaje`,
 a **PPU 25** (un pixel de arte = 4 px, como sol y luna; con la escala 2 del carril de adelante, 8 px), `Point`, sin compresión. Por tipo: `<Tipo>_<Color>.png` (una
@@ -2810,6 +2815,12 @@ dibujados **mirando a la derecha** (el carril que va a la izquierda los espeja c
 en el **mismo lienzo** (la carrocería + el largo del haz por delante) y con el **mismo pivote**, al pie (`y = 0`) del
 **centro de la carrocería**, así al espejar el vehículo queda en el lugar y el haz pasa al otro lado. Las luces van
 dibujadas a pleno color: el script solo les cambia el alfa.
+
+**Spritesheets animados — `Sprites/Environment/DayCycle/Vehicles/<Tipo>_<Color>_Sheet.png`.** 24 frames (grilla 6×4; el micro y el acoplado 4×6, para no pasar los 2048 px de `maxTextureSize`) a
+resolución x4 y **PPU 100**: miden lo mismo que el sprite quieto, pero la carrocería puede moverse de a 1/4 de pixel de
+arte. Son 2 vueltas de rueda (12 posiciones de 60°, 2 frames cada una) y un rebote: baja 1/2 pixel en los frames 10 a 14.
+`<Tipo>_Luces_Sheet.png` tiene solo las 3 alturas del rebote (0, 1/4 y 1/2 pixel), que `lightsFrames` repite según el
+frame. El sprite quieto sigue en uso: da el tamaño del vehículo al entrar.
 
 ---
 

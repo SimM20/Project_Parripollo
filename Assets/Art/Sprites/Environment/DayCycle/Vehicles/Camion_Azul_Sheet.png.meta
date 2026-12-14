@@ -1,0 +1,655 @@
+fileFormatVersion: 2
+guid: 1a259fa97ba9dd2438e2db7b4b1f1138
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.39333335, y: 0}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Camion_Azul_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dee01c8f94b68c1479d20a3487d9dc61
+      internalID: -2145284717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_01
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6951db5b9627174f8d55ae04eaa16f6
+      internalID: 1635263685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_02
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13896e383bb69a140ad1ee97089aafc4
+      internalID: 525309918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_03
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4053f16b5db0bc8448e658d4af2c0225
+      internalID: -576310737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_04
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36e9cbaa11e72504b9781f4097e9acee
+      internalID: 1776988088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_05
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d0304c70cc87b54dbb6b9b79dc4138c
+      internalID: 1643539884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b39fc58c54f3a14b9d638d3adf19389
+      internalID: -604955094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_07
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5f39a7c3d3bef649a292928c82268d0
+      internalID: 239501849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_08
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8f5ad54553de6345b942b861a10a351
+      internalID: 838671620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_09
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a0e5633682b3a246a2b5dbcc72092ef
+      internalID: -1681201942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_10
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faf077f6d85ae3b4db4874228052dcff
+      internalID: -1444248537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_11
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2eff5a5e0f3bf84e9716cda0bc29345
+      internalID: -591189730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2a4b07cdc34a09489e151f00b6df7f0
+      internalID: -982531633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_13
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c08167bad3b3f4e42955cdaa72c261f6
+      internalID: 702530708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_14
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4ede79c5e53057418f4233f5b5bcfda
+      internalID: -1827661023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_15
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b7ed2d0eb589164b9397cbb616d035b
+      internalID: -231065438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_16
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 881e2292be67c2c478bf2124b1622f0c
+      internalID: 793292219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_17
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 807c1d4d29f67504b97ef63bfd4bc3d7
+      internalID: -94064822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21c0642339d288742b0623f9660bbade
+      internalID: -346350387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_19
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fe48f5a44fb141428158ee4617a9093
+      internalID: -1068964186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_20
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f50284917e8191247890981be9fa6913
+      internalID: -2128719783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_21
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18faac3539b4b6c4ebafa694f4a3001d
+      internalID: 1721383447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_22
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 756159ff7a7a4444c9b1cebe25ea9005
+      internalID: 1096716306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Azul_23
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 271b7faebec1aa842adaaca36b5bc643
+      internalID: -66395275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Camion_Azul_00: -2145284717
+      Camion_Azul_01: 1635263685
+      Camion_Azul_02: 525309918
+      Camion_Azul_03: -576310737
+      Camion_Azul_04: 1776988088
+      Camion_Azul_05: 1643539884
+      Camion_Azul_06: -604955094
+      Camion_Azul_07: 239501849
+      Camion_Azul_08: 838671620
+      Camion_Azul_09: -1681201942
+      Camion_Azul_10: -1444248537
+      Camion_Azul_11: -591189730
+      Camion_Azul_12: -982531633
+      Camion_Azul_13: 702530708
+      Camion_Azul_14: -1827661023
+      Camion_Azul_15: -231065438
+      Camion_Azul_16: 793292219
+      Camion_Azul_17: -94064822
+      Camion_Azul_18: -346350387
+      Camion_Azul_19: -1068964186
+      Camion_Azul_20: -2128719783
+      Camion_Azul_21: 1721383447
+      Camion_Azul_22: 1096716306
+      Camion_Azul_23: -66395275
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,655 @@
+fileFormatVersion: 2
+guid: 9132bea029bca904cb3658553750c6fd
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.32222223, y: 0}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AutoChico_Ocre_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ac9cee53b0656a4ea960af6cb52cb28
+      internalID: -1477814855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_01
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 410d2b5d697a3ac449bf871dc2981b8a
+      internalID: -1869770806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_02
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 393ce0625a4957441871e5eb4feb82b6
+      internalID: -269742629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_03
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd62c735d4db35f459769e0f23053f94
+      internalID: -1130209905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_04
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d7306a95d095a94381d5264876a7160
+      internalID: 2044144153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_05
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bb9d5522bfb9be4a96b7f9b9bc9c355
+      internalID: 964815265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aacc9ffaf5f22d459129e0fd3c01ba6
+      internalID: -146312187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_07
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1b9ba777324e2544a8df451212029a5
+      internalID: -1937949801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_08
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5f3914ed803dd440a79bb6b9aae2cb4
+      internalID: 1502305031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_09
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98d1414d618165f4c9a517f2734986bb
+      internalID: -979530264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_10
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe826ccb5b03afa43b0885e3c94f344b
+      internalID: 8312021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e23f3eff4654ce74e85231a7b39923c5
+      internalID: 368157199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0190e66b2b47190459fc0ebaccac7162
+      internalID: 1958037999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_13
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 576de40e4f6c9684d9788dd71a1dbb68
+      internalID: 2049858701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_14
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25f3009ba7e3e184ba7ed58f5e4c3981
+      internalID: -650817510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_15
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27dabe7e3060c2a4ab04a161c1657c62
+      internalID: -2001424545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_16
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb070fbbf918fc44c867f64489c95f3e
+      internalID: 484668392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_17
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17e8acaaeeb9b9f40be0cae8a2b60cc5
+      internalID: -204278927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24eb70feee0ab1b419ba65a50747bc3a
+      internalID: 507659457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_19
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d85adce8c16123542b861ea97e2e70fc
+      internalID: -1989076160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_20
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c37fbbdef355b549a5097e9c3a3d433
+      internalID: 2039055225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_21
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fe302b5986a8fc47acd3dc78bd45d38
+      internalID: -409027836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_22
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a039978c6fd27f24eb661b01501097c9
+      internalID: -834158953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Ocre_23
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46a78e96f7bdbfc4ea3b8539a4307a6c
+      internalID: -57075833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      AutoChico_Ocre_00: -1477814855
+      AutoChico_Ocre_01: -1869770806
+      AutoChico_Ocre_02: -269742629
+      AutoChico_Ocre_03: -1130209905
+      AutoChico_Ocre_04: 2044144153
+      AutoChico_Ocre_05: 964815265
+      AutoChico_Ocre_06: -146312187
+      AutoChico_Ocre_07: -1937949801
+      AutoChico_Ocre_08: 1502305031
+      AutoChico_Ocre_09: -979530264
+      AutoChico_Ocre_10: 8312021
+      AutoChico_Ocre_11: 368157199
+      AutoChico_Ocre_12: 1958037999
+      AutoChico_Ocre_13: 2049858701
+      AutoChico_Ocre_14: -650817510
+      AutoChico_Ocre_15: -2001424545
+      AutoChico_Ocre_16: 484668392
+      AutoChico_Ocre_17: -204278927
+      AutoChico_Ocre_18: 507659457
+      AutoChico_Ocre_19: -1989076160
+      AutoChico_Ocre_20: 2039055225
+      AutoChico_Ocre_21: -409027836
+      AutoChico_Ocre_22: -834158953
+      AutoChico_Ocre_23: -57075833
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

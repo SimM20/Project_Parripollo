@@ -1,0 +1,655 @@
+fileFormatVersion: 2
+guid: 608d35c304084544a92590ef08177f7f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.42156863, y: 0}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 500
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a322e8900447ff947b63edc334cad421
+      internalID: -1384585638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_01
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 500
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a24396d825014543a07be25cb1e1634
+      internalID: 1673556361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_02
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 500
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 580faedc6cb64c041b853faa9d9076bd
+      internalID: -1724066501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_03
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 500
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71e4aefea4a0a964faf1e52e2a8ee7e2
+      internalID: 2115185400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 400
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb1e49d1683a3824f8e8a027ac4df304
+      internalID: -2066314004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_05
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 400
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee8ea89ce66e59542a92c9ea4aa44fea
+      internalID: -1025556778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_06
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 400
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f3066a1d4cae5345afd048db71d0c34
+      internalID: -1465607184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_07
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 400
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c43908c79158e44da287b42bdf7257a
+      internalID: 1475330553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5a43c50655df5443992263c0500f7fb
+      internalID: -1413736981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_09
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 300
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 683dcfd9b50d21c488f22e730972da2e
+      internalID: -852563755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_10
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 300
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f99c152dc3e7224584daf2ce9be1dd6
+      internalID: 611050001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_11
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 300
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9352a3e483857af4aaa3bacdedd9567f
+      internalID: -1266851031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78e7ff97688ec9a45904d471ef3ca1c2
+      internalID: 1462033090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_13
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 200
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5287e24ada633144a29907fd2233b7d
+      internalID: 1143128241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_14
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 200
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb1f4af60ec9f0b499a5e23429f3ecfb
+      internalID: -2043258480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_15
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 200
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aa8a52ca2b00464a879b90dab2fcec6
+      internalID: -813307717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 100
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d10558652dc43e14d836018ccff10cd1
+      internalID: 1286082118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_17
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 100
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68f81df2affb2f8438c854bf05e40fad
+      internalID: -591592661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_18
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 100
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6692538deb78a3444baef7aa83be625f
+      internalID: -964403796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_19
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 100
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90ef0bc6330816143807bcbd8d324e59
+      internalID: -1614762127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e43bdf2bd5cd7044b85b06bbb1fb5725
+      internalID: -505851825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_21
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 0
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99815a7394f3a414ea7f9d908bcbff25
+      internalID: -227280846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_22
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 0
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9c6f607ec9dd69499c1642fc39ad82f
+      internalID: 1767703419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CamionAcoplado_Rojo_23
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 0
+        width: 408
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42156863, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18681cd55fc68764988c70a96828612e
+      internalID: -978956581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      CamionAcoplado_Rojo_00: -1384585638
+      CamionAcoplado_Rojo_01: 1673556361
+      CamionAcoplado_Rojo_02: -1724066501
+      CamionAcoplado_Rojo_03: 2115185400
+      CamionAcoplado_Rojo_04: -2066314004
+      CamionAcoplado_Rojo_05: -1025556778
+      CamionAcoplado_Rojo_06: -1465607184
+      CamionAcoplado_Rojo_07: 1475330553
+      CamionAcoplado_Rojo_08: -1413736981
+      CamionAcoplado_Rojo_09: -852563755
+      CamionAcoplado_Rojo_10: 611050001
+      CamionAcoplado_Rojo_11: -1266851031
+      CamionAcoplado_Rojo_12: 1462033090
+      CamionAcoplado_Rojo_13: 1143128241
+      CamionAcoplado_Rojo_14: -2043258480
+      CamionAcoplado_Rojo_15: -813307717
+      CamionAcoplado_Rojo_16: 1286082118
+      CamionAcoplado_Rojo_17: -591592661
+      CamionAcoplado_Rojo_18: -964403796
+      CamionAcoplado_Rojo_19: -1614762127
+      CamionAcoplado_Rojo_20: -505851825
+      CamionAcoplado_Rojo_21: -227280846
+      CamionAcoplado_Rojo_22: 1767703419
+      CamionAcoplado_Rojo_23: -978956581
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
