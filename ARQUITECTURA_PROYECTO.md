@@ -2,6 +2,14 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-14** (rama `SpriteSheets-Fondo`) — **patitos en el lago de Bariloche**.
+> `Background/LakeDucks.cs` en `FondoBariloche/Paisaje/Patos` (**solo en la jornada**, la tienda no los tiene). Tres patos en
+> idle; manteniendo el click se agarran (aletean y siguen al puntero) y al soltarlos en cualquier lado vuelven volando a su lugar.
+> Es solo un juguete: soltarlos sobre la parrilla o un cliente no hace nada. Sin collider y con la misma prioridad de click que
+> `PenguinWalkers`; la pausa suelta al que esté en la mano. En el agua van en el orden del `Paisaje` (-7, detrás del tránsito);
+> en el aire, en la sorting layer `MeatBubbleOverlay` (200). ⚠️ Las posiciones (`home`) están elegidas para que siempre asome
+> alguno entre los clientes: la fila se recentra con Mesa extra, así que los huecos con 3 y con 4 lugares son distintos.
+> `DayCycle/Pato/Pato_Sheet.png`: 80 cuadros de 28x26, pivote en el centro del cuerpo, mira a la derecha.
 > Última actualización parcial: **2026-12-14** (rama `SpriteSheets-Fondo`) — **vacas en el menú principal**.
 > `Background/CowWalkers.cs` en `Prefabs/Environment/Vacas.prefab`, agregado como hijo de `FondoCicloDia/Paisaje` **solo en la
 > instancia de `MainMenuScene`**: el prefab `FondoCicloDia` no las tiene, así que no aparecen en la jornada, en la tienda ni en
