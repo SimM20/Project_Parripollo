@@ -29,9 +29,18 @@ public class CustomerSystem : MonoBehaviour
     [SerializeField] private int maximumCustomersPerNight = 70;
 
     [Min(0f)]
+    [Tooltip("Noche 1: el primer cliente llega a lo sumo a estos segundos de abrir. Es un rato para " +
+             "ubicarse en la pantalla. Sin tope esperaba un intervalo entero (~50 s, hasta las 9:30).")]
+    [SerializeField] private float firstCustomerDelayNight1 = 15f;
+
+    [Min(0f)]
     [Tooltip("Desde la noche 2, el primer cliente llega a lo sumo a estos segundos de abrir. " +
-             "Sin esto espera un intervalo entero y la barra queda vacía 20-40 s. La noche 1 no cambia (tutorial).")]
-    [SerializeField] private float firstCustomerDelayFromNight2 = 10f;
+             "Sin esto espera un intervalo entero y la barra queda vacía 20-40 s.")]
+    [SerializeField] private float firstCustomerDelayFromNight2 = 5f;
+
+    /// <summary>Tope de espera del primer cliente en esta noche (solo con <see cref="DayClock"/>).</summary>
+    private float FirstCustomerDelayCap =>
+        currentNight <= 1 ? firstCustomerDelayNight1 : firstCustomerDelayFromNight2;
 
     /// <summary>
     /// Clientes esperados en la jornada. Con <see cref="DayClock"/> no es un cupo duro:
@@ -520,8 +529,8 @@ public class CustomerSystem : MonoBehaviour
         while (DoorsOpen)
         {
             float delay = NextSpawnDelaySeconds();
-            if (first && currentNight >= 2 && DayClock.Instance != null)
-                delay = Mathf.Min(delay, firstCustomerDelayFromNight2);
+            if (first && DayClock.Instance != null)
+                delay = Mathf.Min(delay, FirstCustomerDelayCap);
             first = false;
 
             yield return new WaitForSeconds(delay);

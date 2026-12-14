@@ -46,6 +46,12 @@ Cambio de código (aprobado): `CustomerSystem.firstCustomerDelayFromNight2` = **
 
 Play Mode: noche 2 forzada, primer cliente antes de los 15 s (sin el cambio, ~41 s). Consola sin errores.
 
+### v4 (2026-12-14) — primer cliente también en la noche 1
+
+En la noche 1 el primer cliente seguía tardando un intervalo entero (~50 s, a las 9:30 del reloj) y parecía que el juego había fallado. Ahora `CustomerSystem.firstCustomerDelayNight1` = **15 s** (rato para ubicarse en la pantalla) y `firstCustomerDelayFromNight2` baja de 10 a **5 s**. Solo con `DayClock`. El simulador lee los dos campos.
+
+Play Mode: noche 1, primer cliente a los 15,0 s (~7:25); noche 2 forzada, a los ~5,4 s. Consola sin errores.
+
 **Revertir**: volver a `development`, o reponer los valores de la columna "Revertir" (también en `balance-actual.csv`).
 
 ## Propuesta intermedia (recomendada) — solo configuración

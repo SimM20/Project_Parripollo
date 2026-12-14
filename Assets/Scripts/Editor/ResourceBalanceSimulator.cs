@@ -163,6 +163,7 @@ public static class ResourceBalanceSimulator
         public int? maxSimultaneous;        // CustomerSystem.maxSimultaneousCustomers
         public float? feedbackSeconds;      // CustomerFeedbackConfigSO.feedbackDuration (el lugar queda ocupado)
         public Dictionary<string, float> orderWeights;   // CustomerSystem.availableOrderCuts por nombre de corte (0 = no se pide)
+        public float? firstArrivalNight1;       // CustomerSystem.firstCustomerDelayNight1
         public float? firstArrivalFromNight2;   // CustomerSystem.firstCustomerDelayFromNight2
     }
 
@@ -198,6 +199,7 @@ public static class ResourceBalanceSimulator
         public AnimationCurve affluence;
         public float affluenceAvg = 1f;
         public float[] dayDurationByNight;
+        public float? firstArrivalNight1;
         public float? firstArrivalFromNight2;
         public float basePatience, dayDuration, toppingChance, sideChance, startMoney, feedbackSeconds, coalBurn, coalPrice;
         public float firstNightPatienceBonus, patienceLossPerNight, patienceFloor = 1f;
@@ -330,6 +332,7 @@ public static class ResourceBalanceSimulator
         var clock = UnityEngine.Object.FindFirstObjectByType<DayClock>(FindObjectsInactive.Include);
         d.dayDuration = o?.dayDuration ?? (clock != null ? clock.DayDurationSeconds : 300f);
         d.dayDurationByNight = o?.dayDurationByNight;
+        d.firstArrivalNight1 = o?.firstArrivalNight1 ?? so.FindProperty("firstCustomerDelayNight1")?.floatValue;
         d.firstArrivalFromNight2 = o?.firstArrivalFromNight2 ?? so.FindProperty("firstCustomerDelayFromNight2")?.floatValue;
         if (o?.maxSimultaneous != null) d.maxSim = o.maxSimultaneous.Value;
         var wallet = UnityEngine.Object.FindFirstObjectByType<PlayerWallet>(FindObjectsInactive.Include);
@@ -569,7 +572,8 @@ public static class ResourceBalanceSimulator
         var waiting = new List<Cust>();
         var jobs = new List<Job>();
         float nextSpawn = NextDelay(d, interval, 0f);
-        if (d.firstArrivalFromNight2 != null && s.night >= 2) nextSpawn = Mathf.Min(nextSpawn, d.firstArrivalFromNight2.Value);
+        float? firstCap = s.night <= 1 ? d.firstArrivalNight1 : d.firstArrivalFromNight2;
+        if (firstCap != null) nextSpawn = Mathf.Min(nextSpawn, firstCap.Value);
         float Learn(float time) => s.night == 1 ? 1f + p.learnBoost * Mathf.Exp(-time / Mathf.Max(1f, p.learnTau)) : 1f;
         int strikes = 0;
         bool blocked = false;
