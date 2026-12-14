@@ -42,6 +42,14 @@
 > retoca hay que regenerarlos. ⚠️ **Toda variante que cambie el sprite de `Paisaje` tiene que desactivar `Arboles`** (ya
 > está en las 4 de Bariloche y Río Gallegos). Se sacó de `GameScene` un override que ponía `PaisajeRioGallegos` en
 > `FondoCicloDia`: con él, Mendoza y Cachi mostraban Río Gallegos.
+> Última actualización parcial: **2026-12-14** (rama `development`) — **radio prendida/apagada y plato 61x39**.
+> `Stall/Radio Prendida.png` y `Stall/Radio Apagada.png` (49x35, mismo recuadro; spec 49x36), PPU 25, pivote al centro.
+> El objeto `Radio` de `GameScene` pasó de escala 0,14 a **1** (1:1); `Visual` arranca con la apagada y `Radio.cs` ya
+> cambiaba entre `onSprite` / `offSprite` según `RadioStation.IsOn`: solo se asignaron. `bobHeight` = 0,04 (1 px de
+> salto, antes 0,25 a escala 0,14); `BoxCollider2D` = el dibujo (1,96 x 1,4). El ícono de `RadioUpgrade` es la prendida.
+> La imagen vieja (`Radio.png`, 1536x1024) pasó a `_SinUso/Sprites/Stall/`. **Plato** rehecho a 61x39 (la spec): se pisó
+> `Stall/Plato.png` en el lugar (mismo GUID) y el collider de `GrillView/Plato` pasó a 2,44 x 1,56; el de 57x28 quedó
+> en `_SinUso/Sprites/Stall/Plato 57x28.png`.
 > Última actualización parcial: **2026-12-14** (rama `development`) — **hamburguesa, plato y tacho del artista**.
 > Recortados del lienzo de 480x270, PPU 25, Point, sin compresión, Full Rect, con su `.ase` al lado.
 > **Hamburguesa**: `Food/Cuts/Hamburguesa/Hamburguesa <Cruda|Jugosa|Hecha|Muy Hecha|Pasada|Quemada>.png` (20x15; la spec
@@ -51,7 +59,7 @@
 > desbloqueaba, pero `GetUnlockedOrderCuts` solo mira esa lista). Se agregó con peso 2, como el vacío (misma parada):
 > con Bariloche habilitada sale ~15% de los pedidos, siempre como hamburguesa con pan de paty. **Todo corte nuevo de una
 > parada tiene que estar en `availableOrderCuts`**, si no nunca se pide.
-> **Plato**: `Stall/Plato.png` (57x28; spec 61x39), en `GrillView/Plato` de `GameScene` a escala (1/0,81, 1) para quedar
+> **Plato**: `Stall/Plato.png` (57x28; spec 61x39; rehecho a 61x39 el mismo día, ver arriba), en `GrillView/Plato` de `GameScene` a escala (1/0,81, 1) para quedar
 > 1:1 (el `GrillView` está a 0,81 en x). El `BoxCollider2D` pasó a la caja del dibujo (2,28 x 1,12, sin offset): antes era
 > 85x49 px por el margen transparente de la imagen vieja. `plateSurfaceScale` (0,62) quedó igual: la loza son ~35x17 px.
 > **Tacho**: `Stall/Tacho.png` (18x24; spec 20x24), pivote abajo al centro. Asignado en `GrillView.prefab` y en la

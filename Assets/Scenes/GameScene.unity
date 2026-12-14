@@ -6791,7 +6791,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 6.89, y: 0.06, z: -0.01}
-  m_LocalScale: {x: 0.1403975, y: 0.13834792, z: 0.13834792}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 702729975}
@@ -6816,9 +6816,9 @@ MonoBehaviour:
   volume: 0.5
   fadeDuration: 0.4
   spriteRenderer: {fileID: 702729974}
-  onSprite: {fileID: 0}
-  offSprite: {fileID: 0}
-  bobHeight: 0.25
+  onSprite: {fileID: 21300000, guid: dea68819b3a6abe4997904d6e47eb494, type: 3}
+  offSprite: {fileID: 21300000, guid: 8a00f9920b7c95a43a32e079a61604ec, type: 3}
+  bobHeight: 0.04
   bobsPerSecond: 2
 --- !u!61 &408633376
 BoxCollider2D:
@@ -6852,7 +6852,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.09}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -6863,7 +6863,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 12.06, y: 9.86}
+  m_Size: {x: 1.96, y: 1.4}
   m_EdgeRadius: 0
 --- !u!1 &447232185 stripped
 GameObject:
@@ -9223,7 +9223,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 13
-  m_Sprite: {fileID: 21300000, guid: fd5906d09f5b8b6469b6e3a0be09b975, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8a00f9920b7c95a43a32e079a61604ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9243,7 +9243,7 @@ Transform:
   m_GameObject: {fileID: 702729973}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.85197914}
+  m_LocalPosition: {x: 0, y: 0, z: 0.11786954}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11428,14 +11428,14 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.28, y: 1.12}
+    oldSize: {x: 2.44, y: 1.56}
     newSize: {x: 15.36, y: 10.24}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 2.28, y: 1.12}
+  m_Size: {x: 2.44, y: 1.56}
   m_EdgeRadius: 0
 --- !u!1 &1338681528
 GameObject:

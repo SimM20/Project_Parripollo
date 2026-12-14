@@ -16,7 +16,7 @@ MonoBehaviour:
   nameKey: upgrade.radio.name
   basePrice: 1500
   category: 0
-  icon: {fileID: 21300000, guid: fd5906d09f5b8b6469b6e3a0be09b975, type: 3}
+  icon: {fileID: 21300000, guid: dea68819b3a6abe4997904d6e47eb494, type: 3}
   description: 'Una radio en el mostrador: la espera se hace mas corta y los clientes
     te aguantan un 10% mas por nivel (hasta 20%).'
   descriptionKey: upgrade.radio.desc
