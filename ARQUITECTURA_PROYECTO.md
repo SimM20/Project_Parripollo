@@ -2,6 +2,21 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-14** (rama `development`) — **hamburguesa, plato y tacho del artista**.
+> Recortados del lienzo de 480x270, PPU 25, Point, sin compresión, Full Rect, con su `.ase` al lado.
+> **Hamburguesa**: `Food/Cuts/Hamburguesa/Hamburguesa <Cruda|Jugosa|Hecha|Muy Hecha|Pasada|Quemada>.png` (20x15; la spec
+> decía 24x22), pivote al centro. `Variants/Hamburguesa de paty.asset` tiene los 6 en `cookingSprites` y la `Hecha` como
+> `variantSprite` (antes el placeholder de fuego). `Sandwich de vacio` sigue con el placeholder.
+> **El Paty no estaba en los pedidos**: faltaba en `CustomerSystem.availableOrderCuts` de `GameScene` (la parada lo
+> desbloqueaba, pero `GetUnlockedOrderCuts` solo mira esa lista). Se agregó con peso 2, como el vacío (misma parada):
+> con Bariloche habilitada sale ~15% de los pedidos, siempre como hamburguesa con pan de paty. **Todo corte nuevo de una
+> parada tiene que estar en `availableOrderCuts`**, si no nunca se pide.
+> **Plato**: `Stall/Plato.png` (57x28; spec 61x39), en `GrillView/Plato` de `GameScene` a escala (1/0,81, 1) para quedar
+> 1:1 (el `GrillView` está a 0,81 en x). El `BoxCollider2D` pasó a la caja del dibujo (2,28 x 1,12, sin offset): antes era
+> 85x49 px por el margen transparente de la imagen vieja. `plateSurfaceScale` (0,62) quedó igual: la loza son ~35x17 px.
+> **Tacho**: `Stall/Tacho.png` (18x24; spec 20x24), pivote abajo al centro. Asignado en `GrillView.prefab` y en la
+> instancia de `GameScene` (escala (1/0,81, 1); el `CircleCollider2D` mantiene su zona en mundo: offset y 0,54, radio 0,795).
+> Los viejos (`ChatGPT Image 1 sept 2026...png` y `Tacho Trash Buildview.aseprite`) pasaron a `_SinUso/Sprites/Stall/`.
 > Última actualización parcial: **2026-12-11** (rama `development`) — **fondo de Río Gallegos con pingüinos**. Parada 1
 > usa `FondoRioGallegos.prefab` / `FondoRioGallegosTienda.prefab` (variantes de `FondoCicloDia`, la de tienda guardada
 > desde la instancia de `EndScene`). `Environment/DayCycle/PaisajeRioGallegos.png` (480x270, PPU 25, pivote abajo) sale de
@@ -41,7 +56,7 @@
 > GUID) y `MeatTypes.Pata_De_Pollo` (el enum no lo usa nadie). **El matambre tampoco va en sándwich**: `PlatedOnly`, sin pan,
 > `sellPriceSandwich` = 0; `Sandwich de matambre.asset` salió del catálogo y de Bariloche y pasó a
 > `_SinUso/Data/Variants/`. `Hamburguesa de paty` sigue con el placeholder de fuego como `variantSprite`, igual que
-> `Sandwich de vacio`: falta el dibujo del artista.
+> `Sandwich de vacio`: falta el dibujo del artista (la hamburguesa llegó el 2026-12-14).
 > Última actualización parcial: **2026-12-04** (rama `development`) — **carbón y pechuga de pollo del artista**.
 > Recortados del lienzo de 480x270, PPU 25, Point, sin compresión, Full Rect, con su `.ase` al lado. **Carbón**: los 5
 > `Coal/Carbon <Estado>.png` (13x14; la spec decía 15x16) se pisaron en el lugar, así `CoalData.asset` conserva las
