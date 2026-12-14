@@ -198,7 +198,8 @@
 > `StudioSplashScene` (índice 0 del build): `StudioSplash` reproduce 60 cuadros a 25 fps desde `Sprites/Splash/StudioLogoSplash.png`
 > (38 cuadros únicos, PPU 25, Point, sin compresión), queda 0,6 s quieto y pasa al menú. Se saltea con `MenuSequence.SkipPressed`.
 > La escena lleva su propio `Init`, para aplicar la config antes del logo. La cámara es ortográfica de tamaño 5,4 (480x270 exactos)
-> y usa el color del velo de `SceneFadeIn`. Por ahora no tiene sonido.
+> y usa el color del velo de `SceneFadeIn`. Sonido: `soundCues` (cuadro + clip + volumen, ordenados por cuadro) dispara los 5 clips de
+> `Audio/SplashScreen/`: cubo cae (7), letras PLACEHOLDER (8), vibración (20), puntito de la I (32), letras STUDIO (33).
 > Última actualización parcial: **2026-11-05** (rama `development`) — **parrilla y tabla en pixel art, parrilla de 5 filas**.
 > Sprites nuevos `Sprites/Stall/Parrilla Pixel.png` (265x100, en `GrillView/Parrilla`) y `Tabla Pixel.png` (205x90, en
 > `GrillView/ToBuild`), con su `.ase` al lado. **Todo arte dibujado sobre el lienzo de 480x270 va a PPU 25** (Point, sin

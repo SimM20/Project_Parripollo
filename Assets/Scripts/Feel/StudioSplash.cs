@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -8,6 +9,15 @@ using UnityEngine;
 /// </summary>
 public sealed class StudioSplash : MonoBehaviour
 {
+    [Serializable]
+    private struct SoundCue
+    {
+        [Tooltip("Cuadro de la animación (índice en Frames) en el que arranca el sonido.")]
+        [Min(0)] public int frame;
+        public AudioClip clip;
+        [Range(0f, 1f)] public float volume;
+    }
+
     [SerializeField] private SpriteRenderer target;
     [Tooltip("Un sprite por cuadro. Los cuadros quietos repiten la misma referencia.")]
     [SerializeField] private Sprite[] frames;
@@ -18,12 +28,22 @@ public sealed class StudioSplash : MonoBehaviour
     [SerializeField] private float holdSeconds = 0.6f;
     [SerializeField] private string nextScene = "MainMenuScene";
 
+    [Header("Sonido")]
+    [SerializeField] private AudioSource audioSource;
+    [Tooltip("Sonidos sincronizados con la animación, ordenados por cuadro.")]
+    [SerializeField] private SoundCue[] soundCues;
+
     private float elapsed;
+    private int nextCue;
     private bool leaving;
 
     private void Awake()
     {
         target.sprite = null;
+
+        // Los clips no se precargan al importarse: sin esto el primer golpe saldría con retraso.
+        foreach (SoundCue cue in soundCues)
+            cue.clip.LoadAudioData();
     }
 
     private void Update()
@@ -42,9 +62,19 @@ public sealed class StudioSplash : MonoBehaviour
 
         int frame = Mathf.FloorToInt(time * framesPerSecond);
         target.sprite = frames[Mathf.Min(frame, frames.Length - 1)];
+        PlayCues(frame);
 
         if (time >= frames.Length / framesPerSecond + holdSeconds)
             Leave();
+    }
+
+    private void PlayCues(int frame)
+    {
+        while (nextCue < soundCues.Length && frame >= soundCues[nextCue].frame)
+        {
+            SoundCue cue = soundCues[nextCue++];
+            audioSource.PlayOneShot(cue.clip, cue.volume);
+        }
     }
 
     private void Leave()
