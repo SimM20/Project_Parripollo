@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 /// <summary>
 /// Pingüinos que pasean por la playa del fondo de Río Gallegos: van y vuelven entre las dos puntas de
@@ -13,8 +14,13 @@ using UnityEngine;
 /// tiene el pivote abajo al centro. Así sigue al paisaje aunque otro encuadre lo mueva.
 /// Toma el tinte (hora del día) y el material del SpriteRenderer del padre.
 ///
-/// Corre con Time.deltaTime: la pausa (<see cref="GamePause"/>) los frena.
+/// Con un click se caen de espaldas, quedan un rato en el piso y se levantan solos. No tienen collider
+/// a propósito: solo reciben el click si no le toca a nada del juego (<see cref="CanClick"/>).
+///
+/// Corre con Time.deltaTime: la pausa (<see cref="GamePause"/>) los frena. Corre antes que los modos de
+/// colocación, para verlos todavía activos en el frame del click que los cierra.
 /// </summary>
+[DefaultExecutionOrder(-100)]
 [DisallowMultipleComponent]
 public class PenguinWalkers : MonoBehaviour
 {
@@ -27,6 +33,15 @@ public class PenguinWalkers : MonoBehaviour
     [SerializeField] private Sprite[] walkFrames;
     [Tooltip("Duración de cada cuadro de la caminata, en segundos (0,13 en el .ase).")]
     [SerializeField] private float walkFrameDuration = 0.13f;
+    [Tooltip("Caída de espaldas (Pinguino_Caida_Sheet.png, cuadros 0-2).")]
+    [SerializeField] private Sprite[] fallFrames;
+    [SerializeField] private float fallFrameDuration = 0.1f;
+    [Tooltip("Tirado en el piso, en loop (Pinguino_Caida_Sheet.png, cuadros 3-4).")]
+    [SerializeField] private Sprite[] downFrames;
+    [SerializeField] private float downFrameDuration = 0.2f;
+    [Tooltip("Se levanta (Pinguino_Caida_Sheet.png, cuadros 5-6).")]
+    [SerializeField] private Sprite[] getUpFrames;
+    [SerializeField] private float getUpFrameDuration = 0.2f;
 
     [Header("Playa (píxeles del lienzo 480x270)")]
     [Tooltip("X mínima del centro de un pingüino (punta izquierda de la playa).")]
@@ -55,8 +70,16 @@ public class PenguinWalkers : MonoBehaviour
     [Tooltip("Orden dentro de la capa respecto del paisaje (+1 = delante del dibujo, detrás del tránsito).")]
     [SerializeField] private int sortingOffset = 1;
 
+    [Header("Click")]
+    [Tooltip("Margen extra alrededor del pingüino para acertarle, en píxeles del lienzo.")]
+    [SerializeField] private float clickPadding = 2f;
+    [Tooltip("Cuánto queda tirado antes de levantarse, en segundos (mín, máx).")]
+    [SerializeField] private Vector2 downTime = new Vector2(1.2f, 2f);
+
     private const float CanvasWidth = 480f;
     private const float CanvasHeight = 270f;
+
+    private enum State { Idle, Walk, Fall, Down, GetUp }
 
     private class Penguin
     {
@@ -65,16 +88,19 @@ public class PenguinWalkers : MonoBehaviour
         public int row;
         public int dir = 1;          // +1 derecha, -1 izquierda
         public float speed;
-        public bool walking;
+        public State state;
         public bool blocked;         // frenó por tener a otro adelante: el próximo tramo va al revés
         public float stateTimer;
         public int frame;
         public float frameTimer;
+
+        public bool OnFeet => state == State.Idle || state == State.Walk;
     }
 
     private readonly List<Penguin> penguins = new List<Penguin>();
     private SpriteRenderer tintSource;
     private float pixelsPerUnit = 25f;
+    private bool canFall;
 
     private void Awake()
     {
@@ -86,6 +112,7 @@ public class PenguinWalkers : MonoBehaviour
             return;
         }
         pixelsPerUnit = idleFrames[0].pixelsPerUnit;
+        canFall = HasFrames(fallFrames) && HasFrames(downFrames) && HasFrames(getUpFrames);
 
         for (int i = 0; i < startX.Length; i++)
         {
@@ -114,19 +141,29 @@ public class PenguinWalkers : MonoBehaviour
         Apply();
     }
 
+    private static bool HasFrames(Sprite[] frames) => frames != null && frames.Length > 0;
+
     private void Update()
     {
         float dt = Time.deltaTime;
         if (dt <= 0f)
             return;
 
+        HandleClick();
+
         foreach (Penguin p in penguins)
         {
+            if (!p.OnFeet)
+            {
+                UpdateFall(p, dt);
+                continue;
+            }
+
             p.stateTimer -= dt;
             if (p.stateTimer <= 0f)
-                StartState(p, !p.walking);
+                StartState(p, p.state != State.Walk);
 
-            if (p.walking)
+            if (p.state == State.Walk)
             {
                 float nx = p.x + p.dir * p.speed * dt;
 
@@ -154,6 +191,102 @@ public class PenguinWalkers : MonoBehaviour
         Apply();
     }
 
+    // ── Click y caída ──
+
+    private void HandleClick()
+    {
+        if (!InputManager.PrimaryPressed || !CanClick() || !TryGetPointer(out Vector2 point))
+            return;
+
+        Penguin p = FindAt(point);
+        if (p != null)
+            SetFallState(p, State.Fall);
+    }
+
+    /// <summary>El juego tiene prioridad: nada de UI, colliders ni modos de colocación bajo el puntero.</summary>
+    private bool CanClick()
+    {
+        return canFall
+            && !GamePause.IsPaused
+            && !StockPlacementMode.IsActive
+            && InputManager.HoveredObject == null
+            && (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject());
+    }
+
+    /// <summary>Puntero en píxeles del lienzo (y hacia abajo).</summary>
+    private bool TryGetPointer(out Vector2 canvasPoint)
+    {
+        canvasPoint = default;
+        if (!MouseCursorView.TryGetPointerOnPlane(transform.position.z, out Vector3 world))
+            return false;
+
+        Vector3 local = transform.InverseTransformPoint(world);
+        canvasPoint = new Vector2(local.x * pixelsPerUnit + CanvasWidth * 0.5f, CanvasHeight - local.y * pixelsPerUnit);
+        return true;
+    }
+
+    /// <summary>El pingüino parado más cercano bajo el punto (los que ya están en el piso no cuentan).</summary>
+    private Penguin FindAt(Vector2 point)
+    {
+        const float HalfWidth = 5f;
+        const float Height = 12f;
+
+        Penguin best = null;
+        float bestDistance = HalfWidth + clickPadding;
+        foreach (Penguin p in penguins)
+        {
+            float feetY = p.row + 1;
+            float dx = Mathf.Abs(point.x - p.x);
+            if (!p.OnFeet || dx > bestDistance || point.y > feetY + clickPadding || point.y < feetY - Height - clickPadding)
+                continue;
+            best = p;
+            bestDistance = dx;
+        }
+        return best;
+    }
+
+    private void SetFallState(Penguin p, State state)
+    {
+        p.state = state;
+        p.frame = 0;
+        p.frameTimer = 0f;
+        if (state == State.Down)
+            p.stateTimer = Random.Range(downTime.x, downTime.y);
+    }
+
+    /// <summary>Caída → en el piso → se levanta → idle.</summary>
+    private void UpdateFall(Penguin p, float dt)
+    {
+        p.frameTimer += dt;
+        switch (p.state)
+        {
+            case State.Fall:
+                if (PlayOnce(p, fallFrames, fallFrameDuration))
+                    SetFallState(p, State.Down);
+                break;
+
+            case State.Down:
+                p.frame = (int)(p.frameTimer / Mathf.Max(0.01f, downFrameDuration)) % downFrames.Length;
+                p.stateTimer -= dt;
+                if (p.stateTimer <= 0f)
+                    SetFallState(p, State.GetUp);
+                break;
+
+            case State.GetUp:
+                if (PlayOnce(p, getUpFrames, getUpFrameDuration))
+                    StartState(p, false);
+                break;
+        }
+    }
+
+    /// <summary>Avanza una animación sin loop. True cuando terminó el último cuadro.</summary>
+    private static bool PlayOnce(Penguin p, Sprite[] frames, float frameDuration)
+    {
+        int frame = (int)(p.frameTimer / Mathf.Max(0.01f, frameDuration));
+        p.frame = Mathf.Min(frame, frames.Length - 1);
+        return frame >= frames.Length;
+    }
+
     /// <summary>¿Hay otro pingüino en la dirección en que camina, a menos de minGap de la nueva posición?</summary>
     private bool SomeoneAhead(Penguin p, float nx)
     {
@@ -170,7 +303,7 @@ public class PenguinWalkers : MonoBehaviour
 
     private void StartState(Penguin p, bool walk)
     {
-        p.walking = walk;
+        p.state = walk ? State.Walk : State.Idle;
         p.frame = 0;
         p.frameTimer = 0f;
         if (walk)
@@ -194,7 +327,7 @@ public class PenguinWalkers : MonoBehaviour
     private void Animate(Penguin p, float dt)
     {
         p.frameTimer += dt;
-        if (p.walking)
+        if (p.state == State.Walk)
         {
             while (p.frameTimer >= walkFrameDuration)
             {
@@ -219,12 +352,24 @@ public class PenguinWalkers : MonoBehaviour
         return idleDurations != null && idleDurations.Length > 0 ? Mathf.Max(0.05f, idleDurations[frame % idleDurations.Length]) : 0.5f;
     }
 
+    private Sprite[] FramesOf(State state)
+    {
+        switch (state)
+        {
+            case State.Walk: return walkFrames;
+            case State.Fall: return fallFrames;
+            case State.Down: return downFrames;
+            case State.GetUp: return getUpFrames;
+            default: return idleFrames;
+        }
+    }
+
     private void Apply()
     {
         Color tint = tintSource != null ? tintSource.color : Color.white;
         foreach (Penguin p in penguins)
         {
-            Sprite[] frames = p.walking ? walkFrames : idleFrames;
+            Sprite[] frames = FramesOf(p.state);
             p.renderer.sprite = frames[p.frame % frames.Length];
             p.renderer.flipX = p.dir < 0;
             p.renderer.color = tint;
