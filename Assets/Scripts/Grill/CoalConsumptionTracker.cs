@@ -64,6 +64,14 @@ public class CoalConsumptionTracker : MonoBehaviour
         transform.SetParent(null);
         DontDestroyOnLoad(gameObject);
 
+        // Este tracker nace una sola vez por run (después sobrevive como DDOL y las copias de
+        // la escena se destruyen arriba): es el arranque de una run nueva, venga del menú, de
+        // la derrota o de donde sea. Las mejoras viven en assets y una run anterior pudo
+        // haberlas subido: vuelven a 0 acá. El baseline se toma solo la primera vez, cuando
+        // todavía están en su valor original.
+        RunStateReset.CaptureBaseline(catalog);
+        RunStateReset.ResetRunState(catalog);
+
         LocationProgression.ApplyUnlocks(catalog);
     }
 

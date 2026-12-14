@@ -95,6 +95,8 @@ shop.buy.below_minimum,Esa compra te deja sin plata para el mínimo del próximo
 strike.popup.title,Se terminó el día antes de tiempo,The day ended early
 strike.popup.body,"Llegaste al límite de clientes perdidos de la jornada.\n\nCuando tres clientes se van por falta de paciencia, corren la voz y dejan de llegar nuevos clientes.\n\nAtendiste a los que quedaban, pero por hoy no pasa nadie más. Mañana arrancás de nuevo.","You hit today's limit of lost customers.\n\nWhen three customers walk out of patience, word gets around and new customers stop showing up.\n\nYou served the ones still waiting, but nobody else is coming today. Tomorrow's a fresh start."
 strike.popup.button,Ir a la tienda,Go to the shop
+strike.popup.title.after_close,Cerraste con el cartel clavado,You closed with three walkouts
+strike.popup.body.after_close,"Llegaste a la hora de cierre, pero los clientes que quedaban esperando se fueron enojados y llegaste al límite de clientes perdidos.\n\nAunque el local ya estaba cerrado, la noche cuenta igual como cartel clavado.\n\nMañana arrancás de nuevo.","You made it to closing time, but the customers still waiting walked out angry and you hit the limit of lost customers.\n\nEven with the place already closed, tonight still counts as a night they left you hanging.\n\nTomorrow's a fresh start."
 "# Derrota total de la run (RunDefeatScreen, EndScene)"
 defeat.title,SE TE APAGÓ LA PARRILLA,YOUR GRILL WENT OUT
 defeat.reason.resources,No te alcanza para comprar los recursos mínimos del próximo día. Sin carne y sin carbón no hay parrilla que abrir.,You can't afford the minimum supplies for the next day. No meat and no charcoal means no grill to open.

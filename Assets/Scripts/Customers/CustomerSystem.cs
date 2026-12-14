@@ -457,11 +457,12 @@ public class CustomerSystem : MonoBehaviour
         for (int i = activeCustomers.Count - 1; i >= 0; i--)
         {
             var c = activeCustomers[i];
-            if (c.IsInFeedback) continue;
+            if (c.IsInFeedback && !c.PatienceRunsDuringFeedback) continue;
 
             c.UpdatePatience(Time.deltaTime);
 
-            if (c.IsAngry)
+            // Si se le acaba durante la reacción al cambio de pedido, se va apenas termina la burbuja.
+            if (c.IsAngry && !c.IsInFeedback)
             {
                 TriggerAngryLeaveFeedback(c);
             }

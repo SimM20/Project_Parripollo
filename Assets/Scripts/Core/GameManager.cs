@@ -23,6 +23,12 @@ public class GameManager : MonoBehaviour
     public CustomerSystem Customers => customerSystem;
 
     /// <summary>
+    /// La jornada ya se cerró y se está yendo a EndScene (dura el fundido a negro). Desde acá no
+    /// se acepta otro cierre ni ningún input de la partida.
+    /// </summary>
+    public bool IsNightEnding { get; private set; }
+
+    /// <summary>
     /// Una entrega aceptada y cobrada (las crudas o quemadas no cuentan: esas suman strike).
     /// Lo escuchan sistemas que no son de la partida, como los logros (<see cref="AchievementService"/>):
     /// el GameManager no sabe quién escucha.
@@ -150,6 +156,10 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void Update()
     {
+        // Día terminado: durante el fundido no se abre la pausa ni se toca nada de la partida.
+        if (IsNightEnding)
+            return;
+
         // Un diálogo con pausa propia (GamePause.SetDialogPaused) manda: mientras está abierto, la pausa no abre el menú.
         // Con Opciones abierto (dentro de la pausa), Esc es Back: cierra las opciones y no despausa.
         if (InputManager.WasPressed(GameAction.Pause) && !GamePause.IsDialogPaused && !OptionsMenuPanel.AnyOpen)
@@ -702,6 +712,12 @@ public class GameManager : MonoBehaviour
 
     private void EndNight(bool endedEarlyByPlayer)
     {
+        // Una sola vez por jornada: un segundo cierre (doble input en "Terminar día" durante el
+        // fundido, o el último cliente yéndose justo ahí) sumaba otro día y otra noche a la racha.
+        if (IsNightEnding)
+            return;
+
+        IsNightEnding = true;
         customerSystem.OnNightEnded -= EndNight;
 
         DayClock.Instance?.StopDay();

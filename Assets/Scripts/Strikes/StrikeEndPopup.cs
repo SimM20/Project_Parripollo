@@ -35,8 +35,7 @@ public class StrikeEndPopup : MonoBehaviour
         UIPopIn.Ensure(root.transform.Find("Panel"));
         MenuButtonHover.Ensure(continueButton);
 
-        if (titleText != null) titleText.text = Loc.Get("strike.popup.title");
-        if (bodyText != null) bodyText.text = Loc.Get("strike.popup.body");
+        ApplyTexts(false);
 
         if (illustration != null && illustration.sprite == null)
             illustration.enabled = false;
@@ -47,10 +46,27 @@ public class StrikeEndPopup : MonoBehaviour
 
     private void Start()
     {
+        // Se lee antes de consumir: Consume limpia los dos flags.
+        bool afterClosing = StrikeSystem.LastNightLimitAfterClosing;
+
         if (StrikeSystem.ConsumeNightEndedByStrikes())
+        {
+            ApplyTexts(afterClosing);
             Open();
+        }
         else
             root.SetActive(false);
+    }
+
+    /// <summary>
+    /// Dos versiones: el límite llegó con el local abierto (se cortó el día antes de tiempo) o
+    /// después del cierre (el día se jugó entero, pero se fueron enojados los que esperaban).
+    /// </summary>
+    private void ApplyTexts(bool afterClosing)
+    {
+        string suffix = afterClosing ? ".after_close" : "";
+        if (titleText != null) titleText.text = Loc.Get("strike.popup.title" + suffix);
+        if (bodyText != null) bodyText.text = Loc.Get("strike.popup.body" + suffix);
     }
 
     private void OnDestroy()

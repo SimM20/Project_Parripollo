@@ -38,11 +38,24 @@ public class StrikeSystem : MonoBehaviour
     public bool IsLimitReached { get; private set; }
 
     /// <summary>
+    /// El límite llegó con el local ya cerrado (después de la hora de cierre, por los clientes que
+    /// quedaban esperando). Cuenta igual para la racha, pero el día no se cortó antes de tiempo:
+    /// los carteles lo cuentan distinto.
+    /// </summary>
+    public bool LimitReachedAfterClosing { get; private set; }
+
+    /// <summary>
     /// True si la última noche jugada terminó por el sistema de strikes. Es estático para
     /// sobrevivir la carga de EndScene, donde el popup explicativo lo consume
     /// (<see cref="ConsumeNightEndedByStrikes"/>). Se limpia también al empezar una noche.
     /// </summary>
     public static bool LastNightEndedByStrikes { get; private set; }
+
+    /// <summary>
+    /// Acompaña a <see cref="LastNightEndedByStrikes"/>: el límite llegó después de la hora de
+    /// cierre. Estático por lo mismo; lo limpia <see cref="ConsumeNightEndedByStrikes"/>.
+    /// </summary>
+    public static bool LastNightLimitAfterClosing { get; private set; }
 
     /// <summary>
     /// Noches SEGUIDAS que terminaron por el límite de strikes. Es estático por el mismo
@@ -99,7 +112,9 @@ public class StrikeSystem : MonoBehaviour
     {
         CurrentStrikes = 0;
         IsLimitReached = false;
+        LimitReachedAfterClosing = false;
         LastNightEndedByStrikes = false;
+        LastNightLimitAfterClosing = false;
 
         // OJO: ConsecutiveStrikeNights NO se toca acá. Los strikes son de la noche, la racha
         // es de la run y solo la mueve RegisterNightResult al cerrar la jornada.
@@ -128,6 +143,7 @@ public class StrikeSystem : MonoBehaviour
         if (CurrentStrikes >= MaxStrikes)
         {
             IsLimitReached = true;
+            LimitReachedAfterClosing = DayClock.Instance != null && DayClock.Instance.HasClosed;
 
             Debug.Log("[StrikeSystem] Límite alcanzado: se bloquea la llegada de clientes nuevos.");
 
@@ -144,13 +160,18 @@ public class StrikeSystem : MonoBehaviour
     public void MarkNightEndedByStrikes()
     {
         LastNightEndedByStrikes = true;
+        LastNightLimitAfterClosing = LimitReachedAfterClosing;
     }
 
-    /// <summary>Lee y limpia el flag de cierre anticipado. Lo usa el popup de EndScene.</summary>
+    /// <summary>
+    /// Lee y limpia el flag de cierre por strikes. Lo usa el popup de EndScene, que antes lee
+    /// <see cref="LastNightLimitAfterClosing"/> para elegir el texto.
+    /// </summary>
     public static bool ConsumeNightEndedByStrikes()
     {
         bool value = LastNightEndedByStrikes;
         LastNightEndedByStrikes = false;
+        LastNightLimitAfterClosing = false;
         return value;
     }
 
@@ -181,6 +202,7 @@ public class StrikeSystem : MonoBehaviour
     {
         ConsecutiveStrikeNights = 0;
         LastNightEndedByStrikes = false;
+        LastNightLimitAfterClosing = false;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -190,6 +212,7 @@ public class StrikeSystem : MonoBehaviour
         // anterior arrastrarían una racha ajena (mismo recurso que SlidingPanel).
         ConsecutiveStrikeNights = 0;
         LastNightEndedByStrikes = false;
+        LastNightLimitAfterClosing = false;
         MaxConsecutiveStrikeNights = 3;
         StrikeStreakDefeatEnabled = true;
     }

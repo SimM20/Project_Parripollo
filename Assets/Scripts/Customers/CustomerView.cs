@@ -749,8 +749,10 @@ public class CustomerView : MonoBehaviour, IWorldPointerDownHandler, IWorldPoint
         CustomerFeedbackConfigSO config = null,
         bool burnedVariant = false)
     {
+        // La paciencia se frena durante las reacciones de salida, pero no en la del cambio de
+        // pedido: el cliente sigue esperando (si no, cambiar el pedido en loop lo congelaba).
         if (customer != null)
-            customer.StartFeedback();
+            customer.StartFeedback(isMissingReplacement);
 
         FinishArrival();
 

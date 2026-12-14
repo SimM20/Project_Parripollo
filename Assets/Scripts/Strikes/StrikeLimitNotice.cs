@@ -36,8 +36,10 @@ public class StrikeLimitNotice : MonoBehaviour
 
     private void ApplyTexts()
     {
+        // Con el local ya cerrado no tiene sentido "por hoy no para nadie más": otra versión.
+        bool afterClosing = StrikeSystem.Instance != null && StrikeSystem.Instance.LimitReachedAfterClosing;
         if (titleText != null) titleText.text = Loc.Get("strike.notice.title");
-        if (bodyText != null) bodyText.text = Loc.Get("strike.notice.body");
+        if (bodyText != null) bodyText.text = Loc.Get(afterClosing ? "strike.notice.body.after_close" : "strike.notice.body");
     }
 
     private void OnEnable()
@@ -79,6 +81,8 @@ public class StrikeLimitNotice : MonoBehaviour
     public void Show()
     {
         if (group == null) return;
+
+        ApplyTexts();
 
         float visibleSeconds = StrikeSystem.Instance != null ? StrikeSystem.Instance.LimitNoticeSeconds : 5f;
 

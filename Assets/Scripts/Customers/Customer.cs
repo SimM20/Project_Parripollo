@@ -20,18 +20,27 @@ public class Customer
     public bool IsInFeedback { get; private set; }
 
     /// <summary>
+    /// La reacción en curso no frena la paciencia. Es la del cambio de pedido por faltante: el
+    /// cliente se queda esperando el pedido nuevo, y si la congelara, cambiar el pedido una y
+    /// otra vez lo dejaría esperando para siempre.
+    /// </summary>
+    public bool PatienceRunsDuringFeedback { get; private set; }
+
+    /// <summary>
     /// Indica si la propina quedó anulada por cambio de pedido tras informar faltante de corte.
     /// </summary>
     public bool IsTipAnulada { get; set; }
 
-    public void StartFeedback()
+    public void StartFeedback(bool patienceKeepsRunning = false)
     {
         IsInFeedback = true;
+        PatienceRunsDuringFeedback = patienceKeepsRunning;
     }
 
     public void EndFeedback()
     {
         IsInFeedback = false;
+        PatienceRunsDuringFeedback = false;
     }
 
     public void Init(CustomerType customerType, Order newOrder, float patienceValue, int assignedSlot)
@@ -44,12 +53,13 @@ public class Customer
 
         slotIndex = assignedSlot;
         IsInFeedback = false;
+        PatienceRunsDuringFeedback = false;
         IsTipAnulada = false;
     }
 
     public void UpdatePatience(float deltaTime)
     {
-        if (IsInFeedback) return;
+        if (IsInFeedback && !PatienceRunsDuringFeedback) return;
         patience -= deltaTime;
     }
 

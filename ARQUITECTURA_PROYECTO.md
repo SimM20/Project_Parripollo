@@ -1692,7 +1692,7 @@ sortea uno en cada spawn y `CustomerView.ApplySkin` lo pisa sobre el `skinRender
 pantalla; si hay más clientes simultáneos que imágenes se repite igual antes que dejar a alguien sin skin.
 Pool vacío (o todo `null`) → warning **una sola vez por noche** y cada prefab se queda con su propia imagen.
 
-`Update` descuenta paciencia (salteando los `IsInFeedback`) y a los `IsAngry` les dispara
+`Update` descuenta paciencia (salteando los `IsInFeedback`, salvo los `PatienceRunsDuringFeedback`: la reacción al cambio de pedido por faltante no frena la paciencia, porque cambiarlo en loop dejaba al cliente esperando para siempre; si se le acaba ahí, se va al terminar la burbuja) y a los `IsAngry` les dispara
 `TriggerAngryLeaveFeedback` en vez de expulsarlos en seco (ahí se suma el strike, ver 3.6).
 `CompactSlots()` corre las views a la izquierda al liberarse un slot y llama
 `view.RefreshPickingState()` (el slot nuevo puede quedar bajo un panel).
@@ -2273,6 +2273,7 @@ void ResetForNewNight();  bool RegisterStrike();  void MarkNightEndedByStrikes()
 | HUD de X | `HudCanvas/MainPanel/HudContainer (Strikes)` + `StrikeHudView`: genera `MaxStrikes` X en `Start`/`OnReset` (se adapta al máximo), rojo al activarse, shake + punch sobre la nueva (duración/intensidad configurables). X procedural si no hay `strikeSprite` (placeholder hasta que Arte defina el estilo) |
 | Aviso “¡Te clavaron el cartel!” | `StrikeNoticeCanvas/Notice` + `StrikeLimitNotice`: overlay **sin `GraphicRaycaster`** y sin `raycastTarget` → no bloquea ni pausa; fade in/out, visible `LimitNoticeSeconds`; `WaitForSeconds` → se congela con la pausa. Posicionado arriba, por delante de los clientes y sin tapar la parrilla |
 | Popup de cierre | `EndScene/StrikeEndPopupCanvas` (order 20, sobre `ShopCanvas` 10) + `StrikeEndPopup`: en `Start` consume `LastNightEndedByStrikes`; si es `true` activa el root (fondo negro `raycastTarget` = tienda bloqueada) y “Ir a la tienda” lo cierra. Ilustración `illustration` = `Sprites/AngryCustomer.png` (cliente enojado); si el slot queda sin sprite, el `Image` se apaga solo |
+| Límite después del cierre | Si el 3er strike llega con el local ya cerrado (los que quedaban esperando se fueron enojados), `StrikeSystem.LimitReachedAfterClosing` → `LastNightLimitAfterClosing`. Cuenta igual para la racha, pero el día no se cortó: el aviso usa `strike.notice.body.after_close` y el popup `strike.popup.*.after_close` ("Cerraste con el cartel clavado") en vez de "Se terminó el día antes de tiempo" |
 | SFX de strike | `AudioManager.strikeClip` (TBD por Audio: vacío = silencio). Suena aparte del `PlayNegativeFeedback` de la burbuja |
 | QA | `StrikeSystem` → menú contextual del componente en Play: *QA/Sumar un strike*, *QA/Reiniciar strikes* |
 
@@ -2325,7 +2326,7 @@ pantalla de derrota es `DaysPlayed`.
 | Pantalla de derrota | `EndScene/RunDefeatCanvas` (order **30**, sobre `StrikeEndPopupCanvas` 20 y `ShopCanvas` 10) + `RunDefeatScreen`. Clon del popup de strikes: hijo `Popup` inactivo con fondo opaco `raycastTarget` |
 | Arte (desde 2026-12-03) | "Cartel clausurado": `Panel` 1120×840 con `Art/Sprites/UI/Menus/Panel_Ruta_Clausurado.png` (el `Panel_Ruta` de Opciones sucio: óxido, barro, chorreado, perdigonazos; **Simple**, no 9-slice, porque la mugre no se puede estirar) y `Faja` encima (`Faja_Clausurado.png`, rotada −38°, `Shadow`, texto TMP `defeat.closed`). Todo en `ParripolloPixel SDF` en mayúsculas (`FontStyles.UpperCase`: en minúscula la fuente dibuja versalitas) con el material `Art/Fonts/ParripolloPixel SDF Sombra.mat` (underlay). Las cajas de texto miden ~1,7× la fuente: el autosize de TMP achica si la línea no entra en alto. Sprites generados por script a partir de la paleta de `Panel_Ruta` (pixel de arte = 4 px) |
 | Botones | *Menú principal* → `ReturnToMainMenu()` · *Reintentar* → `SceneManagementUtils.RestartRun(catalog)`. `Boton_Ruta` Sliced 460×100 + `RetroMenuButton` (como la pausa; *Reintentar* con `selectOnEnable`). Sin `MenuButtonHover`: los dos tocan la escala |
-| Reset de run | `RunStateReset`: snapshot de `CoalSO.maxBurnTime` (lo toma `ShopSystem.Start`, primera llamada gana) y vuelta de `UpgradeSO.currentLevel` a 0. Los `isUnlocked` (cortes, variantes, mejoras) se corrigen solos: la ruta vuelve a la parada inicial con el tracker nuevo |
+| Reset de run | `RunStateReset`: snapshot de `CoalSO.maxBurnTime` (primera llamada gana) y vuelta de `UpgradeSO.currentLevel` a 0. **Corre al empezar cada run**, en el `Awake` del `CoalConsumptionTracker` que queda como instancia (nace una vez por run: menú → nueva partida, derrota → nueva partida, cualquier camino). Antes solo lo hacía "Nueva partida" de la derrota y la del menú arrancaba con las mejoras de la run anterior. Los `isUnlocked` (cortes, variantes, mejoras) se corrigen solos: la ruta vuelve a la parada inicial con el tracker nuevo |
 | QA | `StrikeSystem` → *QA/Sumar noche cerrada por strikes*, *QA/Reiniciar racha de noches*. `RunDefeatScreen` → *QA/Forzar derrota por recursos*, *QA/Forzar derrota por racha de strikes* |
 
 `ShopSystem.enforceRunMinimums` va en `true` en `GameScene` y `EndScene` (lo apagaba solo el tutorial viejo).
@@ -3042,7 +3043,7 @@ MainMenuScene (build index 0)
 | `GridSlot` (×N) | Quema carbones → calcula calor interno → `meat.Cook(totalHeatReceived)`; `LateUpdate`: heat glow |
 | `Meat` | Efectos (humo de quemado); si está agarrado: `HandleHeldInput` + `UpdateHoverPreview` |
 | `PlateDeliveryDraggable` (×cortes en plato) | Pick propio + drag + hover de cliente + drop |
-| `CustomerSystem` | Descuenta paciencia (salvo `IsInFeedback`) y dispara `TriggerAngryLeaveFeedback` a los `IsAngry` |
+| `CustomerSystem` | Descuenta paciencia (salvo `IsInFeedback`; el cambio por faltante no la frena) y dispara `TriggerAngryLeaveFeedback` a los `IsAngry` |
 | `CustomerView` | `RefreshPatience` (color + temblor) |
 | `GrillNotificationManager` | Si la vista ≠ `Grill`: reagrupa carnes y refresca burbujas. **Nunca ocurre** con vista única. Ya no está en `GameScene` y no se crea solo (solo queda la instancia de `TutorialScene`) |
 | `DayClock` | Avanza la hora con `Time.deltaTime`; al llegar al cierre se detiene y emite `OnClosingTime`. Escribe el HUD solo cuando cambia el texto |
@@ -3112,6 +3113,8 @@ GameScene
          └─ LoadSceneByName("EndScene")
 
    El botón "terminar el día" del menú de pausa llama al mismo GameManager.EndNight().
+   EndNight corre una sola vez por jornada (GameManager.IsNightEnding): desde ahí, durante el fundido,
+   GameManager ignora el input de la partida (pausa incluida).
 
 EndScene
    ├─ RunDefeatScreen  Awake: si la run está perdida (recursos o 3 noches seguidas con el cartel)
