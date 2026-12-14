@@ -1,0 +1,2899 @@
+fileFormatVersion: 2
+guid: 225bc627938ce6e458089d92292875a6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vaca_Holando_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8448f6ab18696bd0800000000000000
+      internalID: -2636461638874020725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_01
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f72d9b147a746e30800000000000000
+      internalID: 4495852967120676849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_02
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9ee0bfc2f5f2de0800000000000000
+      internalID: -1355760316019971669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_03
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b7a52357fbe25e0800000000000000
+      internalID: -1932396680018494668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_04
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff22c5f231c8db00800000000000000
+      internalID: 853644554002378745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_05
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c2e91df2ec0645c0800000000000000
+      internalID: -4231680630819527997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_06
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a71b1a3edc0ffa0800000000000000
+      internalID: -5768884745107572099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_07
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca0c2a2ca52c4070800000000000000
+      internalID: 8091884051850070723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_08
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f60fd1a18c983c0800000000000000
+      internalID: -4356731150007242969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_09
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f1e05797384a250800000000000000
+      internalID: 5955029164968779660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_10
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71d22fd46cb5c830800000000000000
+      internalID: 4090882977962316157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_11
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4ea2073b1518490800000000000000
+      internalID: -7745820052977687336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_12
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db88ec7d2eddd28f0800000000000000
+      internalID: -563550411998459715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_13
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af8cdac0d99f93e80800000000000000
+      internalID: -8198247193733379846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_14
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c18a4f62e809423c0800000000000000
+      internalID: -4385221196938696676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_15
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ac17536ba4956910800000000000000
+      internalID: 1830032287422946466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_16
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28fb2664c37dd59f0800000000000000
+      internalID: -477989331552518270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_17
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8768e4a4f6cf9edc0800000000000000
+      internalID: -3609076071442512264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_18
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a8440532ba6ec400800000000000000
+      internalID: 346331534980303017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_19
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5954daa11d60d9de0800000000000000
+      internalID: -1324895220211563115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Holando_20
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 160
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22b21b5ca5f360a0800000000000000
+      internalID: -6889392884335594965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a00387d1a3de820800000000000000
+      internalID: 2949077229242419807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_01
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76204cdd6189763c0800000000000000
+      internalID: -4366354089735093657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_02
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e474216b2ebed290800000000000000
+      internalID: -7863638805819656988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_03
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89e1fc33874a8cb80800000000000000
+      internalID: -8374262670923194728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_04
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 041eb0b82b621dca0800000000000000
+      internalID: -5993967080774573760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_05
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6070c973f35830df0800000000000000
+      internalID: -215181850621245690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_06
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5941f132ce3984cc0800000000000000
+      internalID: -3726566049238281067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_07
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7994a177f659248e0800000000000000
+      internalID: -1710640602475247209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_08
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d00f4c38308067b0800000000000000
+      internalID: -5233041787986181929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_09
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46590b10f7053fa00800000000000000
+      internalID: 789062866139387236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_10
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4eac572200a1d10800000000000000
+      internalID: 2096988724499506345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_11
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f453caa428a4126c0800000000000000
+      internalID: -4169969856509364913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_12
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e6e151d654e6a40800000000000000
+      internalID: 5363300541052907164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_13
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 801536b91fe1aaaf0800000000000000
+      internalID: -384460795143827192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_14
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a75968e47308a70800000000000000
+      internalID: 8827116080051092097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_15
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3a1aa2bb5caa8430800000000000000
+      internalID: 3786027946597816893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_16
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0889a952952f7e8b0800000000000000
+      internalID: -5122859586413750144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_17
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd6f2d6ad98298440800000000000000
+      internalID: 4938523123962279647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_18
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617965cfd44316550800000000000000
+      internalID: 6152256075515467542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_19
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5386c1e1d964e930800000000000000
+      internalID: 4171575505008886620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Hereford_20
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 128
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 278e3058763468ee0800000000000000
+      internalID: -1259244933911156622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c71a368914a783880800000000000000
+      internalID: -8631014263707426436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_01
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49382a4328f909880800000000000000
+      internalID: -8606203506327387244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_02
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e43b1387c16dbda90800000000000000
+      internalID: -7287996154205064370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_03
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45b9e16c9e591d7f0800000000000000
+      internalID: -589525244925011116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_04
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a05ff10e50f0e8f40800000000000000
+      internalID: 5732535893598663946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_05
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85483cff432b5140800000000000000
+      internalID: 4709396661786920333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_06
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f35f652ad0ad6200800000000000000
+      internalID: 174972819328685046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_07
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c144242d61ef5f60800000000000000
+      internalID: 8025380919871553992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_08
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c61570a4a7fad3e0800000000000000
+      internalID: -2028036395738261818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_09
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f98e39038411a2d0800000000000000
+      internalID: -3269309301465904656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_10
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fbaf5f500fc611a0800000000000000
+      internalID: -6839051383608464397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_11
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fece873f180fd84a0800000000000000
+      internalID: -6589346238846931729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_12
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b79c80cc1902390800000000000000
+      internalID: -7845110245372626122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_13
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b0a87ab68c904c0800000000000000
+      internalID: -4320702002787382404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_14
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2a2b966b96a99f0800000000000000
+      internalID: -460939779673775426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_15
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab4c9e29d134eb2b0800000000000000
+      internalID: -5566938295085448006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_16
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e49b45d8785d925a0800000000000000
+      internalID: -6545465805237864114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_17
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 096e21de04ee7a320800000000000000
+      internalID: 2569284075060913808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_18
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53fe444161b0592d0800000000000000
+      internalID: -3272697364757549259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_19
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc1e094686b203f0800000000000000
+      internalID: -935985084672107268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Angus_20
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 96
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a020b20b113499510800000000000000
+      internalID: 1556348889482330634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dac8622b3831c7b0800000000000000
+      internalID: -5205817867632063784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_01
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d85e0c9080d1f40800000000000000
+      internalID: 5700721541304913261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_02
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c34d581ffcca6f90800000000000000
+      internalID: -6959524878150188091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_03
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a3875ecf203c5ff0800000000000000
+      internalID: -46108914297109600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_04
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25572b0b71f360c60800000000000000
+      internalID: 7783978376937764178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_05
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a36cd203a1f4c60800000000000000
+      internalID: 7804485473485077023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_06
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7fdd8ff5eb7e0f50800000000000000
+      internalID: 6849548311042318203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_07
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4708c801b8c7a72b0800000000000000
+      internalID: -5586015451079737228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_08
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ba333108278c780800000000000000
+      internalID: -8662547988843615447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_09
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1effa7754bd21e50800000000000000
+      internalID: 6778721480553266716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_10
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c98dfb5ad9b3cb20800000000000000
+      internalID: 3153568511586830793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_11
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4c4f2e56eb845b0800000000000000
+      internalID: -5383844009712761675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_12
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 695210dcfc88423e0800000000000000
+      internalID: -2079386701859314282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_13
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eeebac0fb63d86c0800000000000000
+      internalID: -4139592288304369947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_14
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c4539fb3ce9e62e0800000000000000
+      internalID: -2130591010129750848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_15
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3baada8f7acb29ac0800000000000000
+      internalID: -3849807301830661453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_16
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9afc8d669f8f9f7a0800000000000000
+      internalID: -6342764850118602839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_17
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab812912902caf370800000000000000
+      internalID: 8357205403013093562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_18
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ede4d0b9e8d8d3140800000000000000
+      internalID: 4701069229670878942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_19
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4998927583e618790800000000000000
+      internalID: -7529615913727194732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_AngusColorado_20
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 64
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767e1c567724a2640800000000000000
+      internalID: 5055926612252551015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7a869ecf7e5e81e0800000000000000
+      internalID: -2193712065463022982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_01
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b821d88aa3128110800000000000000
+      internalID: 1261592468777937077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_02
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf06d721947b0f010800000000000000
+      internalID: 1220677023488106748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_03
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49a8a11427a77cc0800000000000000
+      internalID: -3713315594386757297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_04
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 676c8557dfb0b29f0800000000000000
+      internalID: -492286551043553674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_05
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4356b5c74f8611720800000000000000
+      internalID: 2815146641350944052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_06
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37fbba2f4903836c0800000000000000
+      internalID: -4163524439219388557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_07
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a25e40f6f1dc240800000000000000
+      internalID: 4813538138412886583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_08
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26da20a11b1bb1ea0800000000000000
+      internalID: -5900927512535192222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_09
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 151126064b317ad00800000000000000
+      internalID: 983776709035823441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_10
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79925494aac27a250800000000000000
+      internalID: 5955778142106102167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_11
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06eda95327d1553d0800000000000000
+      internalID: -3218633982323532192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_12
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c092c0b232ddc1a70800000000000000
+      internalID: 8799150915090917644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_13
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf27253b7f8d36340800000000000000
+      internalID: 4855963381612573435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_14
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce885104d8b1d6d0800000000000000
+      internalID: -2967387458765287743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_15
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f4667bb3237bcea0800000000000000
+      internalID: -5851456693531679497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_16
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6932e2b5759299130800000000000000
+      internalID: 3573933234463843222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_17
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b151d44e86b140f90800000000000000
+      internalID: -6988430584451361509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_18
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 595d948a03a88aee0800000000000000
+      internalID: -1249596955008838251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_19
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4b52dba6a7ee200800000000000000
+      internalID: 211240831391478956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_Jersey_20
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 32
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35625bce3fb183620800000000000000
+      internalID: 2753981906599355987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd6e36cfbbc8e2a40800000000000000
+      internalID: 5345364546756536031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_01
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b59a7e9f710c56100800000000000000
+      internalID: 100697775895193947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_02
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec2ae5583a8353e00800000000000000
+      internalID: 1023786765265052366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_03
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbdb3443473f96720800000000000000
+      internalID: 2840068720452419003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_04
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51745f26e0ea6e180800000000000000
+      internalID: -9086383821360380139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_05
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d8d1d2ab2326b70800000000000000
+      internalID: 8890724389584997635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_06
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f558058512de5d0800000000000000
+      internalID: -3031730310958719200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_07
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60aab4ea028e0f6c0800000000000000
+      internalID: -4111531232728471034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_08
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bbea3bb4ee742f80800000000000000
+      internalID: -8132235506265429068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_09
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89fa383cd6b3087c0800000000000000
+      internalID: -4071188720525267048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_10
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b315855d10d64ab0800000000000000
+      internalID: -5024099509877795916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_11
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 801d52416c0e880a0800000000000000
+      internalID: -6879001289462263544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_12
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40d512b236a44dbf0800000000000000
+      internalID: -300533485341156092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_13
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 305e46c1602026fc0800000000000000
+      internalID: -3503235334871390973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_14
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4443f5f21c4dc5420800000000000000
+      internalID: 2620203009411331140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_15
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ddee2b69b34805f0800000000000000
+      internalID: -790307270957273644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_16
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd01fa54a9fef2f70800000000000000
+      internalID: 9164807212595351775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_17
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0caf54859ca2edac0800000000000000
+      internalID: -3828575588960568640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_18
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e31bc752408df9ba0800000000000000
+      internalID: -6079903459606482626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_19
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7f4abb3d7b90e690800000000000000
+      internalID: -7574883611061891204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vaca_OveroColorado_20
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 0
+        width: 46
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a28e7555b35a82a60800000000000000
+      internalID: 7649545641342265386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Vaca_AngusColorado_00: -5205817867632063784
+      Vaca_AngusColorado_01: 5700721541304913261
+      Vaca_AngusColorado_02: -6959524878150188091
+      Vaca_AngusColorado_03: -46108914297109600
+      Vaca_AngusColorado_04: 7783978376937764178
+      Vaca_AngusColorado_05: 7804485473485077023
+      Vaca_AngusColorado_06: 6849548311042318203
+      Vaca_AngusColorado_07: -5586015451079737228
+      Vaca_AngusColorado_08: -8662547988843615447
+      Vaca_AngusColorado_09: 6778721480553266716
+      Vaca_AngusColorado_10: 3153568511586830793
+      Vaca_AngusColorado_11: -5383844009712761675
+      Vaca_AngusColorado_12: -2079386701859314282
+      Vaca_AngusColorado_13: -4139592288304369947
+      Vaca_AngusColorado_14: -2130591010129750848
+      Vaca_AngusColorado_15: -3849807301830661453
+      Vaca_AngusColorado_16: -6342764850118602839
+      Vaca_AngusColorado_17: 8357205403013093562
+      Vaca_AngusColorado_18: 4701069229670878942
+      Vaca_AngusColorado_19: -7529615913727194732
+      Vaca_AngusColorado_20: 5055926612252551015
+      Vaca_Angus_00: -8631014263707426436
+      Vaca_Angus_01: -8606203506327387244
+      Vaca_Angus_02: -7287996154205064370
+      Vaca_Angus_03: -589525244925011116
+      Vaca_Angus_04: 5732535893598663946
+      Vaca_Angus_05: 4709396661786920333
+      Vaca_Angus_06: 174972819328685046
+      Vaca_Angus_07: 8025380919871553992
+      Vaca_Angus_08: -2028036395738261818
+      Vaca_Angus_09: -3269309301465904656
+      Vaca_Angus_10: -6839051383608464397
+      Vaca_Angus_11: -6589346238846931729
+      Vaca_Angus_12: -7845110245372626122
+      Vaca_Angus_13: -4320702002787382404
+      Vaca_Angus_14: -460939779673775426
+      Vaca_Angus_15: -5566938295085448006
+      Vaca_Angus_16: -6545465805237864114
+      Vaca_Angus_17: 2569284075060913808
+      Vaca_Angus_18: -3272697364757549259
+      Vaca_Angus_19: -935985084672107268
+      Vaca_Angus_20: 1556348889482330634
+      Vaca_Hereford_00: 2949077229242419807
+      Vaca_Hereford_01: -4366354089735093657
+      Vaca_Hereford_02: -7863638805819656988
+      Vaca_Hereford_03: -8374262670923194728
+      Vaca_Hereford_04: -5993967080774573760
+      Vaca_Hereford_05: -215181850621245690
+      Vaca_Hereford_06: -3726566049238281067
+      Vaca_Hereford_07: -1710640602475247209
+      Vaca_Hereford_08: -5233041787986181929
+      Vaca_Hereford_09: 789062866139387236
+      Vaca_Hereford_10: 2096988724499506345
+      Vaca_Hereford_11: -4169969856509364913
+      Vaca_Hereford_12: 5363300541052907164
+      Vaca_Hereford_13: -384460795143827192
+      Vaca_Hereford_14: 8827116080051092097
+      Vaca_Hereford_15: 3786027946597816893
+      Vaca_Hereford_16: -5122859586413750144
+      Vaca_Hereford_17: 4938523123962279647
+      Vaca_Hereford_18: 6152256075515467542
+      Vaca_Hereford_19: 4171575505008886620
+      Vaca_Hereford_20: -1259244933911156622
+      Vaca_Holando_00: -2636461638874020725
+      Vaca_Holando_01: 4495852967120676849
+      Vaca_Holando_02: -1355760316019971669
+      Vaca_Holando_03: -1932396680018494668
+      Vaca_Holando_04: 853644554002378745
+      Vaca_Holando_05: -4231680630819527997
+      Vaca_Holando_06: -5768884745107572099
+      Vaca_Holando_07: 8091884051850070723
+      Vaca_Holando_08: -4356731150007242969
+      Vaca_Holando_09: 5955029164968779660
+      Vaca_Holando_10: 4090882977962316157
+      Vaca_Holando_11: -7745820052977687336
+      Vaca_Holando_12: -563550411998459715
+      Vaca_Holando_13: -8198247193733379846
+      Vaca_Holando_14: -4385221196938696676
+      Vaca_Holando_15: 1830032287422946466
+      Vaca_Holando_16: -477989331552518270
+      Vaca_Holando_17: -3609076071442512264
+      Vaca_Holando_18: 346331534980303017
+      Vaca_Holando_19: -1324895220211563115
+      Vaca_Holando_20: -6889392884335594965
+      Vaca_Jersey_00: -2193712065463022982
+      Vaca_Jersey_01: 1261592468777937077
+      Vaca_Jersey_02: 1220677023488106748
+      Vaca_Jersey_03: -3713315594386757297
+      Vaca_Jersey_04: -492286551043553674
+      Vaca_Jersey_05: 2815146641350944052
+      Vaca_Jersey_06: -4163524439219388557
+      Vaca_Jersey_07: 4813538138412886583
+      Vaca_Jersey_08: -5900927512535192222
+      Vaca_Jersey_09: 983776709035823441
+      Vaca_Jersey_10: 5955778142106102167
+      Vaca_Jersey_11: -3218633982323532192
+      Vaca_Jersey_12: 8799150915090917644
+      Vaca_Jersey_13: 4855963381612573435
+      Vaca_Jersey_14: -2967387458765287743
+      Vaca_Jersey_15: -5851456693531679497
+      Vaca_Jersey_16: 3573933234463843222
+      Vaca_Jersey_17: -6988430584451361509
+      Vaca_Jersey_18: -1249596955008838251
+      Vaca_Jersey_19: 211240831391478956
+      Vaca_Jersey_20: 2753981906599355987
+      Vaca_OveroColorado_00: 5345364546756536031
+      Vaca_OveroColorado_01: 100697775895193947
+      Vaca_OveroColorado_02: 1023786765265052366
+      Vaca_OveroColorado_03: 2840068720452419003
+      Vaca_OveroColorado_04: -9086383821360380139
+      Vaca_OveroColorado_05: 8890724389584997635
+      Vaca_OveroColorado_06: -3031730310958719200
+      Vaca_OveroColorado_07: -4111531232728471034
+      Vaca_OveroColorado_08: -8132235506265429068
+      Vaca_OveroColorado_09: -4071188720525267048
+      Vaca_OveroColorado_10: -5024099509877795916
+      Vaca_OveroColorado_11: -6879001289462263544
+      Vaca_OveroColorado_12: -300533485341156092
+      Vaca_OveroColorado_13: -3503235334871390973
+      Vaca_OveroColorado_14: 2620203009411331140
+      Vaca_OveroColorado_15: -790307270957273644
+      Vaca_OveroColorado_16: 9164807212595351775
+      Vaca_OveroColorado_17: -3828575588960568640
+      Vaca_OveroColorado_18: -6079903459606482626
+      Vaca_OveroColorado_19: -7574883611061891204
+      Vaca_OveroColorado_20: 7649545641342265386
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

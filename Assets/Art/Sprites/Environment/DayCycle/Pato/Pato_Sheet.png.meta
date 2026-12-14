@@ -1,0 +1,1887 @@
+fileFormatVersion: 2
+guid: 41326aed1f8b9b3428e057f834d6bb9e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea9466cb06237f180800000000000000
+      internalID: -9081734732510246482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_01
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a534d19bc1b865a0800000000000000
+      internalID: -6527772171990452830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_02
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682f56b8eba00dff0800000000000000
+      internalID: -13498985383333242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_03
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed2425bd7e504aae0800000000000000
+      internalID: -1539098679278681378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_04
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1808ea21e4c43c980800000000000000
+      internalID: -8519882171850260351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_05
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88fb0a8240bfbe200800000000000000
+      internalID: 210537802882924424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_06
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79036a651d077b2a0800000000000000
+      internalID: -6721779874422968169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_07
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3bf0b95c789b1d90800000000000000
+      internalID: -7125934325535540421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_08
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b495a1658b43061d0800000000000000
+      internalID: -3359627355695195829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_09
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e644e607cab4d7600800000000000000
+      internalID: 467613140309132398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_10
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1272ccd5fb9e11c0800000000000000
+      internalID: -4531012694815116770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_11
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dfc7efdbd5471950800000000000000
+      internalID: 6419676604496596950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76d4dcefcfe14de90800000000000000
+      internalID: -7001937448698819225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_13
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba44acc8ebba3870800000000000000
+      internalID: 8663443441740696251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_14
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf26f5b29d1263910800000000000000
+      internalID: 1816676716309865211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_15
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c358724e07d7630800000000000000
+      internalID: 3926418575354838115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Reposo_16
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937c23373937eb750800000000000000
+      internalID: 6322618004004849465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Agarrado_0
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355a3f4482df118f0800000000000000
+      internalID: -571397328302004909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Agarrado_1
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ffd8334aa2c4a940800000000000000
+      internalID: 5306580297477316595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Agarrado_2
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b62da8742fe62410800000000000000
+      internalID: 1452110869796038323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Agarrado_3
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 053ded023b32278f0800000000000000
+      internalID: -544333352700816560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Vuelo_0
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bedc754b02923d20800000000000000
+      internalID: 3256826057650396849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Vuelo_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac07128c47d1f2cd0800000000000000
+      internalID: -2580811674048958262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Vuelo_2
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 130
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7951e08c22b1b20800000000000000
+      internalID: 3106114610627188699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Macho_Vuelo_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1644afab625db3420800000000000000
+      internalID: 2610914771313771617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_00
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62439783d0e1ecb0800000000000000
+      internalID: -4836337325701905813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_01
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e202a566be77e8540800000000000000
+      internalID: 5012075288228143150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_02
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734a08885bca12e60800000000000000
+      internalID: 7935813914082714679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_03
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b27bccb6ff61a60800000000000000
+      internalID: 7644578255969135414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_04
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a7ece7186d56650800000000000000
+      internalID: 6225617911576164960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_05
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc69560b1b5ec1740800000000000000
+      internalID: 5124223027372201676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_06
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f4e8b062680bd70800000000000000
+      internalID: 9056886348602822553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_07
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1d00713776a46c0800000000000000
+      internalID: -4158397561918402076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_08
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2fe9dd87d76e4900800000000000000
+      internalID: 670587570020282155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_09
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04a6d20ce844e0a00800000000000000
+      internalID: 724591969953475136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_10
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 104
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98a59b8d7825eae0800000000000000
+      internalID: -1520764779489810278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 448023c075d6c87c0800000000000000
+      internalID: -4067756142788212668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_12
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0274f096af0c29bd0800000000000000
+      internalID: -2624823451066611936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_13
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43cc03cb958b784d0800000000000000
+      internalID: -3132332320263975884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_14
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f0b3fc30508cfa0800000000000000
+      internalID: -5780364607810236637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_15
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb08bb72a1ec2a2a0800000000000000
+      internalID: -6727588281607028545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_16
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d0d150fa236a990800000000000000
+      internalID: -7375151612486152855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_17
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 295602b048a05eab0800000000000000
+      internalID: -4979562250749581934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_18
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0eeefe6412e86db0800000000000000
+      internalID: -4798336825573839345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Reposo_19
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaab36a2999ce0270800000000000000
+      internalID: 8218728029676092078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Agarrado_0
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 899f657e807d69490800000000000000
+      internalID: -7739762476348671592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Agarrado_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be5fd47e573efab30800000000000000
+      internalID: 4300906264693437931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Agarrado_2
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 78
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0054b1f5e481b01e0800000000000000
+      internalID: -2230662465549810432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Agarrado_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d703ddbea2003e30800000000000000
+      internalID: 4481084578765932504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Vuelo_0
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7904aad1364c3c0800000000000000
+      internalID: -4340235161816754209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Vuelo_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5eaf1effea12890800000000000000
+      internalID: -7484508691681843807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Vuelo_2
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fab1519ccc018fe0800000000000000
+      internalID: -1188654753898185992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Hembra_Vuelo_3
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e3ab5a7b81d8af40800000000000000
+      internalID: 5740068122067182564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_00
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeefd8fbdb414c900800000000000000
+      internalID: 703710246971768558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_01
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad70fad96b7e4f410800000000000000
+      internalID: 1510086546591516634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_02
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e931ce004c5676f30800000000000000
+      internalID: 4568732239494124446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_03
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 873a2d481ee25a2e0800000000000000
+      internalID: -2115232903849663624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_04
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf55107f378bfd30800000000000000
+      internalID: 4466312162001117126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_05
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a90cd5952f289f0800000000000000
+      internalID: -467544945654195595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_06
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 52
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dad5c0ad7d387e0c0800000000000000
+      internalID: -4546520335707775571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_07
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e9f8ec90bb18ae80800000000000000
+      internalID: -8167247478875686430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_08
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80684b1266a481a70800000000000000
+      internalID: 8797863674580862472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_09
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b62b81ceb167e890800000000000000
+      internalID: -7428861588405541191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_10
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93004f53e7c30530800000000000000
+      internalID: 3820116688309846941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_11
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d9626ca9c5a1730800000000000000
+      internalID: 3970587841299651972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_12
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88381e36d4d37f560800000000000000
+      internalID: 7347408719675753352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_13
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20411152ac9a94a10800000000000000
+      internalID: 1894231803956368386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Reposo_14
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a74d2f53380d45a90800000000000000
+      internalID: -7326001431860554630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Agarrado_0
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e89da348733bed3f0800000000000000
+      internalID: -874064226640275058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Agarrado_1
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b35c5088c7416b0800000000000000
+      internalID: -5326495535618245822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Agarrado_2
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be305f29bda575f20800000000000000
+      internalID: 3411295141866308587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Agarrado_3
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 26
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 490156b5a49c24b00800000000000000
+      internalID: 811432204078223508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Vuelo_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84297d1ead22c05a0800000000000000
+      internalID: -6553825034243698104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Vuelo_1
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 0
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184c8a4aec8040dd0800000000000000
+      internalID: -2520880207801826175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Vuelo_2
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8177a0397b76f1110800000000000000
+      internalID: 1233818861066417944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Blanco_Vuelo_3
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3174115215084ac60800000000000000
+      internalID: 7828523138279360275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Salpicado_0
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e0d56eea52cf050800000000000000
+      internalID: 5835580650284715542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Salpicado_1
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 0
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b37684f48e71fa460800000000000000
+      internalID: 7255043811247155003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Salpicado_2
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 0
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2fd77dd056e6b090800000000000000
+      internalID: -8018968851499196626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pato_Salpicado_3
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 0
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62f76837069027b50800000000000000
+      internalID: 6589339514656161574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Pato_Blanco_Agarrado_0: -874064226640275058
+      Pato_Blanco_Agarrado_1: -5326495535618245822
+      Pato_Blanco_Agarrado_2: 3411295141866308587
+      Pato_Blanco_Agarrado_3: 811432204078223508
+      Pato_Blanco_Reposo_00: 703710246971768558
+      Pato_Blanco_Reposo_01: 1510086546591516634
+      Pato_Blanco_Reposo_02: 4568732239494124446
+      Pato_Blanco_Reposo_03: -2115232903849663624
+      Pato_Blanco_Reposo_04: 4466312162001117126
+      Pato_Blanco_Reposo_05: -467544945654195595
+      Pato_Blanco_Reposo_06: -4546520335707775571
+      Pato_Blanco_Reposo_07: -8167247478875686430
+      Pato_Blanco_Reposo_08: 8797863674580862472
+      Pato_Blanco_Reposo_09: -7428861588405541191
+      Pato_Blanco_Reposo_10: 3820116688309846941
+      Pato_Blanco_Reposo_11: 3970587841299651972
+      Pato_Blanco_Reposo_12: 7347408719675753352
+      Pato_Blanco_Reposo_13: 1894231803956368386
+      Pato_Blanco_Reposo_14: -7326001431860554630
+      Pato_Blanco_Vuelo_0: -6553825034243698104
+      Pato_Blanco_Vuelo_1: -2520880207801826175
+      Pato_Blanco_Vuelo_2: 1233818861066417944
+      Pato_Blanco_Vuelo_3: 7828523138279360275
+      Pato_Hembra_Agarrado_0: -7739762476348671592
+      Pato_Hembra_Agarrado_1: 4300906264693437931
+      Pato_Hembra_Agarrado_2: -2230662465549810432
+      Pato_Hembra_Agarrado_3: 4481084578765932504
+      Pato_Hembra_Reposo_00: -4836337325701905813
+      Pato_Hembra_Reposo_01: 5012075288228143150
+      Pato_Hembra_Reposo_02: 7935813914082714679
+      Pato_Hembra_Reposo_03: 7644578255969135414
+      Pato_Hembra_Reposo_04: 6225617911576164960
+      Pato_Hembra_Reposo_05: 5124223027372201676
+      Pato_Hembra_Reposo_06: 9056886348602822553
+      Pato_Hembra_Reposo_07: -4158397561918402076
+      Pato_Hembra_Reposo_08: 670587570020282155
+      Pato_Hembra_Reposo_09: 724591969953475136
+      Pato_Hembra_Reposo_10: -1520764779489810278
+      Pato_Hembra_Reposo_11: -4067756142788212668
+      Pato_Hembra_Reposo_12: -2624823451066611936
+      Pato_Hembra_Reposo_13: -3132332320263975884
+      Pato_Hembra_Reposo_14: -5780364607810236637
+      Pato_Hembra_Reposo_15: -6727588281607028545
+      Pato_Hembra_Reposo_16: -7375151612486152855
+      Pato_Hembra_Reposo_17: -4979562250749581934
+      Pato_Hembra_Reposo_18: -4798336825573839345
+      Pato_Hembra_Reposo_19: 8218728029676092078
+      Pato_Hembra_Vuelo_0: -4340235161816754209
+      Pato_Hembra_Vuelo_1: -7484508691681843807
+      Pato_Hembra_Vuelo_2: -1188654753898185992
+      Pato_Hembra_Vuelo_3: 5740068122067182564
+      Pato_Macho_Agarrado_0: -571397328302004909
+      Pato_Macho_Agarrado_1: 5306580297477316595
+      Pato_Macho_Agarrado_2: 1452110869796038323
+      Pato_Macho_Agarrado_3: -544333352700816560
+      Pato_Macho_Reposo_00: -9081734732510246482
+      Pato_Macho_Reposo_01: -6527772171990452830
+      Pato_Macho_Reposo_02: -13498985383333242
+      Pato_Macho_Reposo_03: -1539098679278681378
+      Pato_Macho_Reposo_04: -8519882171850260351
+      Pato_Macho_Reposo_05: 210537802882924424
+      Pato_Macho_Reposo_06: -6721779874422968169
+      Pato_Macho_Reposo_07: -7125934325535540421
+      Pato_Macho_Reposo_08: -3359627355695195829
+      Pato_Macho_Reposo_09: 467613140309132398
+      Pato_Macho_Reposo_10: -4531012694815116770
+      Pato_Macho_Reposo_11: 6419676604496596950
+      Pato_Macho_Reposo_12: -7001937448698819225
+      Pato_Macho_Reposo_13: 8663443441740696251
+      Pato_Macho_Reposo_14: 1816676716309865211
+      Pato_Macho_Reposo_15: 3926418575354838115
+      Pato_Macho_Reposo_16: 6322618004004849465
+      Pato_Macho_Vuelo_0: 3256826057650396849
+      Pato_Macho_Vuelo_1: -2580811674048958262
+      Pato_Macho_Vuelo_2: 3106114610627188699
+      Pato_Macho_Vuelo_3: 2610914771313771617
+      Pato_Salpicado_0: 5835580650284715542
+      Pato_Salpicado_1: 7255043811247155003
+      Pato_Salpicado_2: -8018968851499196626
+      Pato_Salpicado_3: 6589339514656161574
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
