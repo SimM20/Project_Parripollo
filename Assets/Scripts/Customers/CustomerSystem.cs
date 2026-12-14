@@ -28,6 +28,11 @@ public class CustomerSystem : MonoBehaviour
     [Tooltip("Techo absoluto de clientes esperados en una jornada.")]
     [SerializeField] private int maximumCustomersPerNight = 70;
 
+    [Min(0f)]
+    [Tooltip("Desde la noche 2, el primer cliente llega a lo sumo a estos segundos de abrir. " +
+             "Sin esto espera un intervalo entero y la barra queda vacía 20-40 s. La noche 1 no cambia (tutorial).")]
+    [SerializeField] private float firstCustomerDelayFromNight2 = 10f;
+
     /// <summary>
     /// Clientes esperados en la jornada. Con <see cref="DayClock"/> no es un cupo duro:
     /// solo fija el ritmo promedio de llegada (ver <see cref="BaseSpawnIntervalSeconds"/>),
@@ -506,9 +511,16 @@ public class CustomerSystem : MonoBehaviour
 
     IEnumerator SpawnLoop()
     {
+        bool first = true;
+
         while (DoorsOpen)
         {
-            yield return new WaitForSeconds(NextSpawnDelaySeconds());
+            float delay = NextSpawnDelaySeconds();
+            if (first && currentNight >= 2 && DayClock.Instance != null)
+                delay = Mathf.Min(delay, firstCustomerDelayFromNight2);
+            first = false;
+
+            yield return new WaitForSeconds(delay);
 
             // El local pudo cerrar mientras esperábamos (hora de cierre o límite de
             // strikes): nadie entra después. El spawn pendiente queda invalidado acá.

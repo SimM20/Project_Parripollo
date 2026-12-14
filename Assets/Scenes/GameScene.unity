@@ -7772,7 +7772,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: customersFirstNight
-      value: 17
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: patienceBonusNights
@@ -7796,7 +7796,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: customersAddedPerNight
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: firstNightPatienceBonus
@@ -7812,7 +7812,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: maximumCustomersPerNight
-      value: 63
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: variantUnlocks.Array.size
@@ -7856,7 +7856,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 653773d762bd72547b1d4628df28fa18, type: 2}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: availableOrderCuts.Array.size
-      value: 4
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: simpleOpeningOrdersFirstNight
@@ -7919,6 +7919,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 653773d762bd72547b1d4628df28fa18, type: 2}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: availableOrderCuts.Array.data[4].cut
+      value: 
+      objectReference: {fileID: 11400000, guid: 23bd588946e2334459cbad161c0cc4a1, type: 2}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: availableOrderCuts.Array.data[5].cut
+      value: 
+      objectReference: {fileID: 11400000, guid: 93bca763d773b80478f16e2f1b0d523a, type: 2}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: availableOrderCuts.Array.data[6].cut
+      value: 
+      objectReference: {fileID: 11400000, guid: 8b8f10511e0bbdd428c59c72eac942b7, type: 2}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: customerPrefabs.Array.data[0].prefab
       value: 
       objectReference: {fileID: 8801573148142010138, guid: 6ec4fc3d1532fd44fb8cc64ec3f6273e, type: 3}
@@ -7956,6 +7968,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
       propertyPath: availableOrderCuts.Array.data[3].weight
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: availableOrderCuts.Array.data[4].weight
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: availableOrderCuts.Array.data[5].weight
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}
+      propertyPath: availableOrderCuts.Array.data[6].weight
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3880198846472769799, guid: 56830acc842e4e5448b82b576cf96901, type: 3}

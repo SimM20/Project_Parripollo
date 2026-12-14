@@ -15,7 +15,10 @@ Carbon,estimatedCoalConsumption,8,8,8 (pendiente; no aplicado),16,0,valor de ref
 Propinas,TipRules,ver balance-actual,sin cambio,sin cambio,sin cambio,0,economia por minuto invariante,—,ninguno,Assets/Resources/TipRules.asset,no
 Cortes,pool de pedidos,4 cortes,sin cambio,sin cambio,8 cortes con pesos TBD,0,contenido desconectado (R1),variedad,mueve toda la economia,GameScene/CustomerSystem,si (P1)
 Cortes,Paty escala,150,150,150,~90 (TBD tras simular),0,58 s con su unica brasa,rapido de sandwich,TBD,Assets/Data/Cuts/Paty.asset,si
-Cortes,Pata de pollo escala,180,180,180,~100 (TBD tras simular),0,88 s con su unica brasa (trampa),jugable,TBD,Assets/Data/Cuts/Pata de pollo.asset,si
+Cortes,Pata de pollo escala,180,180,100 (v2 aplicado),~100,-44,88 s con su unica brasa (trampa),jugable,TBD,Assets/Data/Cuts/Pata de pollo.asset,si
 Cortes,Matambre,igual a Costillita salvo precio,sin cambio,sin cambio,TBD — Pendiente de definicion,0,copia de la Costillita,identidad propia,TBD,Assets/Data/Cuts/Matambre.asset,si
 Pedidos,cambio por faltante,sin verificar stock,sin cambio,sin cambio,solo si falta el corte (codigo),n/a,R3,escape de pedidos dificiles cerrado,mas presion,Assets/Scripts/Core/GameManager.cs,si (P5)
 Clientes,spawnWeight tipos,0/0/0/0,1/1/1/1,1/1/1/1,1/1/1/1,n/a,quitar dependencia de fallback,ninguno (mismo reparto),ninguno,GameScene/CustomerSystem,si (P6)
+Clientes v2,customersFirstNight / AddedPerNight / maximum,17 / 3 / 63,,9 / 2 / 25 (v2 aplicado),,,demanda cerca de la capacidad (P2),principiante 46->60% vivas; se pierden 1-15 llegadas en vez de 8-32,mas tiempo sin clientes al inicio,GameScene/CustomerSystem,aprobado (P2/P4)
+Cortes v2,availableOrderCuts,Chorizo5 Tira4 Vacio2 Costillita2,,+ Chinchulin2 Pata2 Matambre2 (sin Paty),,,cortes de la ruta que nadie pedia (P1),Mendoza y Cachi traen contenido jugable,mezcla de pedidos cambia desde la Parada 3,GameScene/CustomerSystem,aprobado (P1)
+Clientes v3,firstCustomerDelayFromNight2 (nuevo),un intervalo entero (18-50 s),,10 s desde N2 (v3 aplicado),,,la barra arrancaba vacia,sin clientes 7-14% -> ~4% (N1 igual),ninguno medido,GameScene/CustomerSystem + CustomerSystem.cs,aprobado

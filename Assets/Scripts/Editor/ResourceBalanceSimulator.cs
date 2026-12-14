@@ -141,6 +141,7 @@ public static class ResourceBalanceSimulator
         public int? estimatedCoalConsumption;
         public int? customersFirstNight;
         public int? customersAddedPerNight;
+        public int? maximumCustomersPerNight;
         public float? basePatience;
         public float? toppingChance;
         public float? sideChance;
@@ -161,6 +162,8 @@ public static class ResourceBalanceSimulator
         public float[] dayDurationByNight;  // por noche (la última se repite); pisa dayDuration
         public int? maxSimultaneous;        // CustomerSystem.maxSimultaneousCustomers
         public float? feedbackSeconds;      // CustomerFeedbackConfigSO.feedbackDuration (el lugar queda ocupado)
+        public Dictionary<string, float> orderWeights;   // CustomerSystem.availableOrderCuts por nombre de corte (0 = no se pide)
+        public float? firstArrivalFromNight2;   // CustomerSystem.firstCustomerDelayFromNight2
     }
 
     // ── Datos del proyecto ───────────────────────────────────────────────────
@@ -195,6 +198,7 @@ public static class ResourceBalanceSimulator
         public AnimationCurve affluence;
         public float affluenceAvg = 1f;
         public float[] dayDurationByNight;
+        public float? firstArrivalFromNight2;
         public float basePatience, dayDuration, toppingChance, sideChance, startMoney, feedbackSeconds, coalBurn, coalPrice;
         public float firstNightPatienceBonus, patienceLossPerNight, patienceFloor = 1f;
         public int patienceBonusNights = 1, simpleOpeningOrders;
@@ -246,6 +250,7 @@ public static class ResourceBalanceSimulator
         d.affluence = so.FindProperty("affluenceCurve").animationCurveValue;
         if (o?.customersFirstNight != null) d.firstNight = o.customersFirstNight.Value;
         if (o?.customersAddedPerNight != null) d.perNight = o.customersAddedPerNight.Value;
+        if (o?.maximumCustomersPerNight != null) d.maxNight = o.maximumCustomersPerNight.Value;
         if (o?.basePatience != null) d.basePatience = o.basePatience.Value;
         if (o?.toppingChance != null) d.toppingChance = o.toppingChance.Value;
         if (o?.sideChance != null) d.sideChance = o.sideChance.Value;
@@ -281,11 +286,19 @@ public static class ResourceBalanceSimulator
                 if (lu.upgrade != null) d.upgradeLevelStops.Add((lu.upgrade, lu.fromLevel, i));
         }
         var cutsProp = so.FindProperty("availableOrderCuts");
+        var orderCuts = new List<(MeatCutSO cut, float w)>();
         for (int i = 0; i < cutsProp.arraySize; i++)
         {
             var e = cutsProp.GetArrayElementAtIndex(i);
-            var cut = e.FindPropertyRelative("cut").objectReferenceValue as MeatCutSO;
-            float wgt = e.FindPropertyRelative("weight").floatValue;
+            orderCuts.Add((e.FindPropertyRelative("cut").objectReferenceValue as MeatCutSO, e.FindPropertyRelative("weight").floatValue));
+        }
+        // orderWeights pisa el peso por nombre y suma cortes de la ruta que hoy nadie pide.
+        if (o?.orderWeights != null)
+            foreach (MeatCutSO c in cutStops.Keys)
+                if (!orderCuts.Any(x => x.cut == c)) orderCuts.Add((c, 0f));
+        foreach (var (cut, w0) in orderCuts)
+        {
+            float wgt = cut != null && o?.orderWeights != null && o.orderWeights.TryGetValue(cut.itemName, out float ow) ? ow : w0;
             if (cut == null || wgt <= 0f) continue;
             float Ov(Dictionary<string, float> map, float fallback) => map != null && map.TryGetValue(cut.itemName, out float v) ? v : fallback;
             d.cuts.Add(new CutData
@@ -317,6 +330,7 @@ public static class ResourceBalanceSimulator
         var clock = UnityEngine.Object.FindFirstObjectByType<DayClock>(FindObjectsInactive.Include);
         d.dayDuration = o?.dayDuration ?? (clock != null ? clock.DayDurationSeconds : 300f);
         d.dayDurationByNight = o?.dayDurationByNight;
+        d.firstArrivalFromNight2 = o?.firstArrivalFromNight2 ?? so.FindProperty("firstCustomerDelayFromNight2")?.floatValue;
         if (o?.maxSimultaneous != null) d.maxSim = o.maxSimultaneous.Value;
         var wallet = UnityEngine.Object.FindFirstObjectByType<PlayerWallet>(FindObjectsInactive.Include);
         d.startMoney = wallet != null ? new SerializedObject(wallet).FindProperty("startingMoney").floatValue : 1000f;
@@ -436,6 +450,7 @@ public static class ResourceBalanceSimulator
     {
         public int night = 1;
         public int stop;            // última parada alcanzada (0 = la inicial)
+        public int unlockedStop;    // la habilitada: va un paso atrás hasta terminar la noche siguiente a la compra (UnlockedLocationIndex)
         public float money;
         public int[] meat;
         public int coal;
@@ -460,6 +475,7 @@ public static class ResourceBalanceSimulator
         public int[] meatEndByCut, takenByCut, ordersByCut;
         // Ritmo: largo real de la noche, cola después del cierre y uso de los lugares.
         public float clock, length, tail, idleSeconds, fullSeatsSeconds, seatSeconds, feedbackSeatSeconds;
+        public float[] idleBySeg = new float[4];   // sin clientes: 0-10% del reloj, 10-50%, 50-100%, después del cierre
         public bool AnyScarcityLoss => lostByMeat + lostByCoal > 0;
     }
 
@@ -553,6 +569,7 @@ public static class ResourceBalanceSimulator
         var waiting = new List<Cust>();
         var jobs = new List<Job>();
         float nextSpawn = NextDelay(d, interval, 0f);
+        if (d.firstArrivalFromNight2 != null && s.night >= 2) nextSpawn = Mathf.Min(nextSpawn, d.firstArrivalFromNight2.Value);
         float Learn(float time) => s.night == 1 ? 1f + p.learnBoost * Mathf.Exp(-time / Mathf.Max(1f, p.learnTau)) : 1f;
         int strikes = 0;
         bool blocked = false;
@@ -870,7 +887,7 @@ public static class ResourceBalanceSimulator
             r.seatSeconds += occupied * dt;
             r.feedbackSeatSeconds += inFeedback * dt;
             if (occupied + inFeedback >= seats) r.fullSeatsSeconds += dt;
-            if (occupied == 0) r.idleSeconds += dt;
+            if (occupied == 0) { r.idleSeconds += dt; r.idleBySeg[t >= r.clock ? 3 : t < 0.1f * r.clock ? 0 : t < 0.5f * r.clock ? 1 : 2] += dt; }
 
             if (strikes >= d.maxStrikes && !blocked) { blocked = true; r.endedByStrikes = true; }
         }
@@ -939,18 +956,18 @@ public static class ResourceBalanceSimulator
         r.spentMeat += qty * c.buy;
     }
 
-    static bool Unlocked(GameData d, RunState s, CutData c, int night) => d.fixedSchedule ? night >= c.unlockNight : c.stop <= s.stop;
+    static bool Unlocked(GameData d, RunState s, CutData c, int night) => d.fixedSchedule ? night >= c.unlockNight : c.stop <= s.unlockedStop;
 
     static bool UpgradeAvailable(GameData d, RunState s, UpgradeSO u)
     {
-        bool unlocked = !d.fixedSchedule && d.upgradeStop.TryGetValue(u, out int st) ? st <= s.stop : u.isUnlocked;
+        bool unlocked = !d.fixedSchedule && d.upgradeStop.TryGetValue(u, out int st) ? st <= s.unlockedStop : u.isUnlocked;
         if (!unlocked) return false;
 
         // Mismos frenos que la tienda: parada por nivel (ruta) y nivel de otra mejora (UpgradeSO).
         int next = s.Level(u) + 1;
         if (!d.fixedSchedule)
             foreach (var (lu, from, stop) in d.upgradeLevelStops)
-                if (lu == u && from <= next && stop > s.stop) return false;
+                if (lu == u && from <= next && stop > s.unlockedStop) return false;
 
         return u.requiredUpgrade == null || s.Level(u.requiredUpgrade) >= u.RequiredUpgradeLevelFor(next);
     }
@@ -960,9 +977,12 @@ public static class ResourceBalanceSimulator
         int next = s.night + 1;
         int used = r.cutsTaken;
 
+        // RegisterDayCompleted: al terminar la noche se habilita la parada comprada en la tienda anterior.
+        bool justUnlocked = s.unlockedStop != s.stop;
+        s.unlockedStop = s.stop;
+
         // Parada nueva: la compra si después le queda para reponer lo de anoche (carne y carbón) más
         // una bolsa de reserva. Primero la parada y después las mejoras: es lo que trae contenido nuevo.
-        bool boughtStop = false;
         if (!d.fixedSchedule && s.stop + 1 < d.stopPrices.Count)
         {
             var have = d.cuts.Where(c => Unlocked(d, s, c, next)).ToList();
@@ -978,7 +998,6 @@ public static class ResourceBalanceSimulator
             {
                 s.money -= price; r.spentStops += price;
                 s.stop++;
-                boughtStop = true;
             }
         }
         r.stopAfter = s.stop;
@@ -1010,7 +1029,7 @@ public static class ResourceBalanceSimulator
         foreach (var c in unlocked)
         {
             float share = c.weight / totalW;
-            bool isNew = d.fixedSchedule ? c.unlockNight == next : boughtStop && c.stop == s.stop;
+            bool isNew = d.fixedSchedule ? c.unlockNight == next : justUnlocked && c.stop == s.unlockedStop;
             int want;
             if (p.trustsShopMinimum)
                 want = isNew ? Mathf.CeilToInt(MeatReq(d, next) * share) : r.takenByCut[c.index];
@@ -1509,6 +1528,29 @@ public static class ResourceBalanceSimulator
         if (xs.Count == 0) return 0f;
         xs.Sort();
         return xs[Mathf.Clamp(Mathf.RoundToInt(q * (xs.Count - 1)), 0, xs.Count - 1)];
+    }
+
+    /// <summary>Rato sin clientes por noche, en segundos, partido por tramo del reloj (apertura 0-10%, 10-50%, 50-100%, después del cierre).</summary>
+    public static string IdleReport(IEnumerable<(string name, Overrides o)> variants, int runs = 300, int nights = 10, int seed = 40, Profile[] profiles = null)
+    {
+        var sb = new StringBuilder("| Variante | Perfil | Noche | Sin clientes (s) | % de la noche | Apertura | 10-50% | 50-100% | Tras el cierre |\n|---|---|---:|---:|---:|---:|---:|---:|---:|\n");
+        foreach (var (vname, o) in variants)
+        {
+            var d = LoadData(o);
+            var ps = profiles ?? new[] { Beginner, Average, Efficient };
+            for (int k = 0; k < ps.Length; k++)
+            {
+                var sm = SimulateRuns(d, ps[k], runs, nights, seed + k + 1);
+                for (int n = 0; n < nights; n++)
+                {
+                    var l = sm.perNight[n];
+                    if (l.Count == 0) continue;
+                    float S(int i) => l.Average(r => r.idleBySeg[i]);
+                    sb.AppendLine($"| {vname} | {ps[k].name} | {n + 1} | {l.Average(r => r.idleSeconds):0} | {100f * l.Average(r => r.idleSeconds / Mathf.Max(1f, r.length)):0.0}% | {S(0):0} | {S(1):0} | {S(2):0} | {S(3):0} |");
+                }
+            }
+        }
+        return sb.ToString();
     }
 
     /// <summary>

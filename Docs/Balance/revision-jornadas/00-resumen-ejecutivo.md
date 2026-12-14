@@ -5,6 +5,8 @@ Las cifras son **simuladas** (96.000 runs), no de playtesting.
 
 **Actualización:** la propuesta intermedia fue aprobada y está aplicada en la rama `balance/jornada-240s` (escena + 4 assets). La re-simulación sobre la escena modificada coincide exactamente con la prevista. Estado y forma de revertir en [11](11-plan-de-implementacion.md).
 
+**Actualización 2 (2026-12-13):** con las respuestas P1-P6 se aplicó una v2: Chinchulín, Pata de pollo y Matambre entran a los pedidos (Paty no, queda afuera del juego), Pata de pollo con escala 100, clientes 9 + 2 por noche con tope 25. El mínimo de carbón no cambia. v3: desde la noche 2 el primer cliente llega a los 10 s (cambio de código aprobado), el rato sin clientes baja de 7-14% a ~4%. Detalle en [11](11-plan-de-implementacion.md).
+
 ## 1. Qué está pasando hoy
 
 - El reloj de la jornada dura 300 s, pero **la noche real dura ~6 min para el jugador promedio y ~7-7,5 min para el principiante**: después del cartel "Cerrado" quedan 1-2 min atendiendo a los últimos 3 clientes (16-32% de la noche).
@@ -47,12 +49,12 @@ En orden de peso, según la evidencia: (1) **repetición** — mismo volumen y m
 
 | # | Pregunta | Por qué importa |
 |---|---|---|
-| **P1** | Los 4 cortes que nadie pide: ¿los sumamos al pool (y los balanceo y simulo), los sacamos de las paradas hasta que estén listos, o los ocultamos de la tienda? | Hoy el jugador puede gastar en stock inútil y Cachi no trae nada jugable. |
-| **P2** | ¿La cantidad de clientes por noche tiene que ser una progresión visible? Hoy no lo es. | Define si la escalada se hace por volumen (requiere cambios) o por paciencia/complejidad/contenido. |
-| **P3** | Mínimo de carbón para abrir con noches de 240 s: ¿10 + 1/día (actual), 8 + 1/día o 10 + 1 cada 2 días? | Evita acumular carbón; es condición de derrota, no lo cambio sin aprobación. |
-| **P4** | ¿El principiante que nunca mejora debe perder la run casi siempre? Con la intermedia sobrevive el 46% (hoy 1%). | Define cuánto castigar al que no aprende. |
-| **P5** | El cambio por faltante funciona aunque el corte sí tenga stock (R3). ¿Es intencional? | Es un escape de pedidos difíciles. |
-| **P6** | Los 4 tipos de cliente tienen peso 0 (reparto uniforme por fallback). ¿Uniforme es lo deseado? | Fragilidad de configuración. |
+| P1 | Los cortes que nadie pide. **Respuesta:** que se pidan, una noche después de comprar la parada (el juego ya lo hacía; faltaba sumarlos a `availableOrderCuts`). Paty no va a estar. **Aplicado:** Chinchulín, Pata y Matambre con peso 2; Pata con escala 180 → 100 (33 s en vez de 88 s). | — |
+| P2 | Progresión visible de clientes. **Respuesta:** sí. **Aplicado:** 9 + 2 por noche, tope 25. Con 3 lugares la capacidad es ~8-9 sentados por noche, así que la demanda arranca cerca de ella (se pierde ~1 llegada en la N1 en vez de 8) y la clientela crece con los lugares de la mesa (eficiente: 8 → 12 sentados). | — |
+| P3 | Mínimo de carbón. **Respuesta:** "testeá y decidí". **Decisión: sin cambios (10 + 1/día).** 8 + 1 baja la supervivencia del principiante de 59% a 41% (usa el mínimo como guía de compra); 12 fijo da lo mismo que 10 + 1. Lo que se acumula cuesta ~$14/noche. | — |
+| P4 | Principiante. **Respuesta:** que sobreviva más del 50%. **Resultado v2:** 59,6% (antes 46%). | — |
+| P5 | Cambio por faltante con stock. **Respuesta:** sí, intencional. Sin cambios. | — |
+| P6 | Pesos de tipo de cliente en 0. **Respuesta:** se dejan así. | — |
 | ~~P7~~ | ~~¿Aprobás la intermedia?~~ Aprobada y aplicada. Falta el playtest A/B contra el control (ver 12). | — |
 
 ## Archivos

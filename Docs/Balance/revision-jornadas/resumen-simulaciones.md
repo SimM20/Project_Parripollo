@@ -90,3 +90,15 @@
 | Aplicada en escena (intermedia) | Eficiente | 305 / 300 / 288 | 57 | 6% | 2,17 | 0,65 | 2,9% | 100,0% | $204 | N1 · 5 min (100%) / N5 · 25 min (100%) |
 | Aplicada en escena (intermedia) | Experto | 302 / 299 / 287 | 56 | 6% | 2,25 | 0,61 | 2,1% | 100,0% | $240 | N1 · 5 min (100%) / N4 · 21 min (100%) |
 | Aplicada en escena (intermedia) | Explotador (compra solo el mínimo) | 304 / 300 / 287 | 58 | 6% | 2,22 | 0,61 | 2,8% | 100,0% | $191 | N1 · 5 min (100%) / N5 · 25 min (100%) |
+| Aplicada v2 (3 cortes; 9+2 tope 25) | Principiante | 336 / 343 / 301 | 94 | 10% | 1,05 | 2,01 | 35,5% | 59,6% | $-3 | N6 · 34 min (7%) / — |
+| Aplicada v2 (3 cortes; 9+2 tope 25) | Aprende (principiante → promedio en 5 noches) | 336 / 316 / 287 | 73 | 10% | 1,49 | 0,95 | 10,1% | 99,1% | $61 | N7 · 36 min (98%) / N10 · 52 min (4%) |
+| Aplicada v2 (3 cortes; 9+2 tope 25) | Promedio | 307 / 308 / 288 | 61 | 10% | 1,66 | 0,63 | 4,0% | 99,9% | $87 | N3 · 16 min (100%) / N9 · 44 min (59%) |
+| Aplicada v2 (3 cortes; 9+2 tope 25) | Eficiente | 305 / 309 / 272 | 56 | 11% | 1,97 | 0,52 | 1,6% | 100,0% | $181 | N1 · 6 min (100%) / N5 · 27 min (100%) |
+| Aplicada v2 (3 cortes; 9+2 tope 25) | Experto | 306 / 308 / 274 | 56 | 11% | 2,02 | 0,51 | 1,5% | 100,0% | $212 | N1 · 5 min (100%) / N5 · 25 min (100%) |
+| Aplicada v2 (3 cortes; 9+2 tope 25) | Explotador (compra solo el mínimo) | 307 / 309 / 271 | 57 | 11% | 1,98 | 0,49 | 1,5% | 99,9% | $172 | N1 · 6 min (100%) / N5 · 27 min (100%) |
+| Aplicada v3 (primer cliente a 10 s desde N2) | Principiante | 336 / 324 / 320 | 87 | 5% | 1,13 | 1,99 | 35,2% | 59,9% | $2 | N6 · 32 min (12%) / — |
+| Aplicada v3 (primer cliente a 10 s desde N2) | Aprende (principiante → promedio en 5 noches) | 336 / 302 / 304 | 69 | 5% | 1,55 | 0,96 | 8,9% | 99,3% | $65 | N6 · 33 min (99%) / N10 · 51 min (6%) |
+| Aplicada v3 (primer cliente a 10 s desde N2) | Promedio | 307 / 293 / 302 | 57 | 6% | 1,74 | 0,66 | 4,7% | 99,9% | $91 | N3 · 15 min (100%) / N9 · 44 min (61%) |
+| Aplicada v3 (primer cliente a 10 s desde N2) | Eficiente | 305 / 295 / 291 | 53 | 6% | 2,04 | 0,57 | 2,4% | 99,9% | $187 | N1 · 6 min (100%) / N5 · 26 min (100%) |
+| Aplicada v3 (primer cliente a 10 s desde N2) | Experto | 306 / 292 / 291 | 52 | 6% | 2,08 | 0,53 | 1,6% | 99,9% | $218 | N1 · 5 min (100%) / N5 · 24 min (100%) |
+| Aplicada v3 (primer cliente a 10 s desde N2) | Explotador (compra solo el mínimo) | 307 / 294 / 289 | 54 | 6% | 2,06 | 0,53 | 1,8% | 99,9% | $178 | N1 · 6 min (100%) / N5 · 26 min (100%) |

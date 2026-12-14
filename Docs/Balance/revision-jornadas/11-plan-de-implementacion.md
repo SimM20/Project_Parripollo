@@ -9,6 +9,43 @@
 - R9 verificado antes de cambiar el feedback: `CustomerSystem` pasa el asset de la escena (`CustomerFeedbackSO`) a la vista y la burbuja; `CustomerFeedbackConfigSO.Instance` solo se usa como respaldo.
 - **No aplicado**: `estimatedCoalConsumption`, mínimo de carbón (P3), paso 8 (docs viejos). Falta el playtest humano.
 
+### v2 (2026-12-13) — respuestas P1-P6
+
+| Dónde | Antes → Después |
+|---|---|
+| GameScene / CustomerSystem `customersFirstNight` / `customersAddedPerNight` / `maximumCustomersPerNight` | 17 / 3 / 63 → **9 / 2 / 25** |
+| GameScene / CustomerSystem `availableOrderCuts` | + **Chinchulín 2, Pata de pollo 2, Matambre 2** (Paty no) |
+| `Assets/Data/Cuts/Pata de pollo.asset` `heatScale` | 0 (= 180 derivado) → **100** |
+| Mínimo de carbón (`RunDefeatConfig`) | sin cambios (P3 decidido: 10 + 1/día) |
+
+Simulador: el desbloqueo ahora va una noche después de la compra, como `UnlockedLocationIndex` (antes lo adelantaba). Overrides nuevos: `orderWeights`, `maximumCustomersPerNight`.
+
+Verificación (`PacingReport` sin overrides sobre la escena, variante "Aplicada v2" en los CSV, 1000 runs × 10 noches × 6 perfiles; la fila v1 se calculó con el desbloqueo adelantado):
+
+| Perfil | Vivas N10 v1 → v2 | Strikes/noche | Sentados N1 → N10 | Sin lugar N1 / N10 | Parada 3 a la N10 |
+|---|---|---|---|---|---|
+| Principiante | 46% → **60%** | 2,23 → 2,04 | 8 → 8 | 9/32 → 2/16 | — |
+| Promedio | 100% → 100% | 0,77 → 0,63 | 9 → 9 | 8/32 → 1/15 | 69% → 59% |
+| Eficiente | 100% → 100% | 0,65 → 0,52 | 11-13 → 8-12 | 6/29 → 1/12 | 100% (Parada 4: 64% → 20%) |
+
+Costo: más tiempo sin clientes (6% → 10-11%, sobre todo N1-N2), resultado por minuto del promedio $94 → $87 y ruta algo más lenta (Cachi llega más tarde). Play Mode: valores tomados, `SelfCheckEarlyNights` OK, consola sin errores.
+
+### v3 (2026-12-13) — rato muerto
+
+El rato sin clientes era casi todo la espera del primer cliente: `SpawnLoop` espera un intervalo entero y a la apertura la curva está baja (~50 s en la N1, ~41 s en la N2, ~18 s en la N10). Después del primero casi no hay huecos (`ResourceBalanceSimulator.IdleReport`, por tramo del reloj).
+
+Cambio de código (aprobado): `CustomerSystem.firstCustomerDelayFromNight2` = **10 s** (Inspector). Desde la noche 2 el primer cliente llega a lo sumo a los 10 s; la noche 1 no cambia (tutorial). Solo con `DayClock`.
+
+| Promedio | v2 | v3 |
+|---|---:|---:|
+| Sin clientes N2-N10 | 21-44 s (7-14%) | **13 s (~4%)** |
+| Sin clientes N1 | 52 s | 52 s |
+| Strikes/noche | 0,63 | 0,66 |
+| Resultado/min | $87 | $91 |
+| Principiante vivo a la N10 | 60% | 60% |
+
+Play Mode: noche 2 forzada, primer cliente antes de los 15 s (sin el cambio, ~41 s). Consola sin errores.
+
 **Revertir**: volver a `development`, o reponer los valores de la columna "Revertir" (también en `balance-actual.csv`).
 
 ## Propuesta intermedia (recomendada) — solo configuración
