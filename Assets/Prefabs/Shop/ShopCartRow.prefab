@@ -437,6 +437,7 @@ GameObject:
   - component: {fileID: 5166078325856776252}
   - component: {fileID: 9133599636422876309}
   - component: {fileID: 8224518548863588899}
+  - component: {fileID: 316812665625428854}
   m_Layer: 5
   m_Name: PlusButton
   m_TagString: Untagged
@@ -566,6 +567,20 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 0
+--- !u!114 &316812665625428854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270793906610808056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 0
 --- !u!1 &3633010599613175516
 GameObject:
   m_ObjectHideFlags: 0
@@ -579,6 +594,7 @@ GameObject:
   - component: {fileID: 7638978033497394706}
   - component: {fileID: 8109200181940288886}
   - component: {fileID: 1383951036149955336}
+  - component: {fileID: 6906575495931335155}
   m_Layer: 5
   m_Name: MinusButton
   m_TagString: Untagged
@@ -708,6 +724,20 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 0
+--- !u!114 &6906575495931335155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3633010599613175516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 0
 --- !u!1 &3864323758576955636
 GameObject:
   m_ObjectHideFlags: 0
@@ -855,6 +885,7 @@ GameObject:
   - component: {fileID: 7235267274109062625}
   - component: {fileID: 2614115058402934662}
   - component: {fileID: 34687737707598139}
+  - component: {fileID: 8316961726197488011}
   m_Layer: 5
   m_Name: RemoveButton
   m_TagString: Untagged
@@ -984,6 +1015,20 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 0
+--- !u!114 &8316961726197488011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4231402652847962438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!1 &5852200313084112278
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,655 @@
+fileFormatVersion: 2
+guid: 04929c05d0242ed45935f8ec6d904f2f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.40804598, y: 0}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Micro_Naranja_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 420
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d26d5537ec582cf48839a0c9ccf58462
+      internalID: 1694150779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_01
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 420
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f722a51d01f939b4eafe79cb570945e4
+      internalID: 1601818720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_02
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 420
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f46eaed16989e24ba60593c94bd09a4
+      internalID: 981528438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_03
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 420
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d11107c6bc981541b541f0ebd846ebc
+      internalID: -988296450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fff1d4c887cc074688f6af45e8570e0
+      internalID: 2016389245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_05
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 336
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db52bc36dea3b3c45877045dac987ddf
+      internalID: -310112217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_06
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 336
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d5e28cb429a8b84da94c4c058bd0ecc
+      internalID: -2101329258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_07
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 336
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e51ccbe93c8f354488c2fb685e4eaf5
+      internalID: -759963215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 252
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d20533aab5e6e5468be0b3def2170e4
+      internalID: -714776930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_09
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 252
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 329cbc5da52de41458131fae962c5244
+      internalID: 546316837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_10
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 252
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 949e13c68f9750f42a0e5f359f99f548
+      internalID: 1858035126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_11
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 252
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 639c281c739227f4aaadeae1fb2ef653
+      internalID: 778639980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee5fa53f07bcdf04ebfabede60837720
+      internalID: -849579178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_13
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 168
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2b4d2092e17c4b4c91a9b978d4eb9d8
+      internalID: 1944653952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_14
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 168
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4feeed6cf987f9448d2f02d475054d3
+      internalID: 1347411459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_15
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 168
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e52a2b4861e7d34ebcf418c2c49211e
+      internalID: -2107197107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 84
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bf4ca54f8ed1f94c98d3b95adb270f3
+      internalID: -1626126895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_17
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 84
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b93bd1a6c8bebd74dba109cc7a0f8d2e
+      internalID: 1120250789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_18
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 84
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1245ad847459dd54bb26a6a18a477a8f
+      internalID: 1157687341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_19
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 84
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91069964b842210469c2af78c623bbe6
+      internalID: -477026164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f743c106e12a9ba45a0b087ce9a8880e
+      internalID: 144661410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_21
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 0
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e29caa6f8a9f0474ba87925e5338ac6d
+      internalID: -1513913764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_22
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 0
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a5e86401d60daf428355fcc89e05f62
+      internalID: 1203071186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Micro_Naranja_23
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 0
+        width: 348
+        height: 84
+      alignment: 9
+      pivot: {x: 0.40804598, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 678d3d9709cd99a459a9bccf20adf5d8
+      internalID: 250331301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Micro_Naranja_00: 1694150779
+      Micro_Naranja_01: 1601818720
+      Micro_Naranja_02: 981528438
+      Micro_Naranja_03: -988296450
+      Micro_Naranja_04: 2016389245
+      Micro_Naranja_05: -310112217
+      Micro_Naranja_06: -2101329258
+      Micro_Naranja_07: -759963215
+      Micro_Naranja_08: -714776930
+      Micro_Naranja_09: 546316837
+      Micro_Naranja_10: 1858035126
+      Micro_Naranja_11: 778639980
+      Micro_Naranja_12: -849579178
+      Micro_Naranja_13: 1944653952
+      Micro_Naranja_14: 1347411459
+      Micro_Naranja_15: -2107197107
+      Micro_Naranja_16: -1626126895
+      Micro_Naranja_17: 1120250789
+      Micro_Naranja_18: 1157687341
+      Micro_Naranja_19: -477026164
+      Micro_Naranja_20: 144661410
+      Micro_Naranja_21: -1513913764
+      Micro_Naranja_22: 1203071186
+      Micro_Naranja_23: 250331301
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

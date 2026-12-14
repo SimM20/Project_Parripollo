@@ -3466,6 +3466,7 @@ GameObject:
   - component: {fileID: 4792523168930929222}
   - component: {fileID: 6967789942977918253}
   - component: {fileID: 6305299271658187079}
+  - component: {fileID: 2796248703330056910}
   m_Layer: 5
   m_Name: TabCoal
   m_TagString: Untagged
@@ -3616,6 +3617,20 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 0
+--- !u!114 &2796248703330056910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3585003989677708647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!1 &3596031607072619653
 GameObject:
   m_ObjectHideFlags: 0
@@ -4703,6 +4718,7 @@ GameObject:
   - component: {fileID: 6998192293050586600}
   - component: {fileID: 2067784726615938329}
   - component: {fileID: 7387864394836954028}
+  - component: {fileID: 5396766958827867347}
   m_Layer: 5
   m_Name: TabMeat
   m_TagString: Untagged
@@ -4853,6 +4869,20 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 0
+--- !u!114 &5396766958827867347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4808534553750643915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!1 &4888088319340871658
 GameObject:
   m_ObjectHideFlags: 0
@@ -5272,6 +5302,7 @@ GameObject:
   - component: {fileID: 8827147279517751813}
   - component: {fileID: 1823588287488310489}
   - component: {fileID: 2509538242299389166}
+  - component: {fileID: 5723372778139489495}
   m_Layer: 5
   m_Name: Next Button
   m_TagString: Untagged
@@ -5419,6 +5450,23 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 0
+--- !u!114 &5723372778139489495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5596091579380722270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
+  risingPitch: 1
+  maxSemitones: 5
+  risingWindow: 2
 --- !u!1 &5719016949057603663
 GameObject:
   m_ObjectHideFlags: 0
@@ -5643,6 +5691,7 @@ GameObject:
   - component: {fileID: 5205870391773392584}
   - component: {fileID: 8079054045946311593}
   - component: {fileID: 2758288588662905236}
+  - component: {fileID: 7020822187097753342}
   m_Layer: 5
   m_Name: TabUpgrades
   m_TagString: Untagged
@@ -5793,6 +5842,20 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 0
+--- !u!114 &7020822187097753342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5766353878556338590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!1 &6331545856185542950
 GameObject:
   m_ObjectHideFlags: 0
@@ -5882,6 +5945,7 @@ GameObject:
   - component: {fileID: 1117266404602713769}
   - component: {fileID: 1091128575839986837}
   - component: {fileID: 1707275336387697535}
+  - component: {fileID: 8696927445774745789}
   m_Layer: 5
   m_Name: TabToppings
   m_TagString: Untagged
@@ -6032,6 +6096,20 @@ MonoBehaviour:
   pressedScale: 0.95
   submitPressSeconds: 0.1
   selectOnEnable: 0
+--- !u!114 &8696927445774745789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6677908184688709075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!1 &6728132289960936626
 GameObject:
   m_ObjectHideFlags: 0

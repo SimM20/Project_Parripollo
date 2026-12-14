@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 164113716}
   - component: {fileID: 164113715}
   - component: {fileID: 164113718}
+  - component: {fileID: 134401246}
   m_Layer: 5
   m_Name: StartButton
   m_TagString: Untagged
@@ -218,6 +219,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &134401246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 164113712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
+  semitonesAboveLastPress: 4
 --- !u!114 &164113716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -874,6 +890,7 @@ GameObject:
   - component: {fileID: 810861096}
   - component: {fileID: 810861095}
   - component: {fileID: 810861098}
+  - component: {fileID: 155712365}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -957,6 +974,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &155712365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810861092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 1
+  playHover: 1
 --- !u!114 &810861096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1647,6 +1678,7 @@ GameObject:
   - component: {fileID: 1366873028}
   - component: {fileID: 1366873027}
   - component: {fileID: 1366873030}
+  - component: {fileID: 1554279020}
   m_Layer: 5
   m_Name: OptionsButton
   m_TagString: Untagged
@@ -1730,6 +1762,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1554279020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1366873024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!114 &1366873028
 MonoBehaviour:
   m_ObjectHideFlags: 0

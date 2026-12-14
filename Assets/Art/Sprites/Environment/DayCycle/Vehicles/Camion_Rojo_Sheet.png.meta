@@ -1,0 +1,655 @@
+fileFormatVersion: 2
+guid: 6ab13dc8fe55ae4498158a040c53f90a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.39333335, y: 0}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Camion_Rojo_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19e62363d4bec9243a29583fba4bba2a
+      internalID: 855445116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_01
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92f225e021c67384e9c85c3cdffe9451
+      internalID: 1580494716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_02
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1289c11fd7ea3c4b8797a536d7f4a0b
+      internalID: 94000314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_03
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c56b9d498363660449ce86d07e8b98ce
+      internalID: -1652396233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_04
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8465690c3b6ab9b43b07f76302c79839
+      internalID: -433613988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_05
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 288
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 817dda3225b8cb44b8aa085536510f27
+      internalID: -1033049290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f840388cf931a643a6f6c7117f1f11c
+      internalID: 1025190047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_07
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d19d16f6de073a74e86920b15784d22e
+      internalID: -331956105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_08
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a539a5eadbef8dd48bca0c39f487b89d
+      internalID: -1505878704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_09
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53bfbd4a561c18947867b71fb178e128
+      internalID: -1689369220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_10
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f724962a3c86564184fbe2c8bf86ce4
+      internalID: 987518708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_11
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 192
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbfe9687d0627834ebea37411b626fe1
+      internalID: -653792299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5b18351e671465458e63329fb82ede0
+      internalID: -946260505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_13
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3c31c414ee0f034c9047cc4ecd9a646
+      internalID: -1074536054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_14
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd4e3b80cb1c9ae4d839bce8f0dab93f
+      internalID: 46752217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_15
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61c9386f93cd24a4a834dff5911dd8d3
+      internalID: 919308196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_16
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3836397956a6b6f458e1457befd3fcaf
+      internalID: 497337389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_17
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 96
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e28786cd26591a489eee0e615beaef9
+      internalID: 939026473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d852a1100da29fd409162450c27b7707
+      internalID: -1740226531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_19
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7c9df846f570084f8f36a270441f759
+      internalID: -1050354797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_20
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cfa816d7d4afa7469d39e9b0eae7ac3
+      internalID: 945034237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_21
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a927dd1d9ff5a846ab1e28dbbb43b60
+      internalID: -1093056890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_22
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7c349273404e4047ab81ea9ad5a15d0
+      internalID: -475102037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Camion_Rojo_23
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 0
+        width: 300
+        height: 96
+      alignment: 9
+      pivot: {x: 0.39333335, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a6d9591ed07ae34bb2f2c902129183a
+      internalID: -2066798732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Camion_Rojo_00: 855445116
+      Camion_Rojo_01: 1580494716
+      Camion_Rojo_02: 94000314
+      Camion_Rojo_03: -1652396233
+      Camion_Rojo_04: -433613988
+      Camion_Rojo_05: -1033049290
+      Camion_Rojo_06: 1025190047
+      Camion_Rojo_07: -331956105
+      Camion_Rojo_08: -1505878704
+      Camion_Rojo_09: -1689369220
+      Camion_Rojo_10: 987518708
+      Camion_Rojo_11: -653792299
+      Camion_Rojo_12: -946260505
+      Camion_Rojo_13: -1074536054
+      Camion_Rojo_14: 46752217
+      Camion_Rojo_15: 919308196
+      Camion_Rojo_16: 497337389
+      Camion_Rojo_17: 939026473
+      Camion_Rojo_18: -1740226531
+      Camion_Rojo_19: -1050354797
+      Camion_Rojo_20: 945034237
+      Camion_Rojo_21: -1093056890
+      Camion_Rojo_22: -475102037
+      Camion_Rojo_23: -2066798732
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

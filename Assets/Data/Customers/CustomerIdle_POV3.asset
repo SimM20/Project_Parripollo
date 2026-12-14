@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef6cc419688c2514a883b16c879b7acb, type: 3}
+  m_Name: CustomerIdle_POV3
+  m_EditorClassIdentifier: 
+  baseSkin: {fileID: 21300000, guid: 1f72cd2df0e433340be3ee1c76be0be8, type: 3}
+  frames:
+  - sprite: {fileID: 52910172, guid: 39f898848fd72234298e2a25391448a9, type: 3}
+    seconds: 0.42
+  - sprite: {fileID: 2033446861, guid: 39f898848fd72234298e2a25391448a9, type: 3}
+    seconds: 0.17
+  - sprite: {fileID: -395940352, guid: 39f898848fd72234298e2a25391448a9, type: 3}
+    seconds: 0.17
+  - sprite: {fileID: 1625234967, guid: 39f898848fd72234298e2a25391448a9, type: 3}
+    seconds: 0.18
+  - sprite: {fileID: -2071860922, guid: 39f898848fd72234298e2a25391448a9, type: 3}
+    seconds: 0.24
+  - sprite: {fileID: 496803409, guid: 39f898848fd72234298e2a25391448a9, type: 3}
+    seconds: 0.38
+  - sprite: {fileID: 1099383286, guid: 39f898848fd72234298e2a25391448a9, type: 3}
+    seconds: 0.2
+  - sprite: {fileID: 479947249, guid: 39f898848fd72234298e2a25391448a9, type: 3}
+    seconds: 0.2
+  - sprite: {fileID: 397924799, guid: 39f898848fd72234298e2a25391448a9, type: 3}
+    seconds: 0.21
+  - sprite: {fileID: 459680509, guid: 39f898848fd72234298e2a25391448a9, type: 3}
+    seconds: 0.21
+  angryFrames:
+  - sprite: {fileID: -310416336, guid: 55b03cd008e50954b9e28a8bae12bd49, type: 3}
+    seconds: 0.09
+  - sprite: {fileID: 933245875, guid: 55b03cd008e50954b9e28a8bae12bd49, type: 3}
+    seconds: 0.07
+  - sprite: {fileID: -535446848, guid: 55b03cd008e50954b9e28a8bae12bd49, type: 3}
+    seconds: 0.07
+  - sprite: {fileID: 1756356199, guid: 55b03cd008e50954b9e28a8bae12bd49, type: 3}
+    seconds: 0.07
+  - sprite: {fileID: 616013286, guid: 55b03cd008e50954b9e28a8bae12bd49, type: 3}
+    seconds: 0.1
+  - sprite: {fileID: 285368076, guid: 55b03cd008e50954b9e28a8bae12bd49, type: 3}
+    seconds: 0.13
+  - sprite: {fileID: 706990758, guid: 55b03cd008e50954b9e28a8bae12bd49, type: 3}
+    seconds: 0.08
+  - sprite: {fileID: -628226677, guid: 55b03cd008e50954b9e28a8bae12bd49, type: 3}
+    seconds: 0.08
+  - sprite: {fileID: 828339741, guid: 55b03cd008e50954b9e28a8bae12bd49, type: 3}
+    seconds: 0.08
+  - sprite: {fileID: 1966287169, guid: 55b03cd008e50954b9e28a8bae12bd49, type: 3}
+    seconds: 0.09

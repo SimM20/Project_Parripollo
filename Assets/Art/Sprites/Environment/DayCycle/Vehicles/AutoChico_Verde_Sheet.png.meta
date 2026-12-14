@@ -1,0 +1,655 @@
+fileFormatVersion: 2
+guid: 7c5144b3941c38f439daa0de7d86e56b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.32222223, y: 0}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AutoChico_Verde_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86dfe4f62b564284ea6b340f5b478157
+      internalID: 1958035417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_01
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de098d1b067a1d5418e5c4643624ee35
+      internalID: 1520040359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_02
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fba5c4c9afbda441b59d41238d6784c
+      internalID: -1311165494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_03
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e5974f13c3c6e045af1ce821ccab2d5
+      internalID: 1054128914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_04
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ee19789f658a6949abe7b8885b4b9da
+      internalID: -1844573748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_05
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 156
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9f00f409ccce894daae86469d0ccb59
+      internalID: -320860978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05798adc552879848894b945b9672afa
+      internalID: -1027709970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_07
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0485a03a28859a94aae7b1d144096274
+      internalID: 503899892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_08
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e296b1c1cf914f47a97987c26c07548
+      internalID: 1368001785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_09
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3070ddd3e8febd74fac0a2154990c434
+      internalID: -1832310426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_10
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eff8f52547dc85b46b34c81b4ed686a4
+      internalID: 923958472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 104
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b55ae0303c2b878409601e3a4be7c6a0
+      internalID: -1158217672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf6ecadd991d714488139e3fcfa3d4ca
+      internalID: 361603577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_13
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc089f87dd8662a4ca4438a60cec7b53
+      internalID: 405335917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_14
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf083e69e2ea94d4e991e026e09b8279
+      internalID: -2060810391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_15
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2f7321f2b90efb4686fdb6b8e7bd01b
+      internalID: 400249143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_16
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8657f89dec2b661469391aa9602a1362
+      internalID: 1666414206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_17
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 52
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ec365f0536683e4186a8efbe506d758
+      internalID: 953870357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f699ddcc7c2c0fe4eb7ccc97162f6cef
+      internalID: 1793361475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_19
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 415912efee72ab64f84591b8fd06506b
+      internalID: 1591350998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_20
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 703173bdd266cd54597023be48a71974
+      internalID: -1046485525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_21
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0df2dc7a7226319449eb35f4f410fc58
+      internalID: 1571846684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_22
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9649651b54344094aa566bd1e0728474
+      internalID: 941327292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AutoChico_Verde_23
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 180
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bb75c9d189b5c44cb56a529cdba37fb
+      internalID: -133997615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      AutoChico_Verde_00: 1958035417
+      AutoChico_Verde_01: 1520040359
+      AutoChico_Verde_02: -1311165494
+      AutoChico_Verde_03: 1054128914
+      AutoChico_Verde_04: -1844573748
+      AutoChico_Verde_05: -320860978
+      AutoChico_Verde_06: -1027709970
+      AutoChico_Verde_07: 503899892
+      AutoChico_Verde_08: 1368001785
+      AutoChico_Verde_09: -1832310426
+      AutoChico_Verde_10: 923958472
+      AutoChico_Verde_11: -1158217672
+      AutoChico_Verde_12: 361603577
+      AutoChico_Verde_13: 405335917
+      AutoChico_Verde_14: -2060810391
+      AutoChico_Verde_15: 400249143
+      AutoChico_Verde_16: 1666414206
+      AutoChico_Verde_17: 953870357
+      AutoChico_Verde_18: 1793361475
+      AutoChico_Verde_19: 1591350998
+      AutoChico_Verde_20: -1046485525
+      AutoChico_Verde_21: 1571846684
+      AutoChico_Verde_22: 941327292
+      AutoChico_Verde_23: -133997615
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

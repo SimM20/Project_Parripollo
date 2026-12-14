@@ -554,6 +554,7 @@ GameObject:
   - component: {fileID: 146049405}
   - component: {fileID: 146049407}
   - component: {fileID: 146049408}
+  - component: {fileID: 761522136}
   m_Layer: 5
   m_Name: MainMenuButton
   m_TagString: Untagged
@@ -663,6 +664,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &761522136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146049403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!114 &146049408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1074,6 +1089,7 @@ GameObject:
   - component: {fileID: 415840385}
   - component: {fileID: 415840384}
   - component: {fileID: 415840386}
+  - component: {fileID: 1473988750}
   m_Layer: 5
   m_Name: ContinueButton
   m_TagString: Untagged
@@ -1183,6 +1199,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1473988750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 415840382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!1 &520433683
 GameObject:
   m_ObjectHideFlags: 0
@@ -3787,6 +3817,7 @@ GameObject:
   - component: {fileID: 1307772195}
   - component: {fileID: 1307772197}
   - component: {fileID: 1307772196}
+  - component: {fileID: 114333044}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -3870,6 +3901,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &114333044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307772194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!222 &1307772197
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4779,6 +4824,7 @@ GameObject:
   - component: {fileID: 1509013563}
   - component: {fileID: 1509013566}
   - component: {fileID: 1509013564}
+  - component: {fileID: 1723043198}
   m_Layer: 5
   m_Name: MainMenuButton
   m_TagString: Untagged
@@ -4862,6 +4908,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1723043198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509013562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!222 &1509013566
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4883,6 +4943,7 @@ GameObject:
   - component: {fileID: 1607544363}
   - component: {fileID: 1607544362}
   - component: {fileID: 1607544366}
+  - component: {fileID: 1026849770}
   m_Layer: 5
   m_Name: RetryButton
   m_TagString: Untagged
@@ -4934,6 +4995,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1026849770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607544361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0951b645e2290db419dc36fe5c2664e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickSound: 0
+  playHover: 1
 --- !u!114 &1607544363
 MonoBehaviour:
   m_ObjectHideFlags: 0
