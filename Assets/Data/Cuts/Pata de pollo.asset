@@ -35,7 +35,7 @@ MonoBehaviour:
     quemado: {fileID: 21300000, guid: 9b8f1f014284af84eab9ffdf7f865c91, type: 3}
   timeHeatA: 60
   timeHeatB: 45
-  heatScale: 0
+  heatScale: 100
   grillSpace: {x: 1, y: 1}
   servingMode: 0
   requiredBread: {fileID: 0}
