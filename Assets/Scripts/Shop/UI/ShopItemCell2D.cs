@@ -173,6 +173,7 @@ public class ShopItemCell2D : MonoBehaviour
         if (item is CoalSO coal) return coal.coalSprite;
         if (item is MeatCutSO cut) return cut.GetDefaultSprite();
         if (item is UpgradeSO up) return up.icon;
+        if (item is LocationSO stop) return stop.icon;
         return null;
     }
 

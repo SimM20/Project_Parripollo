@@ -16,7 +16,7 @@ MonoBehaviour:
   nameKey: 
   basePrice: 4000
   category: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: b9cdff410c9e3314ebc8d9bbe981901c, type: 3}
   unlockedCuts:
   - {fileID: 11400000, guid: 93bca763d773b80478f16e2f1b0d523a, type: 2}
   - {fileID: 11400000, guid: 8b8f10511e0bbdd428c59c72eac942b7, type: 2}
