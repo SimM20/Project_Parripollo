@@ -2,6 +2,31 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-14** (rama `SpriteSheets-Fondo`) — **pingüinos que se caen al hacerles click**.
+> `PenguinWalkers` suma los estados `Fall` → `Down` (1,2 a 2 s en el piso) → `GetUp` → idle. Cuadros en
+> `DayCycle/Pinguino/Pinguino_Caida_Sheet.png` (7 de 24x16: 0-2 caída, 3-4 tirado en loop, 5-6 se levanta; pivote abajo al centro).
+> Otro click mientras está en el piso no hace nada. ⚠️ **No tienen collider a propósito: el juego tiene prioridad.** Solo reciben
+> el click si `InputManager.HoveredObject` es null, no hay UI bajo el puntero, no está activo `StockPlacementMode` y no hay pausa.
+> Última actualización parcial: **2026-12-14** (rama `SpriteSheets-Fondo`) — **Bariloche animado: lago, pinos y pájaros**.
+> En `FondoBariloche` y `FondoBarilocheTienda`, `Paisaje` usa `PaisajeBariloche_Frente.png` (pasto y ruta, order -7) y suma
+> `Montanas` (order -10, un solo cuadro: `SpriteFrameLoop` solo le pasa el tinte) y `PinosLago` (order -8, 24 cuadros de
+> 480x85 en grilla 2x12, 0,13 s). **Solo en la jornada**, `Pajaros` (order -9, `Background/BirdFlock.cs`): una bandada de 4 a 8
+> cruza cada 15-40 s (la primera, a los 3-15 s); espera, lado, altura, velocidad y forma se sortean en cada pasada.
+> `Pajaro_Sheet.png`: 8 cuadros de 12x11 (0-6 aleteo, 7 planeo), mira a la derecha. Las piezas del paisaje salen de las capas
+> de `PaisajeBariloche.ase`: si Arte lo retoca hay que regenerarlas.
+> Última actualización parcial: **2026-12-14** (rama `SpriteSheets-Fondo`) — **agua y barco animados en Río Gallegos**.
+> En `FondoRioGallegos` y `FondoRioGallegosTienda`, `Paisaje` usa `PaisajeRioGallegos_SinAgua.png` (sin agua, barco ni
+> montañas) y suma dos hijos: `Agua` (order -9, `SpriteFrameLoop`, 24 cuadros de 480x40 = filas 45-84, con las montañas
+> incluidas porque el barco pasa por delante de ellas; 0,13 s) y `Barco` (order -8, `Background/FloatingBoat.cs`: sube, baja
+> y cabecea de forma continua, sin spritesheet). La baranda y la vereda del `Paisaje` (-7) tapan el casco. `Pinguinos` (-6)
+> no cambió. Los tres PNG salen de las capas de `PaisajeRioGallegos.ase`: si Arte lo retoca hay que regenerarlos.
+> Última actualización parcial: **2026-12-14** (rama `SpriteSheets-Fondo`) — **viento en los árboles de `PaisajeRuta`**.
+> `FondoCicloDia/Paisaje` usa `PaisajeRuta_SinCopas.png` (el mismo dibujo sin las copas) y su hijo `Arboles`
+> (`Background/SpriteFrameLoop.cs`, order -8) recorre los 16 cuadros de `PaisajeRuta_Arboles_Sheet.png` (480x40 cada uno,
+> filas 18-57 del lienzo, 0,13 s). Los dos PNG salen de `PaisajeRuta.png` separando el verde `(57,71,21)`: si Arte lo
+> retoca hay que regenerarlos. ⚠️ **Toda variante que cambie el sprite de `Paisaje` tiene que desactivar `Arboles`** (ya
+> está en las 4 de Bariloche y Río Gallegos). Se sacó de `GameScene` un override que ponía `PaisajeRioGallegos` en
+> `FondoCicloDia`: con él, Mendoza y Cachi mostraban Río Gallegos.
 > Última actualización parcial: **2026-12-14** (rama `development`) — **hamburguesa, plato y tacho del artista**.
 > Recortados del lienzo de 480x270, PPU 25, Point, sin compresión, Full Rect, con su `.ase` al lado.
 > **Hamburguesa**: `Food/Cuts/Hamburguesa/Hamburguesa <Cruda|Jugosa|Hecha|Muy Hecha|Pasada|Quemada>.png` (20x15; la spec
@@ -483,7 +508,7 @@ Assets/Scripts/
 | **Progression/** | Progresión por **paradas de la ruta** (ver 3.6 → *Ruta de paradas*): datos (`LocationSO`, `LocationRouteSO`) y lógica estática (`LocationProgression`) y **entorno por parada** (`LocationEnvironment`: cambia el fondo de la escena). Reemplaza al desbloqueo por número de noche | `LocationSO.cs`, `LocationRouteSO.cs`, `LocationProgression.cs`, `LocationEnvironment.cs` |
 | **Run/** | Estado de la run entre noches: billetera (`PlayerWallet`, DDOL), derrota (`RunDefeatConfigSO`, `RunDefeatScreen`), evaluación económica (`RunEconomyEvaluator`), reseteo (`RunStateReset`) | `PlayerWallet.cs`, `RunEconomyEvaluator.cs`, `RunStateReset.cs` |
 | **Strikes/** | Penalización de jornada por clientes que se van con paciencia 0 (`StrikeSystem`, singleton de escena), HUD de X (`StrikeHudView`), aviso “¡Te clavaron el cartel!” (`StrikeLimitNotice`) y popup modal de cierre anticipado en `EndScene` (`StrikeEndPopup`) | `StrikeSystem.cs`, `StrikeHudView.cs`, `StrikeLimitNotice.cs`, `StrikeEndPopup.cs` |
-| **Background/** | Fondo de `GameScene` en capas (cielo, estrellas, luna, sol, nubes, paisaje). `DayCycleBackground` lee la hora del `DayClock` y se la pasa a las capas; cada `DayCycleLayer` mezcla su color (y opcionalmente su sprite) entre claves horarias; `DayCycleArc` mueve sol y luna; `ParallaxLayer` desliza las nubes; `RoadTraffic` hace pasar vehículos por la ruta; `PenguinWalkers` hace caminar pingüinos por la playa de Río Gallegos. Solo visual: no escribe la hora ni toca el gameplay | `DayCycleBackground.cs`, `DayCycleLayer.cs`, `DayCycleArc.cs`, `ParallaxLayer.cs`, `RoadTraffic.cs`, `PenguinWalkers.cs` |
+| **Background/** | Fondo de `GameScene` en capas (cielo, estrellas, luna, sol, nubes, paisaje). `DayCycleBackground` lee la hora del `DayClock` y se la pasa a las capas; cada `DayCycleLayer` mezcla su color (y opcionalmente su sprite) entre claves horarias; `DayCycleArc` mueve sol y luna; `ParallaxLayer` desliza las nubes; `RoadTraffic` hace pasar vehículos por la ruta; `PenguinWalkers` hace caminar pingüinos por la playa de Río Gallegos (con un click se caen y se levantan). Solo visual: no escribe la hora ni toca el gameplay | `DayCycleBackground.cs`, `DayCycleLayer.cs`, `DayCycleArc.cs`, `ParallaxLayer.cs`, `RoadTraffic.cs`, `PenguinWalkers.cs` |
 | **Input/** | Única puerta de entrada del input (`InputManager`, DDOL, se crea solo desde `Resources/InputManager.prefab`): puntero unificado mouse / puntero virtual del gamepad, **navegación por saltos entre elementos** (`GamepadNavigator` + reglas en `GamepadNavTargets`), acciones de juego (`GameAction`), eventos de puntero para colliders del mundo (`WorldPointerDispatcher` → `OnWorldPointerXXX`), recuadro de selección y flecha del gamepad (`GamepadCursorView`) y configuración del módulo de UI y **nombres de teclas/botones para los textos** (`InputPrompts`, tokens `[[Accion]]`). Bindings en `Assets/Settings/Input/GameControls.inputactions` | `InputPrompts.cs`, `InputManager.cs`, `GamepadNavigator.cs`, `GamepadNavTargets.cs`, `WorldPointerDispatcher.cs`, `GamepadCursorView.cs`, `InputTypes.cs` |
 | **UI/HUD/** | HUD de la partida (`HudManager`, `HudContainer`, datos en `HudDatabaseSO`), `MoneyPopup`, `RollbackButtonUI` (flecha de deshacer) | `HudManager.cs`, `HudContainer.cs`, `MoneyPopup.cs`, `RollbackButtonUI.cs` |
 | **UI/Menus/** | Menú principal (`MainMenuPanel`), pausa (`PauseMenuHandler`), pantalla final (`EndScreen`), `UIManager`, `MenuButtonHover` (escala al hover/click de los botones del menú y de la tienda; no reacciona si el `Selectable` está deshabilitado), `RetroMenuButton` | `MainMenuPanel.cs`, `PauseMenuHandler.cs`, `EndScreen.cs`, `MenuButtonHover.cs` |
@@ -2732,7 +2757,8 @@ escena se ve con los colores guardados en cada `SpriteRenderer` (el look de medi
 | `Sol` | `Sol` | -40 | `DayCycleLayer` + `DayCycleArc` | Sale 05:30 por la derecha (a las 06:30 asoma sobre los árboles), se pone 19:30 por la izquierda |
 | `NubesLejanas` | `NubesLejanas` (Tiled ×2) | -30 | `DayCycleLayer` + `ParallaxLayer` (`0.08` u/s) | 3 nubes, más lentas y apenas más apagadas: se distinguen cuando se cruzan |
 | `NubesCercanas` | `NubesCercanas` (Tiled ×2) | -20 | `DayCycleLayer` + `ParallaxLayer` (`0.16` u/s) | 2 nubes grandes, al doble de velocidad |
-| `Paisaje` | `PaisajeRuta` (480×270, PPU 25, pivote abajo) | -7 | `DayCycleLayer` | Árboles, alambrado, ruta y tierra, sin cielo. `y = -5.4`: el lienzo de 480×270 cae sobre la pantalla |
+| `Paisaje/Arboles` | `PaisajeRuta_Arboles_Sheet` (16 cuadros) | -8 | `SpriteFrameLoop` | Copas mecidas por el viento, detrás del pasto. Toma el tinte del `Paisaje` |
+| `Paisaje` | `PaisajeRuta_SinCopas` (480×270, PPU 25, pivote abajo) | -7 | `DayCycleLayer` | Árboles, alambrado, ruta y tierra, sin cielo. `y = -5.4`: el lienzo de 480×270 cae sobre la pantalla |
 | `Transito` | — (vehículos creados en runtime) + hijo `CartelRuta` | `SortingGroup` en -5 | `RoadTraffic` | Autos y camiones por la ruta, delante del paisaje y detrás de parrilla y clientes. Ver *Tránsito* abajo |
 
 Sol y luna salen por la **derecha** (lo correcto en el hemisferio sur mirando al norte) a propósito: la fila de clientes
