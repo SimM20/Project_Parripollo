@@ -2,6 +2,16 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-15** (rama `development`) — **fondo e ícono de Cachi**. Con esto las 4 paradas
+> tienen fondo e ícono propios. Parada 4 usa `FondoCachi.prefab` / `FondoCachiTienda.prefab` (variantes de `FondoCicloDia`, la de
+> tienda guardada desde la instancia de `EndScene`; `Arboles` desactivado en las dos). `DayCycle/PaisajeCachi.png` (480x270,
+> PPU 25, pivote abajo) sale de `PaisajeCachi.ase` **sin la capa `Cielo`** y sin 34 px celestes `(149,185,250)` que venían
+> pintados en la capa de las montañas (`Layer 2`, x 0-13, filas 60-65): no seguirían la hora del día. Si Arte lo retoca hay que
+> volver a sacarlos. Es un dibujo fijo, sin animaciones.
+> **Íconos de las paradas** (`UI/Paradas/Parada_<Lugar>.png`, campo `icon` de `LocationSO`): 96x72, recorte 1:1 del paisaje,
+> cielo de día en franjas (`#62a0de` hasta la fila 17, `#78b4e8` hasta la 31, `#96c8f0` abajo), marco `#1a1410` de 1 px con las
+> esquinas redondeadas y un elemento típico. `Parada_Cachi` es el recorte (340,20) con el cactus grande corrido hacia adentro
+> (en el fondo lo corta el borde del lienzo; se le completó el brazo derecho).
 > Última actualización parcial: **2026-12-14** (rama `SpriteSheets-Fondo`) — **patitos en el lago de Bariloche**.
 > `Background/LakeDucks.cs` en `FondoBariloche/Paisaje/Patos` (**solo en la jornada**, la tienda no los tiene). Tres patos en
 > idle; manteniendo el click se agarran (aletean y siguen al puntero) y al soltarlos en cualquier lado vuelven volando a su lugar.
@@ -1940,7 +1950,7 @@ por número de noche (se fueron `cutUnlocks` / `ConfigureCutUnlocks` y `NightUnl
 #### Ruta de paradas — `Progression/` (desde 2026-11-13)
 Progresión del modo rápido: se junta plata y se compran **ubicaciones** en orden; cada una habilita cortes,
 variantes y mejoras. Ruta **lineal**. Cada parada puede además cambiar el fondo (ver *Entorno por parada*, más
-abajo); hoy Río Gallegos, Bariloche y Mendoza. Precios y repartos son placeholders: ver *Guía para diseño*.
+abajo); hoy las cuatro tienen el suyo. Precios y repartos son placeholders: ver *Guía para diseño*.
 
 ```csharp
 // LocationSO : ItemDataSO — una parada. basePrice = su precio (pasa por tarjeta, carrito y mínimos como cualquier item)
@@ -2008,7 +2018,7 @@ reponer y cumplir los mínimos (la fila *Simuladores* de arriba describe el supu
 Cada parada puede traer su propio fondo; alcanza con asignar el prefab en el asset de la parada, sin tocar código ni
 escenas. Hoy: 1 · Río Gallegos `FondoRioGallegos` (con pingüinos, `PenguinWalkers`) / `FondoRioGallegosTienda` (sin pingüinos), 2 · Bariloche `FondoBariloche` /
 `FondoBarilocheTienda`, 3 · Mendoza `FondoCicloDia` en los dos campos (es el de la escena: no reemplaza nada, pero
-corta la herencia de Bariloche) y 4 · Cachi sin fondo (hereda Mendoza).
+corta la herencia de Bariloche) y 4 · Cachi `FondoCachi` / `FondoCachiTienda`.
 
 ```csharp
 // LocationSO

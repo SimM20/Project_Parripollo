@@ -16,7 +16,7 @@ MonoBehaviour:
   nameKey: 
   basePrice: 4000
   category: 0
-  icon: {fileID: 21300000, guid: b9cdff410c9e3314ebc8d9bbe981901c, type: 3}
+  icon: {fileID: 21300000, guid: 51adb4ba82eaa1a4f8e86d8363c8e41e, type: 3}
   unlockedCuts:
   - {fileID: 11400000, guid: 93bca763d773b80478f16e2f1b0d523a, type: 2}
   - {fileID: 11400000, guid: 8b8f10511e0bbdd428c59c72eac942b7, type: 2}
@@ -29,5 +29,5 @@ MonoBehaviour:
     fromLevel: 2
   - upgrade: {fileID: 11400000, guid: 411d4779f2684390865a47273022d432, type: 2}
     fromLevel: 2
-  backgroundPrefab: {fileID: 0}
-  shopBackgroundPrefab: {fileID: 0}
+  backgroundPrefab: {fileID: 768306968742439044, guid: 6167ed40b077bf246b424aa38b6cccd2, type: 3}
+  shopBackgroundPrefab: {fileID: 3466615237320188208, guid: 2455da199792bef4f8d4e61f2125627d, type: 3}
