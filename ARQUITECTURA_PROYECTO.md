@@ -7,7 +7,10 @@
 > tienda guardada desde la instancia de `EndScene`; `Arboles` desactivado en las dos). `DayCycle/PaisajeCachi.png` (480x270,
 > PPU 25, pivote abajo) sale de `PaisajeCachi.ase` **sin la capa `Cielo`** y sin 34 px celestes `(149,185,250)` que venían
 > pintados en la capa de las montañas (`Layer 2`, x 0-13, filas 60-65): no seguirían la hora del día. Si Arte lo retoca hay que
-> volver a sacarlos. Es un dibujo fijo, sin animaciones.
+> volver a sacarlos. **Cactus y arbustos se mecen**: en los dos prefabs `Paisaje` usa `PaisajeCachi_SinVegetacion.png` (lo de
+> atrás sale del .ase sin `Layer 3`, que es solo la vegetación) y su hijo `Vegetacion` (`SpriteFrameLoop`, order **-6**, delante
+> del paisaje y detrás del tránsito -5, `y = 7.4`) recorre los 16 cuadros de `PaisajeCachi_Vegetacion_Sheet.png` (480x40 = filas
+> 45-84, 0,13 s): la parte alta de cada planta se corre ±1 px, desfasada por posición. Si Arte retoca el .ase hay que regenerarlos.
 > **Íconos de las paradas** (`UI/Paradas/Parada_<Lugar>.png`, campo `icon` de `LocationSO`): 96x72, recorte 1:1 del paisaje,
 > cielo de día en franjas (`#62a0de` hasta la fila 17, `#78b4e8` hasta la 31, `#96c8f0` abajo), marco `#1a1410` de 1 px con las
 > esquinas redondeadas y un elemento típico. `Parada_Cachi` es el recorte (340,20) con el cactus grande corrido hacia adentro
