@@ -14142,6 +14142,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7258831492092880165}
     m_Modifications:
+    - target: {fileID: 1976632772362550263, guid: b6854b60f474c1b49928d9650cc09056, type: 3}
+      propertyPath: trash
+      value: 
+      objectReference: {fileID: 556729403092702935}
     - target: {fileID: 7248303899615788062, guid: b6854b60f474c1b49928d9650cc09056, type: 3}
       propertyPath: m_Name
       value: StockPanel

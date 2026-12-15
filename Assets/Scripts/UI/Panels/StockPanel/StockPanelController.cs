@@ -35,6 +35,14 @@ public class StockPanelController : SlidingPanel
     [SerializeField] private Vector2 firstCellLocalOffset = Vector2.zero;
     [SerializeField] private int slotSortingOrder = 100;
 
+    [Header("Overflow (más filas que las del fondo)")]
+    [Tooltip("Filas que entran en el tamaño base del fondo. Cada fila extra lo agranda hacia abajo un cellSpacing.y.")]
+    [SerializeField] [Min(1)] private int baseRows = 2;
+    [Tooltip("Tacho que queda tapado por las filas extra. Vacío = no se mueve.")]
+    [SerializeField] private Transform trash;
+    [Tooltip("localPosition.x del tacho mientras el panel está abierto con filas extra.")]
+    [SerializeField] private float trashOverflowLocalX = -4.75f;
+
     /// <summary>Instancia activa del panel de stock.</summary>
     public static StockPanelController Instance { get; private set; }
 
@@ -57,6 +65,11 @@ public class StockPanelController : SlidingPanel
     private CoolerSystem coolerSystem;
     private bool startCompleted;
 
+    private Vector2 baseBackgroundSize;
+    private float baseBackgroundLocalY;
+    private float trashBaseLocalX;
+    private int extraRows;
+
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -70,6 +83,15 @@ public class StockPanelController : SlidingPanel
         if (placement == null && !TryGetComponent(out placement))
             placement = gameObject.AddComponent<StockPlacementMode>();
         placement.Bind(this);
+
+        if (panelBackground != null)
+        {
+            baseBackgroundSize = panelBackground.size;
+            baseBackgroundLocalY = panelBackground.transform.localPosition.y;
+        }
+
+        if (trash != null)
+            trashBaseLocalX = trash.localPosition.x;
     }
 
     void OnEnable() => BindCoolerSystem();
@@ -102,9 +124,16 @@ public class StockPanelController : SlidingPanel
     {
         if (placement != null)
             placement.Disarm(true);
+
+        // Close() llama este hook antes de bajar IsOpen: se pasa el estado final.
+        UpdateTrashPosition(false);
     }
 
-    protected override void OnPanelOpened() => TutorialSignals.Raise(TutorialSignal.StockPanelOpened);
+    protected override void OnPanelOpened()
+    {
+        UpdateTrashPosition(true);
+        TutorialSignals.Raise(TutorialSignal.StockPanelOpened);
+    }
 
     protected override void ValidateReferences()
     {
@@ -188,6 +217,42 @@ public class StockPanelController : SlidingPanel
             slot.Bind(item, count, this);
             LayoutSlot(i, slot.transform);
         }
+
+        UpdateOverflowLayout(orderedItems.Count);
+    }
+
+    // ── Overflow: fila extra + tacho ────────────────────────────────────────
+
+    /// <summary>
+    /// Agranda el fondo hacia abajo una fila por cada fila que no entra en <see cref="baseRows"/>
+    /// (el borde de arriba queda fijo) y corre el tacho si el panel lo tapa.
+    /// </summary>
+    private void UpdateOverflowLayout(int itemCount)
+    {
+        int rows = Mathf.CeilToInt(itemCount / (float)Mathf.Max(1, columns));
+        extraRows = Mathf.Max(0, rows - baseRows);
+
+        if (panelBackground != null)
+        {
+            float extraHeight = extraRows * cellSpacing.y;
+            panelBackground.size = new Vector2(baseBackgroundSize.x, baseBackgroundSize.y + extraHeight);
+
+            Vector3 bgPos = panelBackground.transform.localPosition;
+            bgPos.y = baseBackgroundLocalY - extraHeight * 0.5f;
+            panelBackground.transform.localPosition = bgPos;
+        }
+
+        UpdateTrashPosition(IsOpen);
+    }
+
+    private void UpdateTrashPosition(bool panelOpen)
+    {
+        if (trash == null)
+            return;
+
+        Vector3 pos = trash.localPosition;
+        pos.x = panelOpen && extraRows > 0 ? trashOverflowLocalX : trashBaseLocalX;
+        trash.localPosition = pos;
     }
 
     private void BuildOrderedItems()
