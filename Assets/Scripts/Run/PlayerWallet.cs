@@ -21,7 +21,12 @@ public class PlayerWallet : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
         
-        Money = startingMoney;
+        if (GameSession.IsTimeAttack)
+            Money = 0f;
+        else if (GameSession.StoryConfig != null)
+            Money = GameSession.StoryConfig.startingMoney;
+        else
+            Money = startingMoney;
     }
 
     public bool CanAfford(float amount) => amount <= Money + 0.0001f;

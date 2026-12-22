@@ -63,9 +63,32 @@ public static class SceneManagementUtils
     public static void RestartRun(FoodCatalogSO catalog) =>
         SceneFadeIn.FadeOutThenLoad(() => RestartRunNow(catalog));
 
-    // La limpieza va al final del fundido, junto con la carga: la escena vieja sigue viva mientras
-    // se oscurece y no puede quedarse sin sus singletons.
-    private static void RestartRunNow(FoodCatalogSO catalog)
+    /// <summary>Arranca una partida nueva de Modo Historia en el Día 1.</summary>
+    public static void StartNewStoryRun(FoodCatalogSO catalog = null) =>
+        SceneFadeIn.FadeOutThenLoad(() =>
+        {
+            GameSession.ConfigureStorySession(false);
+            RestartRunNow(ResolveCatalog(catalog));
+        });
+
+    /// <summary>Arranca una jornada del Modo Contrarreloj con el preset indicado.</summary>
+    public static void StartTimeAttack(TimeAttackPresetSO preset) =>
+        SceneFadeIn.FadeOutThenLoad(() => StartTimeAttackNow(preset));
+
+    /// <summary>Reintenta el Modo Contrarreloj en la misma dificultad que se estaba jugando.</summary>
+    public static void RestartTimeAttack() =>
+        StartTimeAttack(GameSession.ActiveTimeAttackPreset);
+
+    private static FoodCatalogSO ResolveCatalog(FoodCatalogSO fallback)
+    {
+        if (fallback != null)
+            return fallback;
+
+        GameModeCatalogSO modeCatalog = GameModeCatalogSO.Load();
+        return modeCatalog != null ? modeCatalog.foodCatalog : null;
+    }
+
+    private static void DestroyRunSingletonsImmediate()
     {
         CoolerSystem.PrepareForNewGame();
 
@@ -74,15 +97,38 @@ public static class SceneManagementUtils
         // viejos siguen vivos durante el Awake de los nuevos, los nuevos se autodestruyen por
         // el guard de singleton, y recién después mueren los viejos: quedan las cuatro
         // Instance en null y la escena arranca rota.
-        // ReturnToMainMenu no tiene el problema porque MainMenuScene no trae copias.
         if (PlayerWallet.Instance != null) UnityEngine.Object.DestroyImmediate(PlayerWallet.Instance.gameObject);
         if (CoalConsumptionTracker.Instance != null) UnityEngine.Object.DestroyImmediate(CoalConsumptionTracker.Instance.gameObject);
         if (CoolerSystem.Instance != null) UnityEngine.Object.DestroyImmediate(CoolerSystem.Instance.gameObject);
         if (ToppingStock.Instance != null) UnityEngine.Object.DestroyImmediate(ToppingStock.Instance.gameObject);
+    }
+
+    // La limpieza va al final del fundido, junto con la carga: la escena vieja sigue viva mientras
+    // se oscurece y no puede quedarse sin sus singletons.
+    private static void RestartRunNow(FoodCatalogSO catalog)
+    {
+        FoodCatalogSO resolved = ResolveCatalog(catalog);
+        DestroyRunSingletonsImmediate();
 
         StrikeSystem.ResetStreak();
         DayStats.ResetDay();
-        RunStateReset.ResetRunState(catalog);
+        RunStateReset.CaptureBaseline(resolved);
+        RunStateReset.ResetRunState(resolved);
+        GameSession.ApplyModeUnlocks(resolved);
+        RadioStation.Shutdown();
+
+        LoadNow("GameScene");
+    }
+
+    private static void StartTimeAttackNow(TimeAttackPresetSO preset)
+    {
+        FoodCatalogSO resolved = ResolveCatalog(null);
+        GameSession.ConfigureTimeAttackSession(preset);
+        DestroyRunSingletonsImmediate();
+
+        StrikeSystem.ResetStreak();
+        DayStats.ResetDay();
+        GameSession.ApplyModeUnlocks(resolved);
         RadioStation.Shutdown();
 
         LoadNow("GameScene");
@@ -92,6 +138,9 @@ public static class SceneManagementUtils
 
     private static void ReturnToMainMenuNow()
     {
+        FoodCatalogSO resolved = ResolveCatalog(
+            CoalConsumptionTracker.Instance != null ? CoalConsumptionTracker.Instance.Catalog : null);
+
         CoolerSystem.PrepareForNewGame(); // clears backup so next new game starts clean
         if (PlayerWallet.Instance != null) UnityEngine.Object.Destroy(PlayerWallet.Instance.gameObject);
         if (CoalConsumptionTracker.Instance != null) UnityEngine.Object.Destroy(CoalConsumptionTracker.Instance.gameObject);
@@ -103,6 +152,14 @@ public static class SceneManagementUtils
         // (y si venia en el tope, pierde en su primer EndScene).
         StrikeSystem.ResetStreak();
         DayStats.ResetDay();
+        GameSession.ConfigureStorySession(false);
+        if (resolved != null)
+        {
+            RunStateReset.ResetRunState(resolved);
+            LocationRouteSO route = GameSession.ResolveRoute(resolved);
+            if (route != null)
+                route.ApplyUnlocks(0);
+        }
         RadioStation.Shutdown(); // DDOL: sin esto la canción seguiría (muda) en la run siguiente
 
         LoadNow("MainMenuScene");

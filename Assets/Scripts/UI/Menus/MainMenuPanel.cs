@@ -19,10 +19,13 @@ public class MainMenuPanel : MonoBehaviour
 
     [Header("Opciones")]
     [SerializeField] private OptionsMenuPanel optionsPanel;
-    [Tooltip("Lo que se oculta mientras el panel de opciones está abierto (botones, subtítulo...).")]
+    [Tooltip("Lo que se oculta mientras un subpanel del menú está abierto (botones, subtítulo...).")]
     [SerializeField] private GameObject[] hideWhileOptionsOpen;
 
-    private GameObject focusBeforeOptions;
+    [Header("Selector de Modo")]
+    [SerializeField] private ModeSelectPanelUI modeSelectPanel;
+
+    private GameObject focusBeforeSubPanel;
 
     private void Start()
     {
@@ -31,35 +34,62 @@ public class MainMenuPanel : MonoBehaviour
 
         if (optionsPanel != null)
         {
-            optionsPanel.OnClosed += HandleOptionsClosed;
+            optionsPanel.OnClosed += HandleSubPanelClosed;
             optionsPanel.gameObject.SetActive(false);
+        }
+
+        if (modeSelectPanel != null)
+        {
+            modeSelectPanel.OnClosed += HandleSubPanelClosed;
+            modeSelectPanel.gameObject.SetActive(false);
         }
     }
 
     private void OnDestroy()
     {
         if (optionsPanel != null)
-            optionsPanel.OnClosed -= HandleOptionsClosed;
+            optionsPanel.OnClosed -= HandleSubPanelClosed;
+
+        if (modeSelectPanel != null)
+            modeSelectPanel.OnClosed -= HandleSubPanelClosed;
     }
 
-    public void StartNewGame() => SceneManagementUtils.LoadSceneByName("GameScene");
+    public void StartNewGame()
+    {
+        if (modeSelectPanel != null)
+        {
+            OpenModeSelect();
+            return;
+        }
+
+        SceneManagementUtils.StartNewStoryRun();
+    }
+
+    public void OpenModeSelect()
+    {
+        if (modeSelectPanel == null) return;
+
+        focusBeforeSubPanel = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+        SetMenuVisible(false);
+        modeSelectPanel.Open();
+    }
 
     public void OpenOptions()
     {
         if (optionsPanel == null) return;
 
-        focusBeforeOptions = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+        focusBeforeSubPanel = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
         SetMenuVisible(false);
         optionsPanel.Open();
     }
 
-    private void HandleOptionsClosed()
+    private void HandleSubPanelClosed()
     {
         SetMenuVisible(true);
 
-        // El cursor vuelve al botón desde el que se entró (Opciones), no al primero del menú.
-        if (focusBeforeOptions != null && focusBeforeOptions.activeInHierarchy && EventSystem.current != null)
-            EventSystem.current.SetSelectedGameObject(focusBeforeOptions);
+        // El cursor vuelve al botón desde el que se entró (Jugar u Opciones), no al primero del menú.
+        if (focusBeforeSubPanel != null && focusBeforeSubPanel.activeInHierarchy && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(focusBeforeSubPanel);
     }
 
     private void SetMenuVisible(bool visible)

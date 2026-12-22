@@ -119,3 +119,23 @@ endscreen.tips,PROPINAS,TIPS
 endscreen.tips.detail,${0} ({1}% de lo cobrado),${0} ({1}% of income)
 endscreen.shop,TIENDA,SHOP
 endscreen.main_menu,MENÚ PRINCIPAL,MAIN MENU
+# Resumen de Modo Contrarreloj (TimeAttackEndScreenUI, EndScene) - sin signos de exclamacion/pregunta por ParripolloPixel SDF
+timeattack.end.header,CONTRARRELOJ - {0},TIME ATTACK - {0}
+timeattack.end.completed.title,JORNADA COMPLETADA,SHIFT COMPLETED
+timeattack.end.completed.subtitle,Cerraste a las 21:00 y despachaste toda la fila.,You closed at 21:00 and served the whole line.
+timeattack.end.failed_strikes.title,PARTIDA PERDIDA,RUN FAILED
+timeattack.end.failed_strikes.subtitle,Llegaste a 3 strikes a las {0}. El intento no suma récord.,You hit 3 strikes at {0}. Failed runs do not set a record.
+timeattack.end.abandoned.title,JORNADA CORTADA,SHIFT ENDED EARLY
+timeattack.end.abandoned.subtitle,Terminaste el turno antes del cierre ({0}). El intento no suma récord.,You ended the shift before closing ({0}). Early exits do not set a record.
+timeattack.end.new_record,NUEVO RÉCORD PERSONAL,NEW PERSONAL BEST
+timeattack.end.stat.served,CLIENTES ATENDIDOS,CUSTOMERS SERVED
+timeattack.end.stat.served_value,{0} (de {1} que llegaron),{0} (of {1} arrived)
+timeattack.end.stat.income,TOTAL COBRADO,TOTAL EARNED
+timeattack.end.stat.income_detail,Ventas ${0:N0} + Propinas ${1:N0},Sales ${0:N0} + Tips ${1:N0}
+timeattack.end.stat.streak,MEJOR RACHA PERFECTA,BEST PERFECT STREAK
+timeattack.end.stat.streak_value,{0} seguidos ({1} perfectos hoy),{0} in a row ({1} perfect today)
+timeattack.end.stat.record,MEJOR MARCA ({0}),PERSONAL BEST ({0})
+timeattack.end.stat.record_value,{0} clientes - ${1:N0} - Racha {2},{0} customers - ${1:N0} - Streak {2}
+timeattack.end.stat.no_record,Sin marca registrada en esta dificultad,No personal best recorded yet
+timeattack.end.retry,REINTENTAR,RETRY
+timeattack.end.main_menu,MENÚ PRINCIPAL,MAIN MENU

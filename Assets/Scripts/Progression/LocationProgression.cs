@@ -77,6 +77,12 @@ public static class LocationProgression
     /// </summary>
     public static void ApplyUnlocks(FoodCatalogSO catalog)
     {
+        if (Application.isPlaying && GameSession.IsTimeAttack)
+        {
+            GameSession.ApplyModeUnlocks(catalog);
+            return;
+        }
+
         LocationRouteSO route = RouteOf(catalog);
         if (route != null)
             route.ApplyUnlocks(UnlockedIndex);

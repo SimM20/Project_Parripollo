@@ -142,6 +142,11 @@ public class MeatCutSO : ItemDataSO
     [Tooltip("Whether this cut is currently available to the player.")]
     [SerializeField] public bool isUnlocked = true;
 
+    [Header("Orders")]
+    [Tooltip("Peso por defecto en los pedidos cuando el corte está desbloqueado y no tiene override manual en CustomerSystem.")]
+    [Min(0f)]
+    [SerializeField] public float defaultOrderWeight = 2f;
+
     [Header("Sell Prices")]
     [Tooltip("Sell price when served plated. Placeholder - configure in Inspector.")]
     [SerializeField] public float sellPricePlate;

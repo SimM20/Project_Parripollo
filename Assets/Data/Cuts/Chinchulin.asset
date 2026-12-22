@@ -40,5 +40,6 @@ MonoBehaviour:
   servingMode: 0
   requiredBread: {fileID: 0}
   isUnlocked: 0
+  defaultOrderWeight: 2
   sellPricePlate: 190
   sellPriceSandwich: 0

@@ -37,6 +37,7 @@ public class ToppingStock : MonoBehaviour
     public float GetSauceAmount(ToppingSO topping)
     {
         if (topping == null) return 0f;
+        if (GameSession.HasInfiniteStock) return topping.maxSauceAmount;
         return sauceByTopping.TryGetValue(topping, out float amount) ? amount : topping.maxSauceAmount;
     }
 
@@ -51,7 +52,7 @@ public class ToppingStock : MonoBehaviour
 
     public void SetSauceAmount(ToppingSO topping, float amount)
     {
-        if (topping == null) return;
+        if (topping == null || GameSession.HasInfiniteStock) return;
 
         amount = Mathf.Clamp(amount, 0f, topping.maxSauceAmount);
         if (Mathf.Approximately(GetSauceAmount(topping), amount)) return;

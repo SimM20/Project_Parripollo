@@ -129,14 +129,21 @@ public class StockPanelSlot : MonoBehaviour, IWorldPointerEnterHandler, IWorldPo
 
         if (countLabel != null)
         {
-            countLabel.text = count.ToString();
-            bool low = isInteractable && lowCountThreshold > 0 && count <= lowCountThreshold;
-            countLabel.color = !isInteractable ? emptyColor : low ? lowCountColor : availableColor;
+            bool hideCount = GameSession.HasInfiniteStock;
+            if (countLabel.gameObject.activeSelf == hideCount)
+                countLabel.gameObject.SetActive(!hideCount);
 
-            // Golpe del contador solo si cambió la cantidad de la misma variedad (no al reordenar
-            // las celdas del pool). Es un texto sin collider.
-            if (boundItem != null && boundItem == lastBoundItem && lastBoundCount >= 0 && count != lastBoundCount)
-                ScalePunch.Punch(countLabel.transform, countPunch, 0.2f, true);
+            if (!hideCount)
+            {
+                countLabel.text = count.ToString();
+                bool low = isInteractable && lowCountThreshold > 0 && count <= lowCountThreshold;
+                countLabel.color = !isInteractable ? emptyColor : low ? lowCountColor : availableColor;
+
+                // Golpe del contador solo si cambió la cantidad de la misma variedad (no al reordenar
+                // las celdas del pool). Es un texto sin collider.
+                if (boundItem != null && boundItem == lastBoundItem && lastBoundCount >= 0 && count != lastBoundCount)
+                    ScalePunch.Punch(countLabel.transform, countPunch, 0.2f, true);
+            }
         }
 
         lastBoundItem = boundItem;

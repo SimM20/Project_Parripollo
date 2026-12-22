@@ -52,6 +52,13 @@ public class RunDefeatScreen : MonoBehaviour
     {
         if (root == null) root = gameObject;
 
+        if (GameSession.IsTimeAttack)
+        {
+            Reason = RunDefeatReason.None;
+            root.SetActive(false);
+            return;
+        }
+
         // Presentación: la ventana entra con un pop. Los botones traen RetroMenuButton en la escena
         // (cartel de ruta, igual que pausa y menú principal); no sumar MenuButtonHover: los dos tocan la escala.
         UIPopIn.Ensure(root.transform.Find("Panel"));

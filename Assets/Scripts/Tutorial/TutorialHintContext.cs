@@ -618,6 +618,9 @@ public partial class TutorialHintContext
         selectedMissingCut = null;
         otherMissingCut = null;
 
+        if (!GameSession.AllowMissingCutOrderChange)
+            return;
+
         CoolerSystem cooler = CoolerSystem.Instance;
         if (customers == null || cooler == null)
             return;

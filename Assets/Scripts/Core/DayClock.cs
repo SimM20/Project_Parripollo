@@ -92,6 +92,7 @@ public class DayClock : MonoBehaviour
         }
 
         Instance = this;
+        ApplyModeDurationIfNeeded();
         CurrentHour = openingHour;
     }
 
@@ -125,6 +126,7 @@ public class DayClock : MonoBehaviour
     /// </summary>
     public void StartDay()
     {
+        ApplyModeDurationIfNeeded();
         elapsedSeconds = 0f;
         CurrentHour = openingHour;
         HasClosed = false;
@@ -132,6 +134,12 @@ public class DayClock : MonoBehaviour
         lastPushedLabel = null;
 
         PushLabel();
+    }
+
+    private void ApplyModeDurationIfNeeded()
+    {
+        if (GameSession.IsTimeAttack && GameSession.ActiveTimeAttackPreset != null && GameSession.ActiveTimeAttackPreset.dayDurationSeconds > 1f)
+            dayDurationSeconds = GameSession.ActiveTimeAttackPreset.dayDurationSeconds;
     }
 
     /// <summary>

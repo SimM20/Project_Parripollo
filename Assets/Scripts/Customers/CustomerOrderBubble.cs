@@ -372,6 +372,13 @@ public class CustomerOrderBubble : MonoBehaviour
     {
         if (actionGlyphRenderer == null) return;
 
+        if (!GameSession.AllowMissingCutOrderChange)
+        {
+            actionGlyphRenderer.sprite = null;
+            actionGlyphRenderer.enabled = false;
+            return;
+        }
+
         InputGlyphSetSO glyphs = view != null && view.System != null ? view.System.InputGlyphs : null;
         Sprite sprite = glyphs != null ? glyphs.Resolve(new HintPrompt(HintInput.RightClick)).Sprite : null;
 

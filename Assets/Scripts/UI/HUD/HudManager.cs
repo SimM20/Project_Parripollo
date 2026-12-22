@@ -72,7 +72,7 @@ public class HudManager : MonoBehaviour
 
     private void RefreshDayText()
     {
-        if (UIManager.Instance != null) UpdateDayText(UIManager.Instance.GetActualDay());
+        UpdateDayText(UIManager.Instance != null ? UIManager.Instance.GetActualDay() : 1);
     }
 
     private void OnDestroy()
@@ -269,7 +269,13 @@ public class HudManager : MonoBehaviour
         }
     }
 
-    private static string FormatDay(int value) => Loc.Format("hud.day", value);
+    private static string FormatDay(int value)
+    {
+        if (GameSession.IsTimeAttack && GameSession.ActiveTimeAttackPreset != null)
+            return Loc.Get(GameSession.ActiveTimeAttackPreset.nameKey).ToUpperInvariant();
+
+        return Loc.Format("hud.day", value);
+    }
 
     private static string FormatMoney(int value) => value.ToString() + " $";
 

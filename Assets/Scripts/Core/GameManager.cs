@@ -215,7 +215,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public bool TryChangeOrderForMissingCut(Customer targetCustomer)
     {
-        if (GamePause.IsPaused) return false;
+        if (!GameSession.AllowMissingCutOrderChange || GamePause.IsPaused) return false;
 
         Order order = targetCustomer?.order;
         if (targetCustomer == null || targetCustomer.IsInFeedback || order?.PrimaryCut == null)
@@ -720,9 +720,38 @@ public class GameManager : MonoBehaviour
         IsNightEnding = true;
         customerSystem.OnNightEnded -= EndNight;
 
+        string closingHourLabel = DayClock.Instance != null ? DayClock.Instance.TimeLabel : string.Empty;
         DayClock.Instance?.StopDay();
 
         Debug.Log("[GameManager] Terminando la jornada.");
+
+        if (GameSession.IsTimeAttack)
+        {
+            if (endedEarlyByPlayer)
+                GameSession.MarkTimeAttackEndedEarly(closingHourLabel);
+
+            bool endedByStrikesTa = StrikeSystem.LastNightEndedByStrikes || GameSession.TimeAttackFailedByStrikes;
+
+            GameSession.RecordTimeAttackResultIfEligible(
+                DayStats.ServedToday,
+                DayStats.TotalIncomeToday,
+                DayStats.BestStreak
+            );
+
+            NightFinished?.Invoke(new NightReport(
+                1,
+                1,
+                endedEarlyByPlayer,
+                endedByStrikesTa,
+                StrikeSystem.Instance != null ? StrikeSystem.Instance.CurrentStrikes : 0,
+                0,
+                DayStats.SalesToday,
+                DayStats.TipsToday,
+                DayStats.BestStreak));
+
+            SceneManagementUtils.LoadSceneByName("EndScene");
+            return;
+        }
 
         CoalConsumptionTracker tracker = CoalConsumptionTracker.Instance;
 

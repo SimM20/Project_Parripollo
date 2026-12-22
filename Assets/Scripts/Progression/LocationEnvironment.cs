@@ -32,14 +32,23 @@ public static class LocationEnvironment
         if (!isShop && scene.name != GameSceneName)
             return;
 
-        // Sin run en curso (no hay tracker) no hay parada: queda el fondo de la escena.
-        CoalConsumptionTracker tracker = CoalConsumptionTracker.Instance;
-        FoodCatalogSO catalog = tracker != null ? tracker.Catalog : null;
-        LocationRouteSO route = catalog != null ? catalog.LocationRoute : null;
-        if (route == null)
-            return;
+        GameObject prefab = null;
 
-        GameObject prefab = route.ResolveBackground(LocationProgression.CurrentIndex, isShop);
+        if (GameSession.IsTimeAttack)
+        {
+            if (!isShop && GameSession.ActiveTimeAttackPreset != null)
+                prefab = GameSession.ActiveTimeAttackPreset.backgroundPrefab;
+        }
+        else
+        {
+            // Sin run en curso (no hay tracker) no hay parada: queda el fondo de la escena.
+            CoalConsumptionTracker tracker = CoalConsumptionTracker.Instance;
+            FoodCatalogSO catalog = tracker != null ? tracker.Catalog : null;
+            LocationRouteSO route = catalog != null ? catalog.LocationRoute : null;
+            if (route != null)
+                prefab = route.ResolveBackground(LocationProgression.CurrentIndex, isShop);
+        }
+
         if (prefab == null)
             return;
 

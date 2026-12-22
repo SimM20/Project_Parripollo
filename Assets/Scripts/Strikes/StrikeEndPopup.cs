@@ -46,6 +46,13 @@ public class StrikeEndPopup : MonoBehaviour
 
     private void Start()
     {
+        if (GameSession.IsTimeAttack)
+        {
+            StrikeSystem.ConsumeNightEndedByStrikes();
+            root.SetActive(false);
+            return;
+        }
+
         // Se lee antes de consumir: Consume limpia los dos flags.
         bool afterClosing = StrikeSystem.LastNightLimitAfterClosing;
 

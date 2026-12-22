@@ -40,5 +40,6 @@ MonoBehaviour:
   servingMode: 2
   requiredBread: {fileID: 11400000, guid: 829722caacc1e9745856c2faeb47f743, type: 2}
   isUnlocked: 1
+  defaultOrderWeight: 5
   sellPricePlate: 140
   sellPriceSandwich: 150

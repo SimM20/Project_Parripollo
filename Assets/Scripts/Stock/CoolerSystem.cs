@@ -44,6 +44,37 @@ public class CoolerSystem : MonoBehaviour
 
     private void BuildInitialStockRuntime()
     {
+        if (GameSession.HasInfiniteStock)
+        {
+            clearBackupOnNextInit = false;
+            stockBackup = null;
+            stockByItem.Clear();
+
+            TimeAttackPresetSO preset = GameSession.ActiveTimeAttackPreset;
+            if (preset != null && preset.enabledCuts != null)
+            {
+                for (int i = 0; i < preset.enabledCuts.Count; i++)
+                {
+                    MeatCutSO cut = preset.enabledCuts[i];
+                    if (cut != null)
+                        stockByItem[cut] = GameSession.InfiniteStockVisualCount;
+                }
+            }
+
+            GameModeCatalogSO modeCatalog = GameModeCatalogSO.Load();
+            if (modeCatalog != null && modeCatalog.defaultCoal != null)
+                stockByItem[modeCatalog.defaultCoal] = GameSession.InfiniteStockVisualCount;
+
+            for (int i = 0; i < initialStock.Count; i++)
+            {
+                InventoryStockEntry entry = initialStock[i];
+                if (entry != null && entry.item is CoalSO coal)
+                    stockByItem[coal] = GameSession.InfiniteStockVisualCount;
+            }
+
+            return;
+        }
+
         if (stockBackup != null && !clearBackupOnNextInit)
         {
             // DDOL was destroyed unexpectedly — restore saved stock instead of resetting
@@ -60,9 +91,14 @@ public class CoolerSystem : MonoBehaviour
 
         stockByItem.Clear();
 
-        for (int i = 0; i < initialStock.Count; i++)
+        List<InventoryStockEntry> sourceEntries = initialStock;
+        StoryModeConfigSO storyConfig = GameSession.StoryConfig;
+        if (GameSession.IsStory && storyConfig != null && storyConfig.initialStock != null && storyConfig.initialStock.Count > 0)
+            sourceEntries = storyConfig.initialStock;
+
+        for (int i = 0; i < sourceEntries.Count; i++)
         {
-            InventoryStockEntry entry = initialStock[i];
+            InventoryStockEntry entry = sourceEntries[i];
             if (entry == null || entry.item == null || entry.amount <= 0)
                 continue;
 
@@ -77,6 +113,17 @@ public class CoolerSystem : MonoBehaviour
     {
         if (item == null)
             return 0;
+
+        if (GameSession.HasInfiniteStock)
+        {
+            if (item is CoalSO)
+                return GameSession.InfiniteStockVisualCount;
+
+            if (item is MeatCutSO cut && GameSession.ActiveTimeAttackPreset != null && GameSession.ActiveTimeAttackPreset.IsCutEnabled(cut))
+                return GameSession.InfiniteStockVisualCount;
+
+            return 0;
+        }
 
         return stockByItem.TryGetValue(item, out int count) ? count : 0;
     }
@@ -114,6 +161,9 @@ public class CoolerSystem : MonoBehaviour
         int current = GetCount(item);
         if (current < amount)
             return false;
+
+        if (GameSession.HasInfiniteStock)
+            return true;
 
         stockByItem[item] = current - amount;
         OnInventoryChanged?.Invoke();

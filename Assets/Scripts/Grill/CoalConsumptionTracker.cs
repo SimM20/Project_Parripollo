@@ -72,7 +72,7 @@ public class CoalConsumptionTracker : MonoBehaviour
         RunStateReset.CaptureBaseline(catalog);
         RunStateReset.ResetRunState(catalog);
 
-        LocationProgression.ApplyUnlocks(catalog);
+        GameSession.ApplyModeUnlocks(catalog);
     }
 
     private void OnDestroy()

@@ -725,6 +725,7 @@ public class CustomerView : MonoBehaviour, IWorldPointerDownHandler, IWorldPoint
     /// </summary>
     public void OnWorldPointerOver()
     {
+        if (!GameSession.AllowMissingCutOrderChange) return;
         if (!InputManager.SecondaryPressed) return;
         if (customer == null || customer.IsInFeedback || customer.order == null) return;
         // Con stock en la mano el click derecho lo suelta (StockPlacementMode); con el plato u otra pieza agarrada, nada.

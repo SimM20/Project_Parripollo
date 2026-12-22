@@ -34,8 +34,12 @@ public class FoodCatalogSO : ScriptableObject, IFoodCatalogProvider
              "desbloqueados según la parada alcanzada. Sin ruta, cada asset conserva su isUnlocked.")]
     [SerializeField] private LocationRouteSO locationRoute;
 
-    /// <summary>Ruta de paradas de este catálogo, o null. Se consulta por <see cref="LocationProgression"/>.</summary>
-    public LocationRouteSO LocationRoute => locationRoute;
+    /// <summary>Ruta serializada directamente en el catálogo (usada en Edit Mode y como fallback).</summary>
+    public LocationRouteSO SerializedLocationRoute => locationRoute;
+
+    /// <summary>Ruta de paradas activa en runtime según <see cref="GameSession"/> (nula en Contrarreloj).</summary>
+    public LocationRouteSO LocationRoute =>
+        Application.isPlaying ? GameSession.ResolveRoute(this) : locationRoute;
 
     // ── IFoodCatalogProvider ────────────────────────────────────────────────
 

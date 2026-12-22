@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a428c33513e0384dbb2c9a65cebfb60, type: 3}
+  m_Name: GameModeCatalog
+  m_EditorClassIdentifier: 
+  foodCatalog: {fileID: 11400000, guid: c47218184b1c40747b898decc4e587c8, type: 2}
+  defaultCoal: {fileID: 11400000, guid: 9eaa56d6afb63b140989ce44c6b336c1, type: 2}
+  storyConfig: {fileID: 11400000, guid: 8d4775e23f8962b41b130fd31bd844fa, type: 2}
+  timeAttackPresets:
+  - {fileID: 11400000, guid: def7c2c6f58d6bd44a21867b32ca3117, type: 2}
+  - {fileID: 11400000, guid: 69c552b28b0e2ca4990ef346fadfd901, type: 2}
+  - {fileID: 11400000, guid: 9e6a0b846ca1b964daef7d0f9bec2eb3, type: 2}

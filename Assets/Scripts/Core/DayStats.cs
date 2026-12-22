@@ -11,11 +11,20 @@ public static class DayStats
     /// <summary>Clientes que aparecieron en la jornada. Arranca en 0 y solo sube.</summary>
     public static int CustomersToday { get; private set; }
 
+    /// <summary>Clientes efectivamente atendidos y cobrados en la jornada.</summary>
+    public static int ServedToday { get; private set; }
+
+    /// <summary>Cantidad total de entregas perfectas logradas en la jornada.</summary>
+    public static int PerfectDeliveriesToday { get; private set; }
+
     /// <summary>Lo cobrado por la comida en la jornada, sin propinas.</summary>
     public static float SalesToday { get; private set; }
 
     /// <summary>Propinas cobradas en la jornada.</summary>
     public static float TipsToday { get; private set; }
+
+    /// <summary>Total recaudado en la jornada (ventas + propinas).</summary>
+    public static float TotalIncomeToday => SalesToday + TipsToday;
 
     /// <summary>Entregas perfectas seguidas en curso. La usa la propina (bonus de racha).</summary>
     public static int PerfectStreak { get; private set; }
@@ -50,6 +59,8 @@ public static class DayStats
     public static void ResetDay()
     {
         CustomersToday = 0;
+        ServedToday = 0;
+        PerfectDeliveriesToday = 0;
         SalesToday = 0f;
         TipsToday = 0f;
         PerfectStreak = 0;
@@ -95,6 +106,7 @@ public static class DayStats
     /// <summary>Registra un cobro. Una entrega perfecta estira la racha; cualquier otra la corta.</summary>
     public static void RegisterDelivery(float payment, float tip, bool perfect)
     {
+        ServedToday++;
         SalesToday += Mathf.Max(0f, payment);
         TipsToday += Mathf.Max(0f, tip);
 
@@ -104,6 +116,7 @@ public static class DayStats
             return;
         }
 
+        PerfectDeliveriesToday++;
         PerfectStreak++;
         if (PerfectStreak > BestStreak) BestStreak = PerfectStreak;
     }

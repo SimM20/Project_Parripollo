@@ -40,7 +40,9 @@ public class CustomerSystem : MonoBehaviour
 
     /// <summary>Tope de espera del primer cliente en esta noche (solo con <see cref="DayClock"/>).</summary>
     private float FirstCustomerDelayCap =>
-        currentNight <= 1 ? firstCustomerDelayNight1 : firstCustomerDelayFromNight2;
+        GameSession.IsTimeAttack && GameSession.ActiveTimeAttackPreset != null
+            ? Mathf.Max(0.5f, GameSession.ActiveTimeAttackPreset.firstCustomerDelaySeconds)
+            : (currentNight <= 1 ? firstCustomerDelayNight1 : firstCustomerDelayFromNight2);
 
     /// <summary>
     /// Clientes esperados en la jornada. Con <see cref="DayClock"/> no es un cupo duro:
@@ -279,23 +281,43 @@ public class CustomerSystem : MonoBehaviour
 
     void Start()
     {
-        currentNight =
-            CoalConsumptionTracker.Instance != null
-                ? CoalConsumptionTracker.Instance.CurrentNight
-                : 1;
+        float resolvedToppingChance = toppingOrderChance;
+        float resolvedSideChance = sideOrderChance;
 
-        customersTargetTonight =
-            CalculateCustomersForNight(currentNight);
+        if (GameSession.IsTimeAttack && GameSession.ActiveTimeAttackPreset != null)
+        {
+            TimeAttackPresetSO preset = GameSession.ActiveTimeAttackPreset;
+            currentNight = 1;
+            GameSession.ResetTimeAttackDayFlags();
+            GameSession.ApplyModeUnlocks(Catalog);
 
-        resolvedMaxSimultaneousCustomers =
-            CalculateMaxSimultaneousCustomers();
+            customersTargetTonight = Mathf.Max(1, preset.expectedCustomers);
+            resolvedMaxSimultaneousCustomers = Mathf.Max(1, preset.maxSimultaneousCustomers);
+            basePatienceSeconds = Mathf.Max(5f, preset.basePatienceSeconds);
+            resolvedPatienceMultiplier = 1f;
+            resolvedToppingChance = Mathf.Clamp01(preset.toppingOrderChance);
+            resolvedSideChance = Mathf.Clamp01(preset.sideOrderChance);
+        }
+        else
+        {
+            currentNight =
+                CoalConsumptionTracker.Instance != null
+                    ? CoalConsumptionTracker.Instance.CurrentNight
+                    : 1;
 
-        resolvedPatienceMultiplier =
-            CalculatePatienceMultiplier();
+            customersTargetTonight =
+                CalculateCustomersForNight(currentNight);
 
-        // Qué cortes y variantes se pueden pedir lo define la parada alcanzada en la ruta.
-        // El tracker ya lo aplicó al nacer; se repite acá (es idempotente) para no depender de él.
-        LocationProgression.ApplyUnlocks(Catalog);
+            resolvedMaxSimultaneousCustomers =
+                CalculateMaxSimultaneousCustomers();
+
+            resolvedPatienceMultiplier =
+                CalculatePatienceMultiplier();
+
+            // Qué cortes y variantes se pueden pedir lo define la parada alcanzada en la ruta.
+            // El tracker ya lo aplicó al nacer; se repite acá (es idempotente) para no depender de él.
+            LocationProgression.ApplyUnlocks(Catalog);
+        }
 
         List<WeightedOrderCut> cuts =
             GetUnlockedOrderCuts();
@@ -306,11 +328,6 @@ public class CustomerSystem : MonoBehaviour
                 "[CustomerSystem] No hay cortes desbloqueados " +
                 "con peso mayor que cero."
             );
-        }
-
-        for (int i = 0; i < cuts.Count; i++)
-        {
-            WeightedOrderCut entry = cuts[i];
         }
 
         IReadOnlyList<ToppingSO> orderToppings =
@@ -338,10 +355,10 @@ public class CustomerSystem : MonoBehaviour
         orderSystem = new OrderSystem(
             cuts,
             orderToppings,
-            toppingOrderChance,
+            resolvedToppingChance,
             maxToppingsPerOrder,
             orderSides,
-            sideOrderChance,
+            resolvedSideChance,
             maxSidesPerOrder
         );
 
@@ -445,8 +462,9 @@ public class CustomerSystem : MonoBehaviour
         return 1f + firstNightPatienceBonus * fade;
     }
 
-    /// <summary>True si el próximo cliente tiene que pedir algo simple (arranque de la noche 1).</summary>
+    /// <summary>True si el próximo cliente tiene que pedir algo simple (arranque de la noche 1 en Historia).</summary>
     private bool NextOrderIsSimple =>
+        !GameSession.IsTimeAttack &&
         currentNight == 1 &&
         DayClock.Instance != null &&
         spawnedTonight < simpleOpeningOrdersFirstNight;
@@ -635,6 +653,35 @@ public class CustomerSystem : MonoBehaviour
     private void HandleStrikeLimit()
     {
         DayClock clock = DayClock.Instance;
+
+        // En Contrarreloj, llegar al 3er strike pierde la partida en el acto (corte inmediato, sin récord).
+        if (GameSession.IsTimeAttack)
+        {
+            if (nightEnded)
+                return;
+
+            nightEnded = true;
+
+            if (spawnRoutine != null)
+            {
+                StopCoroutine(spawnRoutine);
+                spawnRoutine = null;
+            }
+
+            string failHour = clock != null ? clock.TimeLabel : string.Empty;
+            clock?.StopDay();
+            StrikeSystem.Instance?.MarkNightEndedByStrikes();
+            GameSession.MarkTimeAttackStrikeDefeat(failHour);
+
+            Debug.Log("[CustomerSystem] Contrarreloj perdido al 3er strike (" + failHour + ").");
+
+            if (GameManager.Instance != null)
+                GameManager.Instance.EndNight();
+            else
+                OnNightEnded?.Invoke();
+
+            return;
+        }
 
         if (clock != null && !clock.HasClosed)
         {
@@ -1532,6 +1579,7 @@ public class CustomerSystem : MonoBehaviour
     private List<WeightedOrderCut> GetUnlockedOrderCuts()
     {
         var result = new List<WeightedOrderCut>();
+        var seen = new HashSet<MeatCutSO>();
 
         for (int i = 0; i < availableOrderCuts.Count; i++)
         {
@@ -1559,6 +1607,8 @@ public class CustomerSystem : MonoBehaviour
                 continue;
             }
 
+            seen.Add(cut);
+
             if (!cut.isUnlocked)
                 continue;
 
@@ -1566,6 +1616,25 @@ public class CustomerSystem : MonoBehaviour
                 continue;
 
             result.Add(entry);
+        }
+
+        // Escalabilidad: cualquier corte nuevo desbloqueado en el catálogo se suma solo con su peso
+        // por defecto sin obligar a abrir y editar GameScene.
+        if (Catalog != null)
+        {
+            IReadOnlyList<MeatCutSO> catalogUnlocked = Catalog.GetUnlockedCuts();
+            for (int i = 0; i < catalogUnlocked.Count; i++)
+            {
+                MeatCutSO cut = catalogUnlocked[i];
+                if (cut == null || !seen.Add(cut) || cut.defaultOrderWeight <= 0f)
+                    continue;
+
+                result.Add(new WeightedOrderCut
+                {
+                    cut = cut,
+                    weight = cut.defaultOrderWeight
+                });
+            }
         }
 
         return result;
