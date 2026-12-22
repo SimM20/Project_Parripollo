@@ -45,11 +45,11 @@ tutorial_offer.skip,Saltar tutorial,Skip tutorial
 mode.select.title,MODO DE JUEGO,GAME MODE
 mode.story.title,MODO HISTORIA,STORY MODE
 mode.story.subtitle,RUTA 40 - PROGRESIÓN POR DÍAS,ROUTE 40 - DAILY PROGRESSION
-mode.story.desc,Viajá por las paradas de la Ruta 40 comprando insumos y mejoras para tu parrilla.,Travel across Route 40 stops buying supplies and upgrades for your grill.
+mode.story.desc,"Recorré las paradas de la Ruta 40\ncomprando insumos y nuevas mejoras.","Travel across the stops of Route 40\nbuying supplies and grill upgrades."
 mode.story.play,JUGAR HISTORIA,PLAY STORY
 mode.timeattack.title,CONTRARRELOJ,TIME ATTACK
 mode.timeattack.subtitle,1 JORNADA - STOCK ILIMITADO,1 SHIFT - UNLIMITED STOCK
-mode.timeattack.desc,Atendé la mayor cantidad de clientes en un día sin llegar a 3 strikes.,Serve as many customers as you can in one day without hitting 3 strikes.
+mode.timeattack.desc,"Atendé el máximo de clientes en un día\nsin acumular 3 strikes en el puesto.","Serve the most customers in a single day\nwithout hitting 3 strikes at your stall."
 mode.timeattack.cuts,{0} CORTES,{0} CUTS
 mode.timeattack.record,RÉCORD: {0} CLIENTES - ${1:N0},BEST: {0} CUSTOMERS - ${1:N0}
 mode.timeattack.no_record,SIN RÉCORD TODAVÍA,NO RECORD YET

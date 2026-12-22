@@ -50,6 +50,7 @@ public class TimeAttackEndScreenUI : MonoBehaviour
 
     [SerializeField] private TMP_Text recordTitleLabel;
     [SerializeField] private TMP_Text recordValueLabel;
+    [SerializeField] private TMP_Text recordDetailLabel;
 
     [Header("Botones")]
     [SerializeField] private Button retryButton;
@@ -221,11 +222,18 @@ public class TimeAttackEndScreenUI : MonoBehaviour
         if (recordTitleLabel != null)
             recordTitleLabel.text = Loc.Format("timeattack.end.stat.record", diffName);
 
+        TimeAttackRecords.RecordEntry rec = TimeAttackRecords.GetRecord(difficulty);
         if (recordValueLabel != null)
         {
-            TimeAttackRecords.RecordEntry rec = TimeAttackRecords.GetRecord(difficulty);
             recordValueLabel.text = rec.HasRecord
-                ? Loc.Format("timeattack.end.stat.record_value", rec.bestServed, rec.bestIncome, rec.bestPerfectStreak)
+                ? Loc.Format("timeattack.end.stat.record_primary", rec.bestServed, rec.bestIncome)
+                : Loc.Get("timeattack.end.stat.no_record_primary");
+        }
+
+        if (recordDetailLabel != null)
+        {
+            recordDetailLabel.text = rec.HasRecord
+                ? Loc.Format("timeattack.end.stat.record_value", rec.bestPerfectStreak)
                 : Loc.Get("timeattack.end.stat.no_record");
         }
 

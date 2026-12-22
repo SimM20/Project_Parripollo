@@ -124,18 +124,20 @@ timeattack.end.header,CONTRARRELOJ - {0},TIME ATTACK - {0}
 timeattack.end.completed.title,JORNADA COMPLETADA,SHIFT COMPLETED
 timeattack.end.completed.subtitle,Cerraste a las 21:00 y despachaste toda la fila.,You closed at 21:00 and served the whole line.
 timeattack.end.failed_strikes.title,PARTIDA PERDIDA,RUN FAILED
-timeattack.end.failed_strikes.subtitle,Llegaste a 3 strikes a las {0}. El intento no suma récord.,You hit 3 strikes at {0}. Failed runs do not set a record.
+timeattack.end.failed_strikes.subtitle,"Llegaste a 3 strikes a las {0} y cerraron el puesto.\nLos intentos fallidos no registran récord.","You hit 3 strikes at {0} and the stall was shut down.\nFailed runs do not set a personal record."
 timeattack.end.abandoned.title,JORNADA CORTADA,SHIFT ENDED EARLY
-timeattack.end.abandoned.subtitle,Terminaste el turno antes del cierre ({0}). El intento no suma récord.,You ended the shift before closing ({0}). Early exits do not set a record.
+timeattack.end.abandoned.subtitle,"Cortaste la jornada antes del cierre ({0}).\nLos intentos incompletos no registran récord.","You ended the shift before closing time ({0}).\nIncomplete runs do not set a personal record."
 timeattack.end.new_record,NUEVO RÉCORD PERSONAL,NEW PERSONAL BEST
 timeattack.end.stat.served,CLIENTES ATENDIDOS,CUSTOMERS SERVED
-timeattack.end.stat.served_value,{0} (de {1} que llegaron),{0} (of {1} arrived)
+timeattack.end.stat.served_value,{0} ATENDIDOS DE {1} EN TOTAL,{0} SERVED OUT OF {1} TOTAL
 timeattack.end.stat.income,TOTAL COBRADO,TOTAL EARNED
-timeattack.end.stat.income_detail,Ventas ${0:N0} + Propinas ${1:N0},Sales ${0:N0} + Tips ${1:N0}
+timeattack.end.stat.income_detail,VENTAS ${0:N0}  -  PROPINAS ${1:N0},SALES ${0:N0}  -  TIPS ${1:N0}
 timeattack.end.stat.streak,MEJOR RACHA PERFECTA,BEST PERFECT STREAK
-timeattack.end.stat.streak_value,{0} seguidos ({1} perfectos hoy),{0} in a row ({1} perfect today)
+timeattack.end.stat.streak_value,{0} SEGUIDOS  -  {1} PERFECTOS HOY,{0} IN A ROW  -  {1} PERFECT TODAY
 timeattack.end.stat.record,MEJOR MARCA ({0}),PERSONAL BEST ({0})
-timeattack.end.stat.record_value,{0} clientes - ${1:N0} - Racha {2},{0} customers - ${1:N0} - Streak {2}
-timeattack.end.stat.no_record,Sin marca registrada en esta dificultad,No personal best recorded yet
+timeattack.end.stat.record_primary,{0}  -  ${1:N0},{0}  -  ${1:N0}
+timeattack.end.stat.record_value,MEJOR RACHA PERFECTA: {0},BEST PERFECT STREAK: {0}
+timeattack.end.stat.no_record_primary,--,--
+timeattack.end.stat.no_record,SIN MARCA EN ESTA DIFICULTAD,NO PERSONAL BEST YET
 timeattack.end.retry,REINTENTAR,RETRY
 timeattack.end.main_menu,MENÚ PRINCIPAL,MAIN MENU
