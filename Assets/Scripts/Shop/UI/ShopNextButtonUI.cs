@@ -111,6 +111,7 @@ public class ShopNextButtonUI : MonoBehaviour
             // pero la regla se vuelve a chequear acá por si algo lo dispara igual.
             if (Time.unscaledTime < startDayUnlockTime || !CanStartNextDay()) return;
 
+            StorySaveSystem.CommitShopToNextMorningCheckpoint(shop != null ? shop.Catalog : null);
             SceneManagementUtils.LoadSceneByName(gameSceneName);
             return;
         }

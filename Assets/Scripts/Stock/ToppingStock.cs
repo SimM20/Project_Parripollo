@@ -66,4 +66,19 @@ public class ToppingStock : MonoBehaviour
         if (topping == null) return;
         SetSauceAmount(topping, topping.maxSauceAmount);
     }
+
+    public void ReplaceAllSauces(IEnumerable<KeyValuePair<ToppingSO, float>> entries)
+    {
+        sauceByTopping.Clear();
+        if (entries != null)
+        {
+            foreach (KeyValuePair<ToppingSO, float> kv in entries)
+            {
+                if (kv.Key != null)
+                    sauceByTopping[kv.Key] = Mathf.Clamp(kv.Value, 0f, kv.Key.maxSauceAmount);
+            }
+        }
+
+        OnStockChanged?.Invoke();
+    }
 }

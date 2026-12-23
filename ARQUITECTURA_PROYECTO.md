@@ -2,6 +2,13 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-22** (rama `feature/game-modes`) — **Modo Historia, Modo Contrarreloj y guardado binario unificado (`save.dat`)** (detalle completo y guía de handoff en `MODOS_DE_JUEGO.md`).
+> Ambos modos comparten las escenas `MainMenuScene` → `GameScene` ↔ `EndScene` mediante `Modes/GameSession.cs` y `Resources/GameModeCatalog.asset` (`GameModeCatalogSO`).
+> · **Selector de modo (`UI/Menus/ModeSelectPanelUI.cs`)**: el botón *Jugar* del menú principal abre un panel de dos columnas: **Modo Historia** (*Continuar*, *Cargar Día* vía `StoryTimelineModalUI` o *Nueva Historia*) y **Contrarreloj** (*Fácil — 3 cortes*, *Medio — 5 cortes*, *Difícil — 8 cortes*, configurados en `Data/Modes/TimeAttack_*.asset` con su mejor marca personal).
+> · **Modo Contrarreloj**: jornada única (`240 s` por defecto en `TimeAttackPresetSO`), billetera inicial en `$0`, stock infinito de los cortes del preset + carbón y salsas (`CoolerSystem` / `ToppingStock`, con `StockPanelSlot.countLabel` oculto), cambio de corte por click derecho deshabilitado (`AllowMissingCutOrderChange = false`), **3er strike = derrota inmediata** (`CustomerSystem.HandleStrikeLimit` frena el reloj y llama en el acto a `GameManager.EndNight`, sin registrar récord), y cierre dedicado `TimeAttackEndScreenUI` en `EndScene` junto a `MeatTicket`.
+> · **Modo Historia**: usa su propia ruta `Data/Modes/RutaModoHistoria.asset` (`StoryModeConfig.asset`, resuelta en Play Mode por `FoodCatalogSO.LocationRoute` → `GameSession.ResolveRoute`), autoguardado por mañana estilo *Papers, Please* (`dayCheckpoints` `Día 1..N`) + autoguardado vivo en tienda (`pendingShopSnapshot`), rebobinado de días desde menú o desde `RunDefeatScreen` (*Cargar Día* / *Reintentar Día X*), y **victoria a la 2ª noche tras comprar la última parada** (1ª noche desbloquea sus cortes en tienda; 2ª noche se juega con el menú final, `CoalConsumptionTracker.FinalStopUnlockedNightsCompleted >= 1`), abriendo `StoryVictoryPopupUI` con guardado inmediato (`storyCompleted = true`) y paso opcional a **Modo Infinito**.
+> · **Persistencia binaria (`Saves/GameSaveFile.cs` + `BinarySaveCodec.cs`)**: todo el progreso (campaña de Historia + récords de Contrarreloj) vive en un único archivo **`Application.persistentDataPath/save.dat`** serializado con `BinaryWriter`/`BinaryReader`, comprimido con `Deflate`, cifrado con `AES-256-CBC` (IV aleatorio de 16 B) y autenticado con `HMAC-SHA256` (*Encrypt-then-MAC*, escritura atómica `.tmp`, compatible con IL2CPP).
+> · **Escalabilidad de cortes**: `MeatCutSO.defaultOrderWeight` permite que `CustomerSystem.GetUnlockedOrderCuts()` incorpore automáticamente cualquier corte nuevo desbloqueado del `FoodCatalog` sin editar `availableOrderCuts` en `GameScene`.
 > Última actualización parcial: **2026-12-15** (rama `development`) — **fondo e ícono de Cachi**. Con esto las 4 paradas
 > tienen fondo e ícono propios. Parada 4 usa `FondoCachi.prefab` / `FondoCachiTienda.prefab` (variantes de `FondoCicloDia`, la de
 > tienda guardada desde la instancia de `EndScene`; `Arboles` desactivado en las dos). `DayCycle/PaisajeCachi.png` (480x270,
@@ -480,11 +487,11 @@
 | Motor | Unity **2022.3.62f3**, URP (2D), **Input System 1.19** (Active Input Handling = *Both*) detrás de `InputManager` — ver 3.1 → *Input* |
 | Cámara | **Perspectiva** (`orthographic: 0`, FOV `56`, en `z = -10`). No es ortográfica — ver nota 22 |
 | Lenguaje | C#, assembly única `Assembly-CSharp` (sin `.asmdef` en `Assets/Scripts`). `Scripts/Editor/` va a `Assembly-CSharp-Editor` |
-| Código propio | `Assets/Scripts/` — **178 archivos, ~36k líneas** |
+| Código propio | `Assets/Scripts/` — **229 archivos, ~41k líneas** |
 | Third-party | `Assets/AmplifyShaderEditor/` (plugin de shaders, **ignorar**), TextMesh Pro |
-| Género | Simulador de parrilla argentina **contrarreloj**: cocinar cortes, armar platos/sándwiches y entregar a los clientes que entran durante la jornada |
-| Jornada | **06:30 → 21:00 en 5 minutos reales** (`DayClock`). A las 21:00 cierra y deja de entrar gente; el día termina **cuando se va el último cliente**, no al cerrar |
-| Persistencia | Solo `init.cfg` (opciones del jugador: pantalla, FPS, VSync, tipo de control, idioma, ayudas; y qué carteles del tutorial ya se aprendieron — `GameSettings`, ver 3.10). **No hay savegame**: el progreso de la partida vive en objetos `DontDestroyOnLoad` |
+| Género | Simulador de parrilla argentina con **dos modos de juego** (`MODOS_DE_JUEGO.md`): **Modo Historia** (campaña multi-día por paradas de la Ruta 40 + Modo Infinito) y **Modo Contrarreloj** (1 jornada con stock infinito en Fácil / Medio / Difícil) |
+| Jornada | **06:30 → 21:00** (`DayClock`: **5 min reales** en Historia; **4 min / 240 s** configurables por preset en Contrarreloj). A las 21:00 cierra y deja de entrar gente; el día termina cuando se va el último cliente (salvo 3er strike en Contrarreloj, que corta en el acto) |
+| Persistencia | `init.cfg` (texto plano: pantalla, FPS, VSync, control, idioma, ayudas y carteles aprendidos — `GameSettings`, ver 3.10) **y `save.dat`** (`Application.persistentDataPath/save.dat`, binario comprimido + `AES-256-CBC` + `HMAC-SHA256` — `Saves/GameSaveFile.cs` + `BinarySaveCodec.cs`: campaña de Historia con checkpoints por mañana, tienda en curso y récords de Contrarreloj) |
 | Idioma del dominio | Español (`Crudo`, `Jugoso`, `Hecho`, `Muy_Hecho`, `Pasado`, `Quemado`): nombres de enums, assets y campos |
 | Idiomas del juego | **Español** (fuente) e **inglés**, por tablas CSV — ver 3.11. Cortes de carne y toppings quedan en español en todos los idiomas |
 
@@ -510,6 +517,8 @@ Assets/Scripts/
 ├── Shop/           Tienda (post-noche): lógica headless (ShopSystem) y captura de fondo
 │   ├── UI/             Las dos capas de UI de la tienda (*UI uGUI y *2D world-space)
 │   └── Upgrades/       UpgradeSO y el activador de mejoras
+├── Modes/          Modos de juego (Historia y Contrarreloj): contexto de sesión (GameSession), catálogo (GameModeCatalogSO), presets y récords
+├── Saves/          Guardado binario unificado (save.dat): codec Deflate+AES-256+HMAC-SHA256 (BinarySaveCodec), contenedor (GameSaveFile) y campaña por días (StorySaveSystem)
 ├── Run/            Estado de la run: billetera, derrota, evaluación económica, reseteo
 ├── Strikes/        Strikes por clientes perdidos: contador, HUD de X, aviso de gameplay, popup de cierre
 ├── Background/     Fondo por capas que sigue la hora del DayClock (amanecer → noche) + nubes con parallax + tránsito en la ruta
@@ -543,12 +552,14 @@ Assets/Scripts/
 | **Food/** | Datos base de items (`ItemDataSO`, `ItemType`), catálogo estático (`FoodCatalogSO` : `IFoodCatalogProvider`), reglas de validez (`DishValidator`), **economía de entrega** (`CookingDeliveryEvaluator`: cocción + extras + propina), puente catálogo+stock (`FoodAvailabilityService`) | `ItemDataSO.cs`, `CookingDeliveryEvaluator.cs`, `DishValidator.cs`, `FoodCatalogSO.cs` |
 | **Shop/** | Lógica de tienda headless (`ShopSystem`, `ShopConfigSO`) y captura de fondo (`ShopBackdropCapture*`). En `Shop/UI/` las **dos capas de UI paralelas**: `*UI` (uGUI/Canvas, **la activa** en `EndScene`) y `*2D` (world-space, prefab `ShopRoot` — presente pero **desactivado**). En `Shop/Upgrades/` las mejoras (`UpgradeSO`, `UpgradeUnlockActivator`) | `ShopSystem.cs`, `UI/ShopGridUI.cs`, `UI/ShopItemCellUI.cs`, `UI/ShopHeaderUI.cs`, `Upgrades/UpgradeSO.cs` |
 | **Progression/** | Progresión por **paradas de la ruta** (ver 3.6 → *Ruta de paradas*): datos (`LocationSO`, `LocationRouteSO`) y lógica estática (`LocationProgression`) y **entorno por parada** (`LocationEnvironment`: cambia el fondo de la escena). Reemplaza al desbloqueo por número de noche | `LocationSO.cs`, `LocationRouteSO.cs`, `LocationProgression.cs`, `LocationEnvironment.cs` |
+| **Modes/** | Arquitectura compartida de **Modo Historia** y **Modo Contrarreloj** (`MODOS_DE_JUEGO.md`): enums (`GameModeType`, `TimeAttackDifficulty`), estado activo de sesión (`GameSession`), catálogo central en `Resources/` (`GameModeCatalogSO`), presets por dificultad (`TimeAttackPresetSO`), config de campaña (`StoryModeConfigSO`) y récords por dificultad (`TimeAttackRecords`) | `GameSession.cs`, `GameModeCatalogSO.cs`, `TimeAttackPresetSO.cs`, `StoryModeConfigSO.cs`, `TimeAttackRecords.cs` |
+| **Saves/** | Persistencia binaria anti-edición en `Application.persistentDataPath/save.dat`: codec autenticado `Deflate` + `AES-256-CBC` + `HMAC-SHA256` (`BinarySaveCodec`), archivo unificado Historia + Contrarreloj (`GameSaveFile`) e hidratación/rebobinado de checkpoints por mañana y tienda (`StorySaveSystem`) | `BinarySaveCodec.cs`, `GameSaveFile.cs`, `StorySaveSystem.cs` |
 | **Run/** | Estado de la run entre noches: billetera (`PlayerWallet`, DDOL), derrota (`RunDefeatConfigSO`, `RunDefeatScreen`), evaluación económica (`RunEconomyEvaluator`), reseteo (`RunStateReset`) | `PlayerWallet.cs`, `RunEconomyEvaluator.cs`, `RunStateReset.cs` |
 | **Strikes/** | Penalización de jornada por clientes que se van con paciencia 0 (`StrikeSystem`, singleton de escena), HUD de X (`StrikeHudView`), aviso “¡Te clavaron el cartel!” (`StrikeLimitNotice`) y popup modal de cierre anticipado en `EndScene` (`StrikeEndPopup`) | `StrikeSystem.cs`, `StrikeHudView.cs`, `StrikeLimitNotice.cs`, `StrikeEndPopup.cs` |
 | **Background/** | Fondo de `GameScene` en capas (cielo, estrellas, luna, sol, nubes, paisaje). `DayCycleBackground` lee la hora del `DayClock` y se la pasa a las capas; cada `DayCycleLayer` mezcla su color (y opcionalmente su sprite) entre claves horarias; `DayCycleArc` mueve sol y luna; `ParallaxLayer` desliza las nubes; `RoadTraffic` hace pasar vehículos por la ruta; `PenguinWalkers` hace caminar pingüinos por la playa de Río Gallegos (con un click se caen y se levantan). Solo visual: no escribe la hora ni toca el gameplay | `DayCycleBackground.cs`, `DayCycleLayer.cs`, `DayCycleArc.cs`, `ParallaxLayer.cs`, `RoadTraffic.cs`, `PenguinWalkers.cs` |
 | **Input/** | Única puerta de entrada del input (`InputManager`, DDOL, se crea solo desde `Resources/InputManager.prefab`): puntero unificado mouse / puntero virtual del gamepad, **navegación por saltos entre elementos** (`GamepadNavigator` + reglas en `GamepadNavTargets`), acciones de juego (`GameAction`), eventos de puntero para colliders del mundo (`WorldPointerDispatcher` → `OnWorldPointerXXX`), recuadro de selección y flecha del gamepad (`GamepadCursorView`) y configuración del módulo de UI y **nombres de teclas/botones para los textos** (`InputPrompts`, tokens `[[Accion]]`). Bindings en `Assets/Settings/Input/GameControls.inputactions` | `InputPrompts.cs`, `InputManager.cs`, `GamepadNavigator.cs`, `GamepadNavTargets.cs`, `WorldPointerDispatcher.cs`, `GamepadCursorView.cs`, `InputTypes.cs` |
 | **UI/HUD/** | HUD de la partida (`HudManager`, `HudContainer`, datos en `HudDatabaseSO`), `MoneyPopup`, `RollbackButtonUI` (flecha de deshacer) | `HudManager.cs`, `HudContainer.cs`, `MoneyPopup.cs`, `RollbackButtonUI.cs` |
-| **UI/Menus/** | Menú principal (`MainMenuPanel`), pausa (`PauseMenuHandler`), pantalla final (`EndScreen`), `UIManager`, `MenuButtonHover` (escala al hover/click de los botones del menú y de la tienda; no reacciona si el `Selectable` está deshabilitado), `RetroMenuButton` | `MainMenuPanel.cs`, `PauseMenuHandler.cs`, `EndScreen.cs`, `MenuButtonHover.cs` |
+| **UI/Menus/** | Menú principal (`MainMenuPanel`), selector de modos (`ModeSelectPanelUI`), timeline de carga de días (`StoryTimelineModalUI`), cierre de Contrarreloj (`TimeAttackEndScreenUI`), victoria de Historia / Modo Infinito (`StoryVictoryPopupUI`), pausa (`PauseMenuHandler`), pantalla final (`EndScreen`), `UIManager`, `MenuButtonHover`, `RetroMenuButton` | `MainMenuPanel.cs`, `ModeSelectPanelUI.cs`, `StoryTimelineModalUI.cs`, `TimeAttackEndScreenUI.cs`, `StoryVictoryPopupUI.cs`, `PauseMenuHandler.cs` |
 | **UI/Panels/** | **`SlidingPanel`** (base abstracta de los dos paneles laterales) | `SlidingPanel.cs` |
 | **UI/World/** | UI pegada al mundo: feedback de entrega (`DeliveryFeedbackText`), `InputPromptBadge` (ícono fijo de la tecla/botón sobre un interactuable, ver 3.1 → *Input*), estilo de burbujas (`WorldBubbleStyle`) | `DeliveryFeedbackText.cs`, `InputPromptBadge.cs`, `WorldBubbleStyle.cs` |
 | **Settings/** | `GameSettings` (estática): struct `SettingsData`, lectura perezosa de `init.cfg`, `ApplyAndSave`, aplicación (pantalla, VSync/FPS, `InputManager.SetInputMode`, `Loc.SetLanguage`). También guarda la lista de carteles del tutorial aprendidos (`LearnedHints`) | `GameSettings.cs` |
@@ -584,7 +595,7 @@ Assets/
 ├── Audio/              SFX/ efectos, Music/ canciones de la radio
 ├── Data/               ScriptableObjects (ver abajo)
 ├── Prefabs/            Managers/ ([MANAGERS], [SYSTEMS], TransferBuffer), Grill/, Customers/, Environment/, Shop/, UI/
-├── Resources/          Lo que se carga por nombre: InputManager, TipRules, ParripolloPixel SDF, Localization/*.csv
+├── Resources/          Lo que se carga por nombre: GameModeCatalog, InputManager, TipRules, ParripolloPixel SDF, Localization/*.csv
 ├── Scenes/             MainMenuScene, GameScene, EndScene
 ├── Scripts/            Ver arriba
 ├── Settings/           URP (UniversalRP, Renderer2D, global settings), Input/GameControls.inputactions, plantilla de escena
@@ -605,7 +616,8 @@ Assets/Data/
 ├── Toppings/        ToppingSO   — Chimichurri, Salsa criolla
 ├── Variants/        ProductVariantSO — platos y sándwiches
 ├── Upgrades/        UpgradeSO   — CoalBurnTimeUpgrade, CustomerCapacityUpgrade, TipUpgrade, RadioUpgrade
-├── Locations/       LocationSO (Parada 1..4) + LocationRouteSO (RutaModoRapido) — la ruta de paradas
+├── Locations/       LocationSO (Parada 1..4) + LocationRouteSO (RutaModoRapido) — paradas y ruta base / simuladores
+├── Modes/           StoryModeConfig, RutaModoHistoria (LocationRouteSO de Historia), TimeAttack_Easy/Medium/Hard (TimeAttackPresetSO)
 ├── TutorialHints/   TutorialHintSO / TutorialHintSetSO — Partida/, Tienda/, InputGlyphs
 ├── Coal/            CoalData.asset (CoalSO)
 ├── Customers/       CustomerFeedbackSO.asset (CustomerFeedbackConfigSO: tiempos, colores y sprites del feedback; las frases están en las tablas)
@@ -615,10 +627,10 @@ Assets/Data/
 
 ```
 Assets/Resources/Localization/   Tablas de textos (key,es,en). Se cargan todas: el reparto es solo por orden
-├── Menus.csv       idioma, menú principal, opciones, pausa, oferta de tutorial
+├── Menus.csv       idioma, menú principal, selector de modos, timeline de días, opciones, pausa, oferta de tutorial
 ├── Gameplay.csv    HUD, entrega (rechazos, preview), armado del plato, aviso de strikes
 ├── Customers.csv   puntos de cocción, pedido, burbuja de reacción, frases de clientes
-├── Shop.csv        tienda, requisitos, popup de strikes, derrota, EndScreen
+├── Shop.csv        tienda, requisitos, popup de strikes, derrota, cierre Contrarreloj, victoria Historia, EndScreen
 ├── Items.csv       carbón, panes, guarniciones, mejoras (nameKey / descriptionKey de los SO)
 ├── Tutorial.csv    paneles del tutorial
 └── Input.csv       nombres de teclas y botones para los tokens [[Accion]]
@@ -2000,7 +2012,7 @@ N+2 se piden. El fondo de la parada (`LocationEnvironment`) y los logros siguen 
 | Editor | `UpgradeStateResetter` devuelve los `isUnlocked` de cada ruta a "solo la parada inicial" al salir de Play, para que los assets en disco no cambien por jugar |
 | Simuladores | No modelan la decisión de comprar paradas: suponen una cada 2 noches (`NightsPerStop`) |
 
-Ruta del modo rápido (`Data/Locations/RutaModoRapido.asset`). Precios pasados por el simulador el 2026-11-17
+Ruta base y de simuladores (`Data/Locations/RutaModoRapido.asset`) y ruta activa del Modo Historia (`Data/Modes/RutaModoHistoria.asset`, resuelta en Play Mode por `FoodCatalogSO.LocationRoute` → `GameSession.ResolveRoute`; `SerializedLocationRoute` conserva `RutaModoRapido` para los simuladores de Edit Mode). Precios pasados por el simulador el 2026-11-17
 (`Docs/Balance/balance_economia.md`, que usa los nombres viejos La Quiaca / Cafayate / Malargüe / Bariloche): el
 jugador promedio llega a la parada 2 en la noche 4 y a la 3 en la 10; el eficiente, a la 4 en la 11. `ResourceBalanceSimulator` compra la próxima parada cuando le alcanza para
 reponer y cumplir los mínimos (la fila *Simuladores* de arriba describe el supuesto viejo del `EconomySimulator`):
@@ -2067,9 +2079,9 @@ diseño: se pueden cambiar todos.
 | Cambiar qué desbloquea | Listas `Unlocked Cuts`, `Unlocked Variants` y `Unlocked Upgrades` de la parada. Las variantes (plato / sándwich) conviene ponerlas junto con su corte |
 | Que los niveles altos de una mejora lleguen después | La mejora va en `Unlocked Upgrades` de una parada (habilita el Nv 1) y en `Unlocked Upgrade Levels` de otra más adelante, con `From Level` = primer nivel que se habilita ahí. Es la excepción a "no repetir mejoras": son listas distintas |
 | Que una mejora pida otra | En el asset de la mejora: `Required Upgrade` + `Required Upgrade Levels` (elemento 0 = lo que pide el Nv 1, elemento 1 = el Nv 2…; 0 = nada) |
-| Cambiar el orden, agregar o sacar paradas | Lista `Stops` de `RutaModoRapido.asset`. El orden de la lista **es** el orden de la ruta; la primera es donde se arranca. Para una parada nueva: *Create → Asado → Progresión → Parada* y sumarla a la lista. La tienda muestra una tarjeta por parada, cuatro por fila |
+| Cambiar el orden, agregar o sacar paradas | En **Modo Historia**, editar la lista `Stops` de **`Data/Modes/RutaModoHistoria.asset`** (y `Data/Locations/RutaModoRapido.asset` si se quiere reflejar en los simuladores). El orden de la lista **es** el orden de la ruta; la primera es donde se arranca. Para una parada nueva: *Create → Asado → Progresión → Parada* y sumarla a la lista. La tienda y la condición de victoria de Historia (`route.Count - 1`) se adaptan solas |
 | Ponerle un fondo propio | Campos `Background Prefab` / `Shop Background Prefab` (ver *Entorno por parada*) |
-| Otra ruta para otro modo de juego | *Create → Asado → Progresión → Ruta*, con las mismas paradas u otras, y asignarla en `FoodCatalog.asset` → `Location Route` |
+| Otra ruta para otro modo de juego | *Create → Asado → Progresión → Ruta*, con las mismas paradas u otras, y asignarla en `StoryModeConfig.asset` (`locationRoute`) o en `FoodCatalog.asset` (`Location Route`) |
 
 Reglas a tener en cuenta:
 
@@ -2081,8 +2093,7 @@ Reglas a tener en cuenta:
   nombrar la parada equivocada.
 - **No hace falta mantener el `Is Unlocked`** de los cortes, variantes y mejoras de la ruta: el juego lo recalcula
   al arrancar cada escena y el Editor lo devuelve al estado inicial al salir de Play.
-- Para que un corte nuevo **se pida**, además de estar en una parada tiene que estar en `Available Order Cuts` del
-  `CustomerSystem` con peso mayor que 0, y tener precio de compra y de venta.
+- Para que un corte nuevo **se pida**, alcanza con que tenga precio de compra/venta, esté desbloqueado por su parada (o incluido en el `TimeAttackPresetSO` activo) y tenga **`defaultOrderWeight > 0`** en su `MeatCutSO`: `CustomerSystem.GetUnlockedOrderCuts()` auto-incluye cualquier corte desbloqueado del `FoodCatalog` que no figure manualmente en `Available Order Cuts` de `GameScene` (dejar `defaultOrderWeight = 0` únicamente en cortes especiales como `ChorizoTutorial`).
 - Los textos fijos de la tienda ("Se desbloquea en", "Primero comprá", "Parada: X") están en
   `Resources/Localization/Shop.csv`, claves `shop.cell.stop_*` y `shop.cell.locked_until`.
 
@@ -3085,10 +3096,9 @@ MainMenuScene (build index 0)
   │     · 2,8–3,6 s: fundido a negro (velo OutroVeil, color de SceneFadeIn) + 0,15 s en negro → Quit
   │     · Cualquier tecla/click/A/B/Start sale en el acto, salvo los primeros 0,25 s (la pulsación que apretó SALIR)
   │     Helpers compartidos con la intro (Progress, Snap, velo, halo, entrada de salto): Feel/MenuSequence.cs (estática)
-  └── MainMenuPanel: versión (Application.version) · Jugar → LoadSceneByName("GameScene") · Opciones → OptionsPanel · Salir → MainMenuOutro, después Quit (en Editor, sale de Play; sin outro asignado cierra en el acto)
+  └── MainMenuPanel: versión (Application.version) · Jugar → ModeSelectPanelUI (Modo Historia: Continuar / Cargar Día / Nueva Historia · Contrarreloj: Fácil / Medio / Difícil) · Opciones → OptionsPanel · Salir → MainMenuOutro, después Quit (en Editor, sale de Play; sin outro asignado cierra en el acto)
         botones con MenuButtonHover (escala al hover/click, unscaled) sobre sprites Boton Comenzar / Boton Continuar
-        └── GameScene arranca directo, sin diálogo: si las ayudas están prendidas, los carteles del tutorial aparecen
-            solos (TutorialHints, ver 3.7). TutorialScene y ShopTutorial ya no se abren desde el juego (se borran en la fase 7)
+        └── Al elegir modo, SceneManagementUtils prepara GameSession + StorySaveSystem (hidrata save.dat si corresponde) y carga GameScene (o EndScene directo si Historia quedó guardada en tienda): si las ayudas están prendidas, los carteles del tutorial aparecen solos (TutorialHints, ver 3.7)
 
 [RuntimeInitializeOnLoadMethod]
   InputManager.ResetStatics()                SubsystemRegistration  → Instance / OnSchemeChanged a null
@@ -3096,6 +3106,11 @@ MainMenuScene (build index 0)
   SceneManagementUtils.Initialize()          BeforeSceneLoad        → engancha SceneManager.sceneLoaded
   SlidingPanel.ResetStaticState()            SubsystemRegistration  → limpia OpenPanels / OnAnyPanelOpenChanged
   Loc.ResetStatics() / GameSettings          SubsystemRegistration  → tablas e idioma se releen en el primer acceso
+  GameModeCatalogSO.ResetCache()             SubsystemRegistration  → limpia caché de Resources/GameModeCatalog
+  GameSession.ResetForDomainReload()         SubsystemRegistration  → vuelve sesión activa a defaults limpios
+  GameSaveFile.ResetForDomainReload()        SubsystemRegistration  → invalida caché en memoria de save.dat
+  StorySaveSystem.ResetForDomainReload()     SubsystemRegistration  → limpia banderas de hidratación de Historia
+  TimeAttackRecords.ResetCache()             SubsystemRegistration  → invalida vista cacheada de récords
   InputPrompts.Install()                     BeforeSceneLoad        → Loc.TokenResolver + refresco al cambiar de control
   CustomerFeedbackSelfCheck                  AfterSceneLoad         → asserts de la tabla de propinas
 ```
@@ -3173,44 +3188,50 @@ Ya **no existen**: `W`/`E`, `←`/`→` (cambio de vista), `A`/`D` (selección d
 
 ```
 GameScene
-   06:30 ──────────────── DayClock corre 14,5 h en 300 s reales ──────────────── 21:00
-     │  CustomerSystem.SpawnLoop: un cliente cada (300/esperados) ÷ curva de afluencia
+   06:30 ──────── DayClock corre 14,5 h (300 s en Historia / 240 s por preset en Contrarreloj) ──────── 21:00
+     │  · En Historia: CustomerSystem.StartNight() asegura el checkpoint de la mañana (Día N) en save.dat
+     │  · En Contrarreloj: Wallet arranca en $0, stock infinito de los cortes del preset + carbón/salsas, sin click derecho de cambio de corte
+     │  CustomerSystem.SpawnLoop: un cliente cada (duración/esperados) ÷ curva de afluencia
      │                                                                            │
-     │  [3er strike] StrikeSystem.OnLimitReached ──► DayClock.CloseEarly ──►  DayClock.OnClosingTime
-     │                                                   HUD: "21:00" → "CERRADO"
-     │                                                   CustomerSystem corta el SpawnLoop
+     │  [3er strike — Contrarreloj] ──► MarkTimeAttackStrikeDefeat(hora) ──► GameManager.EndNight() inmediato (corte en seco, sin récord)
+     │  [3er strike — Historia]     ──► DayClock.CloseEarly ───────────────► DayClock.OnClosingTime ("CERRADO", frena SpawnLoop)
      │                                                                            │
-     └──────────── se sigue atendiendo a los que quedaron adentro ────────────────┘
+     └──────────── en Historia se sigue atendiendo a los que quedaron adentro ────┘
                                           │
                           [se va el último cliente] TryEndNight()  (marca MarkNightEndedByStrikes si aplica)
                                           ▼
                              CustomerSystem.OnNightEnded
    └─► GameManager.EndNight()
          ├─ DayClock.StopDay()
-         ├─ CoalConsumptionTracker.RegisterDayCompleted()   // DaysPlayed++ (los desbloqueos ya no dependen de la noche)
+         ├─ [solo Historia] CoalConsumptionTracker.RegisterDayCompleted(countForStoryVictory: !endedEarlyByPlayer)
+         │     actualiza DaysPlayed++, evalúa si la noche se jugó con el menú de la última parada desbloqueado
+         │     (FinalStopUnlockedNightsCompleted++) y recién después sube UnlockedLocationIndex = LocationIndex
          └─ LoadSceneByName("EndScene")
 
-   El botón "terminar el día" del menú de pausa llama al mismo GameManager.EndNight().
+   El botón "terminar el día" del menú de pausa llama a GameManager.EndNightFromPlayerMenu() (en Contrarreloj invalida récord; en Historia no suma noche final para victoria).
    EndNight corre una sola vez por jornada (GameManager.IsNightEnding): desde ahí, durante el fundido,
    GameManager ignora el input de la partida (pausa incluida).
 
 EndScene
-   ├─ RunDefeatScreen  Awake: si la run está perdida (recursos o 3 noches seguidas con el cartel)
-   │                   apaga ShopCanvas + StrikeEndPopupCanvas y muestra la Derrota Total (ver 3.6)
-   ├─ StrikeEndPopup   si la noche cerró por strikes: popup modal sobre la tienda, “Ir a la tienda” lo cierra
-   ├─ EndScreen        muestra el dinero · botones: MainMenu / Retry / GoShopping (su Canvas está desactivado: se entra directo a la tienda)
-   ├─ ShopSystem       tabs Coal → Meat → Upgrades → Toppings  (arranca en Coal)
-   │     Header:     nombre de tienda · plata · total de carbón en el cooler
-   │     Breadcrumb: 4 ShopTabButtonUI → SetTab (salto directo a cualquier tab)
-   │     Grid:       celdas con −/+ y botón Agregar → TryAddToCart (no paga)
-   │     Cart:       líneas con −/+/X y subtotal (columna derecha)
-   │     Next:       avance secuencial de tab; en Toppings → "Comprar carrito" (TryConfirmPurchase) → LoadScene("GameScene")
-   ├─ ShopRoot        prefab de la capa 2D — presente en la escena pero con m_IsActive = 0
-   └─ TutorialHints   carteles de la tienda (orden 15, set CartelesTienda): esperan a que se cierre el popup de strikes (ver 3.7)
+   ├─ [si GameSession.IsTimeAttack]
+   │     TimeAttackEndScreenUI  apaga tienda, StrikeEndPopup y RunDefeatCanvas; deja visible MeatTicket a la izquierda
+   │                            y muestra tablero de Contrarreloj (clientes, recaudación, racha, récord en save.dat, Reintentar / Menú)
+   ├─ [si GameSession.IsStory]
+   │     ├─ RunDefeatScreen     Awake: si la run está perdida (recursos o 3 noches seguidas con el cartel)
+   │     │                      apaga ShopCanvas + StrikeEndPopupCanvas y muestra Derrota Total (Menú / Cargar Día / Reintentar Día X)
+   │     ├─ StorySaveSystem     si no hubo derrota: evalúa victoria (2ª noche tras comprar la última parada → storyCompleted = true)
+   │     │                      y autoguarda inmediatamente pendingShopSnapshot en save.dat
+   │     ├─ StoryVictoryPopupUI si recién completó la campaña: modal con MENÚ PRINCIPAL (queda guardado) o MODO INFINITO (sigue en tienda)
+   │     ├─ StrikeEndPopup      si la noche cerró por strikes: popup modal sobre la tienda, “Ir a la tienda” lo cierra
+   │     ├─ ShopSystem          tabs Coal → Meat → Upgrades → Route → Toppings (cada TryConfirmPurchase autoguarda save.dat)
+   │     │     Next / Arrancar: en Toppings paga carrito si hay ítems, convierte tienda en checkpoint Día N+1 en save.dat y carga GameScene
+   │     └─ TutorialHints       carteles de la tienda (orden 15, set CartelesTienda): esperan a que cierren popups modales
+   ├─ EndScreen        legado (Canvas desactivado)
+   └─ ShopRoot         prefab de la capa 2D — presente en la escena pero con m_IsActive = 0
 
-SceneManagementUtils.ReturnToMainMenu()   ← reset total
-   destruye PlayerWallet, CoalConsumptionTracker, CoolerSystem, ToppingStock (los 4 DDOL)
-   + CoolerSystem.PrepareForNewGame()  (invalida el backup estático de stock)
+SceneManagementUtils.ReturnToMainMenu()   ← reset total de sesión en memoria (no borra save.dat)
+   destruye imediatamente (DestroyImmediate) PlayerWallet, CoalConsumptionTracker, CoolerSystem, ToppingStock (los 4 DDOL)
+   + CoolerSystem.PrepareForNewGame() + restauración de desbloqueos base de ruta y mejoras
 ```
 
 ---
@@ -3223,7 +3244,7 @@ SceneManagementUtils.ReturnToMainMenu()   ← reset total
 | 2 | ~~`GameManager` → `MeatTransferBuffer` por `SendMessage`~~: desde 2026-11-03 son llamadas directas (campo tipado `MeatTransferBuffer`) |
 | 3 | `MeatHolderDraggableMeat` y `CoolerDraggableMeat` invocan al buffer por **reflexión** (`MethodInfo`). Son legado de la Cooler View: hoy no se instancian |
 | 4 | Los visualizadores deprecados hacen `AddComponent(Type resuelto por nombre)` + `SendMessage("SetCut"/...)`. No copiar el patrón |
-| 5 | Los `ScriptableObject` **mutan en runtime** (`isUnlocked`, `UpgradeSO.currentLevel`, `CoalSO._maxBurnTime`, `ProductVariantSO.isUnlocked`) → el estado se filtra entre sesiones del Editor. `UpgradeStateResetter` cubre solo mejoras y carbones |
+| 5 | Los `ScriptableObject` **mutan en runtime** (`isUnlocked`, `UpgradeSO.currentLevel`, `CoalSO._maxBurnTime`, `ProductVariantSO.isUnlocked`). Al iniciar partida `GameSession.ApplyModeUnlocks(catalog)` sincroniza todos los flags según el modo activo; al volver al menú `SceneManagementUtils.ReturnToMainMenu` los restaura, y al salir de Play en el Editor `UpgradeStateResetter` resetea rutas (`RutaModoRapido` y `RutaModoHistoria`), mejoras y carbones para no ensuciar Git |
 | 6 | Todos los singletons usan el mismo guard en `Awake`: `if (Instance != null && Instance != this) { Destroy(gameObject); return; } Instance = this;`. Mantener esa forma al agregar nuevos (`ToppingsPanelController` destruye solo el componente, no el GO) |
 | 7 | Vista `Grill`: el root **no se desactiva** — se apagan renderers/colliders/canvases. Con vista única esto ya no importa en runtime, pero `ViewManager.SetVisualVisibility` no apaga los `MeshRenderer` de TextMeshPro: por eso los paneles hacen `SetActive(false)` sobre `slidingRoot` fuera de Grill |
 | 8 | `Shop` tiene **dos capas de UI paralelas**. La activa es **`*UI` (uGUI, en `EndScene` y `ShopTutorial`)**; la capa `*2D` sigue en la escena dentro del prefab `ShopRoot` pero **desactivada** (`m_IsActive: 0`) — al tocar la tienda, editar los `*UI` y el prefab `ShopCanvas` (nota 34) |
@@ -3263,3 +3284,5 @@ SceneManagementUtils.ReturnToMainMenu()   ← reset total
 | 39 | **Un topping se compra para rellenar el frasco, no se acumula.** `ToppingStock` (DDOL) guarda la salsa que queda en cada frasco (`GetSauceAmount` / `GetFillRatio` / `IsFull` / `SetSauceAmount` / `Refill`). Un topping que todavía no tiene entrada cuenta como **lleno**: es el frasco con el que arranca la run, así que no hace falta stock inicial en escena. Lo que sobra en el frasco **pasa al día siguiente**. `ToppingDraggable` lee el valor en **`Start`** (no en `Awake`: en la primera escena el `Awake` del `ToppingStock` puede correr después) y lo guarda **una vez por vertida**, en `StopPouring` (soltar, cancelar o frasco vacío) y en `SetSauceAmount` (undo). Nunca por frame. `RefillSauce()` sigue sin llamadores. **El tutorial no gasta salsa**: sus frascos llevan `ignoreStock` (tabla de 3.7). Un frasco nuevo en `GameScene` no necesita nada; en `TutorialScene` hay que marcarle `ignoreStock`. Los clientes **siguen pidiendo salsas aunque el frasco esté vacío**: es una decisión de diseño, no un olvido |
 | 40 | **Game feel sin tocar interacción** (3.12). Para animar algo que se agarra o recibe drops: nunca escalar ni mover su transform con el collider adentro. Correr solo el dibujo con `SettleOffset` + compensar `Collider2D.offset` (ver `Coal.ApplyVisualOffset`), o usar un fantasma (`SpriteGhost`), o cambiar color. `ScalePunch` es solo para transforms sin collider. Un efecto nunca demora el resultado: el estado lógico se aplica primero y el dibujo lo alcanza. En `CustomerView` los hijos cuelgan de la raíz `Visual` creada en runtime: un hijo nuevo del prefab también se mueve con ella. |
 | 41 | **No serializar referencias a singletons DDOL** (`CoolerSystem`, `PlayerWallet`, `ToppingStock`, `CoalConsumptionTracker`). Viven en `GameScene` y se mudan a DontDestroyOnLoad en `Awake`: en Play, Unity avisa *Cross scene references are not supported*, y desde la segunda noche el campo apunta al duplicado de la escena recargada, que se destruye solo. Leerlos con `.Instance` |
+| 42 | **Modos de juego (`Modes/`) y escalado de contenido sin tocar `GameScene`** (ver guía completa en `MODOS_DE_JUEGO.md`). `GameSession` gobierna las diferencias entre **Modo Historia** y **Modo Contrarreloj** leyendo `Resources/GameModeCatalog.asset` (lo que permite darle *Play* directo a `GameScene` o `EndScene` con defaults válidos). Para sumar cortes nuevos basta con registrarlos en `FoodCatalog.asset`, configurar su `defaultOrderWeight` en el `MeatCutSO` y asignarlos a una parada de `Data/Modes/RutaModoHistoria.asset` (y/o a los `TimeAttackPresetSO`): `CustomerSystem.GetUnlockedOrderCuts()` los incluye solo sin editar `GameScene`, y la victoria de Historia (`2ª noche tras comprar la última parada`, `FinalStopUnlockedNightsCompleted >= requiredNightsWithFinalMenu`) escala sola con `route.Count - 1` |
+| 43 | **Guardado binario unificado (`save.dat`) y convenciones críticas de UI pixel-art.** (a) Todo el progreso (checkpoints por mañana + tienda de Historia + récords de Contrarreloj) se persiste en `Application.persistentDataPath/save.dat` vía `GameSaveFile` + `BinarySaveCodec` (`BinaryWriter`/`Deflate`/`AES-256-CBC`/`HMAC-SHA256`, referenciando ítems por `asset.name`). **Nunca usar `BinaryFormatter`** (obsoleto e incompatible con IL2CPP) ni guardar JSON editable en disco. Al continuar Historia directo hacia la tienda en `EndScene`, `StorySaveSystem.HydrateRuntimeFromSnapshot` crea dinámicamente los 4 singletons DDOL si aún no existen. (b) El sprite `Boton_Ruta` tiene bordes `9-slice` laterales de **`64 px`** donde el estado seleccionado dibuja las flechas `>` y `<`: todo texto o ícono interno debe respetar **`>= 68–88 px` de margen lateral** para no superponerse. (c) **`ParripolloPixel SDF` NO contiene `¡`, `!`, `¿`, `?`, `∞`, `—`, `→`** (sí tildes y `$` manual): no usarlos en textos con esa fuente |

@@ -509,6 +509,18 @@ public class CustomerSystem : MonoBehaviour
         // Los strikes pertenecen sólo a esta noche: contador en 0, spawn habilitado, HUD reiniciado.
         StrikeSystem.Instance?.ResetForNewNight();
 
+        if (GameSession.IsStory)
+        {
+            if (GameSession.SuppressNextMorningAutoRecord)
+            {
+                GameSession.SuppressNextMorningAutoRecord = false;
+            }
+            else if (StorySaveSystem.GetCheckpoint(currentNight) == null)
+            {
+                StorySaveSystem.RecordCurrentMorningCheckpoint(Catalog);
+            }
+        }
+
         CacheAffluenceAverage();
 
         if (spawnRoutine != null)

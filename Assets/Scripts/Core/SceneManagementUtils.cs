@@ -63,13 +63,22 @@ public static class SceneManagementUtils
     public static void RestartRun(FoodCatalogSO catalog) =>
         SceneFadeIn.FadeOutThenLoad(() => RestartRunNow(catalog));
 
-    /// <summary>Arranca una partida nueva de Modo Historia en el Día 1.</summary>
+    /// <summary>Arranca una partida nueva de Modo Historia en el Día 1 (reiniciando story_save.json).</summary>
     public static void StartNewStoryRun(FoodCatalogSO catalog = null) =>
         SceneFadeIn.FadeOutThenLoad(() =>
         {
+            StorySaveSystem.ResetForNewStory();
             GameSession.ConfigureStorySession(false);
             RestartRunNow(ResolveCatalog(catalog));
         });
+
+    /// <summary>Continúa la partida guardada de Modo Historia (abre EndScene si quedó en la tienda o GameScene en el último día).</summary>
+    public static void ContinueStoryRun(FoodCatalogSO catalog = null) =>
+        SceneFadeIn.FadeOutThenLoad(() => ContinueStoryRunNow(catalog));
+
+    /// <summary>Carga/rebobina la mañana del Día elegido (estilo Papers, Please) recortando días posteriores.</summary>
+    public static void LoadStoryDayCheckpoint(int dayNumber, FoodCatalogSO catalog = null) =>
+        SceneFadeIn.FadeOutThenLoad(() => LoadStoryDayCheckpointNow(dayNumber, catalog));
 
     /// <summary>Arranca una jornada del Modo Contrarreloj con el preset indicado.</summary>
     public static void StartTimeAttack(TimeAttackPresetSO preset) =>
@@ -130,6 +139,38 @@ public static class SceneManagementUtils
         DayStats.ResetDay();
         GameSession.ApplyModeUnlocks(resolved);
         RadioStation.Shutdown();
+
+        LoadNow("GameScene");
+    }
+
+    private static void ContinueStoryRunNow(FoodCatalogSO catalog)
+    {
+        FoodCatalogSO resolved = ResolveCatalog(catalog);
+        DestroyRunSingletonsImmediate();
+        RadioStation.Shutdown();
+
+        if (!StorySaveSystem.PrepareContinueSession(out string targetScene, resolved))
+        {
+            StorySaveSystem.ResetForNewStory();
+            GameSession.ConfigureStorySession(false);
+            RestartRunNow(resolved);
+            return;
+        }
+
+        LoadNow(targetScene);
+    }
+
+    private static void LoadStoryDayCheckpointNow(int dayNumber, FoodCatalogSO catalog)
+    {
+        FoodCatalogSO resolved = ResolveCatalog(catalog);
+        DestroyRunSingletonsImmediate();
+        RadioStation.Shutdown();
+
+        if (!StorySaveSystem.RewindAndHydrateDay(dayNumber, resolved))
+        {
+            RestartRunNow(resolved);
+            return;
+        }
 
         LoadNow("GameScene");
     }

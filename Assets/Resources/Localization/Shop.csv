@@ -109,6 +109,7 @@ defeat.deficit,Te faltaban ${0:N0} para llegar al mínimo,You were ${0:N0} short
 defeat.unreachable,El mínimo del próximo día ya no se puede alcanzar,The next day's minimum can no longer be reached
 defeat.main_menu,Menú principal,Main menu
 defeat.retry,Nueva partida,New run
+defeat.retry_day,Reintentar Día {0},Retry Day {0}
 defeat.closed,CLAUSURADO,CLOSED
 "# Pantalla de cierre vieja (EndScreen: canvas deshabilitado en EndScene y ShopTutorial, se entra directo a la tienda)"
 endscreen.day,DÍA,DAY
@@ -141,3 +142,10 @@ timeattack.end.stat.no_record_primary,--,--
 timeattack.end.stat.no_record,SIN MARCA EN ESTA DIFICULTAD,NO PERSONAL BEST YET
 timeattack.end.retry,REINTENTAR,RETRY
 timeattack.end.main_menu,MENÚ PRINCIPAL,MAIN MENU
+# Popup de Victoria de Modo Historia + Modo Infinito (StoryVictoryPopupUI, EndScene)
+victory.badge_header,RUTA 40 COMPLETADA,ROUTE 40 COMPLETED
+victory.title,HISTORIA COMPLETADA,STORY COMPLETED
+victory.saved_badge,PARTIDA GUARDADA  -  MODO INFINITO LISTO,PROGRESS SAVED  -  INFINITE MODE READY
+victory.body,"Conquistaste todas las paradas y cortes de la Ruta 40.\nPodés volver al menú o seguir jugando en Modo Infinito.","You conquered every stop and meat cut along Route 40.\nReturn to the menu anytime or keep grilling in Infinite Mode."
+victory.continue_infinite,MODO INFINITO,INFINITE MODE
+victory.main_menu,MENÚ PRINCIPAL,MAIN MENU

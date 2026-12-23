@@ -31,10 +31,16 @@ public static class GameSession
     public static string TimeAttackEndHourLabel { get; private set; } = string.Empty;
     public static bool LastTimeAttackWasNewRecord { get; private set; }
 
-    // ── Estado de Modo Historia (preparado para autoguardado y Modo Infinito) ─
+    // ── Estado de Modo Historia (autoguardado y Modo Infinito) ──────────────
 
     public static bool StoryCompleted { get; set; }
     public static bool PendingStoryVictoryPopup { get; set; }
+
+    /// <summary>
+    /// Evita sobrescribir el checkpoint de la mañana cuando GameScene se abrió cargando o rebobinando
+    /// un checkpoint ya existente (o recién confirmado desde la tienda).
+    /// </summary>
+    public static bool SuppressNextMorningAutoRecord { get; set; }
 
     public static StoryModeConfigSO StoryConfig
     {
@@ -53,6 +59,7 @@ public static class GameSession
         ResetTimeAttackDayFlags();
         StoryCompleted = false;
         PendingStoryVictoryPopup = false;
+        SuppressNextMorningAutoRecord = false;
     }
 
     public static void ConfigureStorySession(bool storyCompleted = false)
@@ -62,6 +69,14 @@ public static class GameSession
         ResetTimeAttackDayFlags();
         StoryCompleted = storyCompleted;
         PendingStoryVictoryPopup = false;
+        SuppressNextMorningAutoRecord = false;
+    }
+
+    public static bool ConsumePendingStoryVictoryPopup()
+    {
+        bool pending = PendingStoryVictoryPopup;
+        PendingStoryVictoryPopup = false;
+        return pending;
     }
 
     public static void ConfigureTimeAttackSession(TimeAttackPresetSO preset)

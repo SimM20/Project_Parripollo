@@ -37,6 +37,12 @@ public class CoalConsumptionTracker : MonoBehaviour
     public int UnlockedLocationIndex { get; private set; } = 0;
 
     /// <summary>
+    /// Cantidad de jornadas completadas jugando ya con el menú de la última parada desbloqueado.
+    /// Comprar la última parada requiere 1 jornada para habilitar sus cortes y una 2ª jornada jugándolos.
+    /// </summary>
+    public int FinalStopUnlockedNightsCompleted { get; private set; } = 0;
+
+    /// <summary>
     /// Promedio de unidades consumidas por día.
     /// </summary>
     public float AverageCoalPerDay =>
@@ -63,6 +69,13 @@ public class CoalConsumptionTracker : MonoBehaviour
 
         transform.SetParent(null);
         DontDestroyOnLoad(gameObject);
+
+        if (catalog == null)
+        {
+            GameModeCatalogSO modeCatalog = GameModeCatalogSO.Load();
+            if (modeCatalog != null)
+                catalog = modeCatalog.foodCatalog;
+        }
 
         // Este tracker nace una sola vez por run (después sobrevive como DDOL y las copias de
         // la escena se destruyen arriba): es el arranque de una run nueva, venga del menú, de
@@ -95,9 +108,13 @@ public class CoalConsumptionTracker : MonoBehaviour
     /// <summary>
     /// Se llama al finalizar una noche.
     /// </summary>
-    public void RegisterDayCompleted()
+    public void RegisterDayCompleted(bool countForStoryVictory = true)
     {
         int completedNight = CurrentNight;
+
+        LocationRouteSO route = catalog != null ? catalog.LocationRoute : null;
+        bool playedWithFinalMenuUnlocked =
+            route != null && route.Count > 0 && UnlockedLocationIndex >= route.Count - 1;
 
         DaysPlayed++;
 
@@ -110,11 +127,47 @@ public class CoalConsumptionTracker : MonoBehaviour
             Debug.Log("[Progresión] Se habilita lo de la parada " + (UnlockedLocationIndex + 1));
         }
 
+        if (countForStoryVictory && playedWithFinalMenuUnlocked)
+        {
+            FinalStopUnlockedNightsCompleted++;
+            Debug.Log("[Progresión] Noches jugadas con el menú final desbloqueado: " + FinalStopUnlockedNightsCompleted);
+        }
+
         Debug.Log(
             "[NightProgression] Terminó la noche " + completedNight +
             ". Noches completadas: " + DaysPlayed +
             " | Próxima noche: " + CurrentNight
         );
+    }
+
+    public void BindCatalogIfMissing(FoodCatalogSO fallbackCatalog)
+    {
+        if (catalog == null && fallbackCatalog != null)
+        {
+            catalog = fallbackCatalog;
+            RunStateReset.CaptureBaseline(catalog);
+            GameSession.ApplyModeUnlocks(catalog);
+        }
+    }
+
+    public void RestoreState(
+        FoodCatalogSO fallbackCatalog,
+        int daysPlayed,
+        int locationIndex,
+        int unlockedLocationIndex,
+        int finalStopUnlockedNights,
+        int totalCoalConsumed)
+    {
+        if (catalog == null && fallbackCatalog != null)
+            catalog = fallbackCatalog;
+
+        DaysPlayed = Mathf.Max(0, daysPlayed);
+        LocationIndex = Mathf.Max(0, locationIndex);
+        UnlockedLocationIndex = Mathf.Clamp(unlockedLocationIndex, 0, LocationIndex);
+        FinalStopUnlockedNightsCompleted = Mathf.Max(0, finalStopUnlockedNights);
+        TotalCoalConsumed = Mathf.Max(0, totalCoalConsumed);
+
+        GameSession.ApplyModeUnlocks(catalog);
     }
 
     /// <summary>Mueve la parada alcanzada. Solo lo llama <see cref="LocationProgression"/>.</summary>
@@ -133,6 +186,7 @@ public class CoalConsumptionTracker : MonoBehaviour
         DaysPlayed = 0;
         LocationIndex = 0;
         UnlockedLocationIndex = 0;
+        FinalStopUnlockedNightsCompleted = 0;
 
         LocationProgression.ApplyUnlocks(catalog);
 

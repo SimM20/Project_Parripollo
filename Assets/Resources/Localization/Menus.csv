@@ -62,3 +62,18 @@ timeattack.diff.medium.desc,+ Vacío y Costillita de cerdo,+ Flank steak and Por
 timeattack.diff.hard,DIFÍCIL,HARD
 timeattack.diff.hard.label,DIFÍCIL - 8 CORTES,HARD - 8 CUTS
 timeattack.diff.hard.desc,Carta completa en parrilla,Full grill menu enabled
+# Modo Historia y Selector de Dias (Papers, Please timeline) - sin signos de exclamacion/pregunta por ParripolloPixel SDF
+story.continue,CONTINUAR,CONTINUE
+story.load_day,CARGAR DÍA,LOAD DAY
+story.new_run,NUEVA HISTORIA,NEW STORY
+story.new_confirm,CONFIRMAR: BORRAR PARTIDA,CONFIRM: OVERWRITE SAVE
+story.save.state_active,PARTIDA GUARDADA,SAVED CAMPAIGN
+story.save.state_infinite,MODO INFINITO ACTIVO,INFINITE MODE ACTIVE
+story.save.detail_day,DÍA {0}  -  {1}  -  ${2:N0},DAY {0}  -  {1}  -  ${2:N0}
+story.save.detail_shop,DÍA {0} (TIENDA)  -  {1}  -  ${2:N0},DAY {0} (SHOP)  -  {1}  -  ${2:N0}
+story.timeline.title,CARGAR DÍA,LOAD DAY
+story.timeline.subtitle,Elegí una mañana para retomar. Los días posteriores se descartan.,Choose a morning to resume. Later days will be discarded.
+story.timeline.empty,Todavía no hay días guardados.,No saved days yet.
+story.timeline.row_title,DÍA {0}  -  {1},DAY {0}  -  {1}
+story.timeline.row_latest,DÍA {0}  -  {1}  (ÚLTIMO),DAY {0}  -  {1}  (LATEST)
+story.timeline.row_detail,PLATA: ${0:N0}  -  CARNE EN HELADERA: {1} CORTES,MONEY: ${0:N0}  -  MEAT IN COOLER: {1} CUTS

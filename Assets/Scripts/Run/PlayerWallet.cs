@@ -19,6 +19,7 @@ public class PlayerWallet : MonoBehaviour
         }
 
         Instance = this;
+        transform.SetParent(null);
         DontDestroyOnLoad(gameObject);
         
         if (GameSession.IsTimeAttack)
@@ -42,6 +43,12 @@ public class PlayerWallet : MonoBehaviour
     public void Add(float amount)
     {
         Money += amount;
+        OnMoneyChanged?.Invoke(Money);
+    }
+
+    public void SetMoneyDirectly(float amount)
+    {
+        Money = Mathf.Max(0f, amount);
         OnMoneyChanged?.Invoke(Money);
     }
     

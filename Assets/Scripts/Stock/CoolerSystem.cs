@@ -151,6 +151,24 @@ public class CoolerSystem : MonoBehaviour
         OnInventoryChanged?.Invoke();
     }
 
+    public void ReplaceAllStock(IEnumerable<KeyValuePair<ItemDataSO, int>> entries)
+    {
+        clearBackupOnNextInit = false;
+        stockBackup = null;
+        stockByItem.Clear();
+
+        if (entries != null)
+        {
+            foreach (KeyValuePair<ItemDataSO, int> kv in entries)
+            {
+                if (kv.Key != null && kv.Value > 0)
+                    stockByItem[kv.Key] = kv.Value;
+            }
+        }
+
+        OnInventoryChanged?.Invoke();
+    }
+
     public bool TryTake(ItemDataSO item, int amount = 1)
     {
         if (item == null)

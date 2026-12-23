@@ -32,8 +32,17 @@ public class ModeSelectPanelUI : MonoBehaviour
     [SerializeField] private TMP_Text storyTitleLabel;
     [SerializeField] private TMP_Text storySubtitleLabel;
     [SerializeField] private TMP_Text storyDescLabel;
+    [SerializeField] private GameObject storyBannerObject;
+    [SerializeField] private GameObject storySaveBoxObject;
+    [SerializeField] private TMP_Text storySaveStateLabel;
+    [SerializeField] private TMP_Text storySaveDetailLabel;
+    [SerializeField] private Button storyContinueButton;
+    [SerializeField] private TMP_Text storyContinueButtonLabel;
+    [SerializeField] private Button storyLoadDayButton;
+    [SerializeField] private TMP_Text storyLoadDayButtonLabel;
     [SerializeField] private Button storyPlayButton;
     [SerializeField] private TMP_Text storyPlayButtonLabel;
+    [SerializeField] private StoryTimelineModalUI timelineModal;
 
     [Header("Columna Modo Contrarreloj")]
     [SerializeField] private TMP_Text timeAttackTitleLabel;
@@ -49,13 +58,22 @@ public class ModeSelectPanelUI : MonoBehaviour
 
     public bool IsOpen => gameObject.activeSelf;
 
+    private bool confirmOverwriteArmed;
+    private float confirmOverwriteExpireAt;
+
     private void Awake()
     {
         if (windowRoot != null)
             UIPopIn.Ensure(windowRoot.transform);
 
+        if (storyContinueButton != null)
+            storyContinueButton.onClick.AddListener(ContinueStoryMode);
+
+        if (storyLoadDayButton != null)
+            storyLoadDayButton.onClick.AddListener(OpenStoryTimeline);
+
         if (storyPlayButton != null)
-            storyPlayButton.onClick.AddListener(StartStoryMode);
+            storyPlayButton.onClick.AddListener(OnNewStoryClicked);
 
         if (timeAttackOptions != null)
         {
@@ -82,23 +100,39 @@ public class ModeSelectPanelUI : MonoBehaviour
 
     private void OnDisable()
     {
+        confirmOverwriteArmed = false;
         Loc.OnTextsChanged -= Refresh;
     }
 
     private void Update()
     {
+        if (confirmOverwriteArmed && Time.unscaledTime >= confirmOverwriteExpireAt)
+        {
+            confirmOverwriteArmed = false;
+            RefreshStoryControls();
+        }
+
+        if (timelineModal != null && timelineModal.IsOpen)
+            return;
+
         if (InputManager.WasPressed(GameAction.Back) || InputManager.WasPressed(GameAction.Pause))
             Close();
     }
 
     public void Open()
     {
+        confirmOverwriteArmed = false;
         TimeAttackRecords.Reload();
+        StorySaveSystem.Reload();
         gameObject.SetActive(true);
         Refresh();
 
-        if (storyPlayButton != null && storyPlayButton.IsInteractable() && EventSystem.current != null)
-            EventSystem.current.SetSelectedGameObject(storyPlayButton.gameObject);
+        Button initialFocus = StorySaveSystem.HasSave && storyContinueButton != null && storyContinueButton.gameObject.activeInHierarchy
+            ? storyContinueButton
+            : storyPlayButton;
+
+        if (initialFocus != null && initialFocus.IsInteractable() && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(initialFocus.gameObject);
     }
 
     public void Close()
@@ -106,8 +140,41 @@ public class ModeSelectPanelUI : MonoBehaviour
         if (!IsOpen)
             return;
 
+        if (timelineModal != null && timelineModal.IsOpen)
+            timelineModal.Close();
+
+        confirmOverwriteArmed = false;
         gameObject.SetActive(false);
         OnClosed?.Invoke();
+    }
+
+    public void ContinueStoryMode()
+    {
+        confirmOverwriteArmed = false;
+        SceneManagementUtils.ContinueStoryRun();
+    }
+
+    public void OpenStoryTimeline()
+    {
+        confirmOverwriteArmed = false;
+        RefreshStoryControls();
+        if (timelineModal != null)
+            timelineModal.Open();
+    }
+
+    private void OnNewStoryClicked()
+    {
+        if (StorySaveSystem.HasSave && !confirmOverwriteArmed)
+        {
+            confirmOverwriteArmed = true;
+            confirmOverwriteExpireAt = Time.unscaledTime + 3.5f;
+            GamepadHaptics.Play(HapticEvent.ActionRefused);
+            RefreshStoryControls();
+            return;
+        }
+
+        confirmOverwriteArmed = false;
+        StartStoryMode();
     }
 
     public void StartStoryMode()
@@ -137,7 +204,7 @@ public class ModeSelectPanelUI : MonoBehaviour
         if (storyTitleLabel != null) storyTitleLabel.text = Loc.Get("mode.story.title");
         if (storySubtitleLabel != null) storySubtitleLabel.text = Loc.Get("mode.story.subtitle");
         if (storyDescLabel != null) storyDescLabel.text = Loc.Get("mode.story.desc");
-        if (storyPlayButtonLabel != null) storyPlayButtonLabel.text = Loc.Get("mode.story.play");
+        RefreshStoryControls();
 
         if (timeAttackTitleLabel != null) timeAttackTitleLabel.text = Loc.Get("mode.timeattack.title");
         if (timeAttackSubtitleLabel != null) timeAttackSubtitleLabel.text = Loc.Get("mode.timeattack.subtitle");
@@ -187,5 +254,67 @@ public class ModeSelectPanelUI : MonoBehaviour
 
         if (backButtonLabel != null)
             backButtonLabel.text = Loc.Get("options.back");
+    }
+
+    private void RefreshStoryControls()
+    {
+        bool hasSave = StorySaveSystem.HasSave;
+
+        if (storyBannerObject != null)
+            storyBannerObject.SetActive(!hasSave);
+
+        if (storyDescLabel != null)
+            storyDescLabel.gameObject.SetActive(!hasSave);
+
+        if (storySaveBoxObject != null)
+            storySaveBoxObject.SetActive(hasSave);
+
+        if (storyContinueButton != null)
+            storyContinueButton.gameObject.SetActive(hasSave);
+
+        if (storyLoadDayButton != null)
+        {
+            storyLoadDayButton.gameObject.SetActive(hasSave);
+            storyLoadDayButton.interactable = StorySaveSystem.CheckpointCount > 0;
+        }
+
+        if (hasSave)
+        {
+            StorySaveSystem.StoryDaySnapshot snap = StorySaveSystem.GetResumeSnapshot(out bool inShop);
+            if (storySaveStateLabel != null)
+            {
+                storySaveStateLabel.text = StorySaveSystem.IsStoryCompleted
+                    ? Loc.Get("story.save.state_infinite")
+                    : Loc.Get("story.save.state_active");
+            }
+
+            if (storySaveDetailLabel != null && snap != null)
+            {
+                string stopName = StorySaveSystem.ResolveStopDisplayName(snap.locationIndex);
+                if (string.IsNullOrEmpty(stopName))
+                    stopName = "RUTA 40";
+
+                storySaveDetailLabel.text = inShop
+                    ? Loc.Format("story.save.detail_shop", snap.dayNumber, stopName.ToUpperInvariant(), snap.money)
+                    : Loc.Format("story.save.detail_day", snap.dayNumber, stopName.ToUpperInvariant(), snap.money);
+            }
+
+            if (storyContinueButtonLabel != null)
+                storyContinueButtonLabel.text = Loc.Get("story.continue");
+
+            if (storyLoadDayButtonLabel != null)
+                storyLoadDayButtonLabel.text = Loc.Get("story.load_day");
+
+            if (storyPlayButtonLabel != null)
+            {
+                storyPlayButtonLabel.text = Loc.Get(
+                    confirmOverwriteArmed ? "story.new_confirm" : "story.new_run");
+            }
+        }
+        else
+        {
+            if (storyPlayButtonLabel != null)
+                storyPlayButtonLabel.text = Loc.Get("mode.story.play");
+        }
     }
 }

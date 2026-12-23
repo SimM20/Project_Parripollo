@@ -205,6 +205,14 @@ public class StrikeSystem : MonoBehaviour
         LastNightLimitAfterClosing = false;
     }
 
+    /// <summary>Restaura la racha de noches fallidas al cargar o rebobinar un día del Modo Historia.</summary>
+    public static void RestoreStreak(int consecutiveNights)
+    {
+        ConsecutiveStrikeNights = Mathf.Max(0, consecutiveNights);
+        LastNightEndedByStrikes = false;
+        LastNightLimitAfterClosing = false;
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStaticState()
     {

@@ -771,7 +771,7 @@ public class GameManager : MonoBehaviour
         {
             int nightBefore = tracker.CurrentNight;
 
-            tracker.RegisterDayCompleted();
+            tracker.RegisterDayCompleted(!endedEarlyByPlayer);
 
             Debug.Log(
                 "[GameManager] Día " + nightBefore +

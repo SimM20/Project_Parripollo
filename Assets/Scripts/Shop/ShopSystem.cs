@@ -51,8 +51,15 @@ public class ShopSystem : MonoBehaviour
     }
     private void Start()
     {
+        RunDefeatScreen defeatScreen = FindFirstObjectByType<RunDefeatScreen>(FindObjectsInactive.Include);
+
         // Todas las compras (y sus rechazos) pasan por este evento: la vibración se engancha una sola vez.
-        OnPurchaseResult += (ok, _) => GamepadHaptics.Play(ok ? HapticEvent.PurchaseDone : HapticEvent.ActionRefused);
+        OnPurchaseResult += (ok, _) =>
+        {
+            GamepadHaptics.Play(ok ? HapticEvent.PurchaseDone : HapticEvent.ActionRefused);
+            if (ok && GameSession.IsStory && (defeatScreen == null || defeatScreen.Reason == RunDefeatReason.None))
+                StorySaveSystem.SavePendingShopState(catalog);
+        };
 
         // Primera llamada gana: guarda la combustión original de los carbones antes de que
         // cualquier mejora la pise. Lo consume el reinicio de run desde la pantalla de derrota.
@@ -60,6 +67,12 @@ public class ShopSystem : MonoBehaviour
 
         // Desbloqueos al día con la parada alcanzada antes de listar nada.
         LocationProgression.ApplyUnlocks(catalog);
+
+        // Autoguardado de tienda y evaluación de victoria del Modo Historia (2 noches tras comprar la última parada).
+        if (GameSession.IsStory && (defeatScreen == null || defeatScreen.Reason == RunDefeatReason.None))
+        {
+            StorySaveSystem.EvaluateVictoryAndSaveShopOnEntry(catalog);
+        }
 
         int currentNight =
             CoalConsumptionTracker.Instance != null

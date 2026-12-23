@@ -42,11 +42,17 @@ public class RunDefeatScreen : MonoBehaviour
     [Header("Buttons")]
     [SerializeField] private Button mainMenuButton;
     [SerializeField] private Button retryButton;
+    [SerializeField] private TMP_Text retryButtonLabel;
+    [SerializeField] private Button rewindButton;
+    [SerializeField] private TMP_Text rewindButtonLabel;
+    [SerializeField] private StoryTimelineModalUI timelineModal;
 
     // Textos: claves defeat.* de las tablas de Loc.
 
     /// <summary>Motivo resuelto en Awake. <c>None</c> = la run sigue y esta pantalla no se mostró.</summary>
     public RunDefeatReason Reason { get; private set; }
+
+    private RunEconomyStatus lastStatus;
 
     private void Awake()
     {
@@ -65,6 +71,7 @@ public class RunDefeatScreen : MonoBehaviour
 
         if (mainMenuButton != null) mainMenuButton.onClick.AddListener(GoToMainMenu);
         if (retryButton != null) retryButton.onClick.AddListener(RestartRun);
+        if (rewindButton != null) rewindButton.onClick.AddListener(OpenTimeline);
 
         // Red de seguridad: si ninguna tienda llegó a abrirse todavía, este es el último
         // momento en que las mejoras siguen en su valor original.
@@ -97,11 +104,28 @@ public class RunDefeatScreen : MonoBehaviour
         Show(status);
     }
 
+    private void OnEnable()
+    {
+        Loc.OnTextsChanged += HandleTextsChanged;
+    }
+
+    private void OnDisable()
+    {
+        Loc.OnTextsChanged -= HandleTextsChanged;
+    }
+
+    private void HandleTextsChanged()
+    {
+        if (root != null && root.activeInHierarchy && Reason != RunDefeatReason.None)
+            Paint(lastStatus);
+    }
+
     private void OnDestroy()
     {
         if (shop != null) shop.OnPurchaseResult -= HandlePurchaseResult;
         if (mainMenuButton != null) mainMenuButton.onClick.RemoveListener(GoToMainMenu);
         if (retryButton != null) retryButton.onClick.RemoveListener(RestartRun);
+        if (rewindButton != null) rewindButton.onClick.RemoveListener(OpenTimeline);
     }
 
     private RunDefeatReason ResolveReason(out RunEconomyStatus status)
@@ -131,6 +155,11 @@ public class RunDefeatScreen : MonoBehaviour
 
     private void Show(RunEconomyStatus status)
     {
+        lastStatus = status;
+
+        if (GameSession.IsStory)
+            StorySaveSystem.ClearPendingShopOnDefeat();
+
         if (shopCanvas != null) shopCanvas.SetActive(false);
         if (strikePopupCanvas != null) strikePopupCanvas.SetActive(false);
 
@@ -183,12 +212,56 @@ public class RunDefeatScreen : MonoBehaviour
                     : Loc.Format("defeat.deficit", Mathf.Max(0f, status.totalCost - status.money));
             }
         }
+
+        bool hasCheckpoints = GameSession.IsStory && StorySaveSystem.CheckpointCount > 0;
+        int retryDay = ResolveRetryDay(daysPlayed);
+
+        if (retryButtonLabel != null)
+        {
+            retryButtonLabel.text = hasCheckpoints
+                ? Loc.Format("defeat.retry_day", retryDay)
+                : Loc.Get("defeat.retry");
+        }
+
+        if (rewindButton != null)
+        {
+            rewindButton.gameObject.SetActive(hasCheckpoints);
+            rewindButton.interactable = hasCheckpoints;
+        }
+
+        if (rewindButtonLabel != null)
+            rewindButtonLabel.text = Loc.Get("story.load_day");
+    }
+
+    private static int ResolveRetryDay(int fallbackDaysPlayed)
+    {
+        StorySaveSystem.StoryDaySnapshot latest = StorySaveSystem.GetLatestCheckpoint();
+        if (latest != null)
+            return Mathf.Max(1, latest.dayNumber);
+
+        return Mathf.Max(1, fallbackDaysPlayed);
     }
 
     public void GoToMainMenu() => SceneManagementUtils.ReturnToMainMenu();
 
     public void RestartRun()
-        => SceneManagementUtils.RestartRun(shop != null ? shop.Catalog : null);
+    {
+        FoodCatalogSO catalog = shop != null ? shop.Catalog : null;
+        if (GameSession.IsStory && StorySaveSystem.CheckpointCount > 0)
+        {
+            int daysPlayed = CoalConsumptionTracker.Instance != null ? CoalConsumptionTracker.Instance.DaysPlayed : 1;
+            SceneManagementUtils.LoadStoryDayCheckpoint(ResolveRetryDay(daysPlayed), catalog);
+            return;
+        }
+
+        SceneManagementUtils.RestartRun(catalog);
+    }
+
+    public void OpenTimeline()
+    {
+        if (timelineModal != null)
+            timelineModal.Open(shop != null ? shop.Catalog : null);
+    }
 
     // ---- QA: forzar cada pantalla desde el inspector en Play Mode ----
 
