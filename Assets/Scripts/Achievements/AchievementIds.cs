@@ -2,6 +2,7 @@
 /// Nombres de API de los logros y stats. Tienen que coincidir letra por letra con los que se
 /// cargan en el panel de Steamworks (Stats &amp; Achievements). Nombre visible y descripción en
 /// español e inglés: Resources/Localization/Achievements.csv. Lista completa en STEAMWORKS.md.
+/// Cada logro se gana en un solo modo: ver <see cref="Story"/> y <see cref="TimeAttack"/>.
 /// ⚠️ Un nombre de API publicado no se cambia más: Steam lo usa para saber quién tiene qué.
 /// </summary>
 public static class AchievementIds
@@ -43,11 +44,11 @@ public static class AchievementIds
     /// <summary>Entregarle al cliente especial (el enano bostero), que viene a lo sumo una vez por día.</summary>
     public const string SpecialCustomer = "ACH_SPECIAL_CUSTOMER";
 
-    /// <summary>Todos, en el orden en que conviene cargarlos en Steamworks.</summary>
-    public static readonly string[] All =
+    /// <summary>Solo Modo Historia (incluye el tutorial).</summary>
+    public static readonly string[] Story =
     {
         FirstFire, FirstBurn,
-        FirstDelivery, PerfectStreak5, PerfectStreak15, FullMenu, Deliveries100, Deliveries1000,
+        FirstDelivery, FullMenu, Deliveries100, Deliveries1000,
         GreatTip, Tips5000,
         FirstNight, CleanNight, Week,
         FirstStop, RouteEnd,
@@ -55,9 +56,22 @@ public static class AchievementIds
         StrikeLimit, Comeback,
         SpecialCustomer,
     };
+
+    /// <summary>Solo Contrarreloj.</summary>
+    public static readonly string[] TimeAttack =
+    {
+        PerfectStreak5, PerfectStreak15,
+    };
+
+    /// <summary>True si el logro se puede ganar en ese modo.</summary>
+    public static bool BelongsTo(string achievementId, GameModeType mode) =>
+        System.Array.IndexOf(mode == GameModeType.TimeAttack ? TimeAttack : Story, achievementId) >= 0;
 }
 
-/// <summary>Stats de Steam (todas INT). Igual que los logros: el nombre de API no se cambia.</summary>
+/// <summary>
+/// Stats de Steam (todas INT). Igual que los logros: el nombre de API no se cambia. Cuentan solo en
+/// Modo Historia, salvo <see cref="BestStreak"/>, que es de Contrarreloj.
+/// </summary>
 public static class StatIds
 {
     /// <summary>Entregas cobradas en total (todas las runs). Progreso de los logros de entregas.</summary>
@@ -72,7 +86,7 @@ public static class StatIds
     /// <summary>Cortes que se quemaron en la parrilla.</summary>
     public const string CutsBurned = "STAT_CUTS_BURNED";
 
-    /// <summary>Mejor racha de entregas perfectas. Solo sube.</summary>
+    /// <summary>Mejor racha de entregas perfectas en Contrarreloj. Solo sube.</summary>
     public const string BestStreak = "STAT_BEST_STREAK";
 
     public static readonly string[] All = { Deliveries, TipsTotal, NightsCompleted, CutsBurned, BestStreak };

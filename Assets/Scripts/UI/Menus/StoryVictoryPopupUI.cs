@@ -29,6 +29,9 @@ public class StoryVictoryPopupUI : MonoBehaviour
     [SerializeField] private Button mainMenuButton;
     [SerializeField] private TMP_Text mainMenuButtonLabel;
 
+    // Derrota por plata que espera a que se cierre este cartel (ver RunDefeatScreen.IsWaitingForVictory).
+    private RunDefeatScreen pendingDefeat;
+
     public bool IsOpen => root != null && root.activeInHierarchy;
 
     private void Awake()
@@ -64,7 +67,13 @@ public class StoryVictoryPopupUI : MonoBehaviour
         bool defeated = defeat != null && defeat.Reason != RunDefeatReason.None;
         if (defeated)
         {
-            root.SetActive(false);
+            if (defeat.IsWaitingForVictory && GameSession.ConsumePendingStoryVictoryPopup())
+            {
+                pendingDefeat = defeat;
+                Open();
+            }
+            else
+                root.SetActive(false);
             return;
         }
 
@@ -116,6 +125,8 @@ public class StoryVictoryPopupUI : MonoBehaviour
     public void ContinueInfiniteMode()
     {
         root.SetActive(false);
+        if (pendingDefeat != null)
+            pendingDefeat.ShowAfterVictory();
     }
 
     public void GoToMainMenu()
@@ -130,7 +141,7 @@ public class StoryVictoryPopupUI : MonoBehaviour
         if (titleLabel != null) titleLabel.text = Loc.Get("victory.title");
         if (savedBadgeLabel != null) savedBadgeLabel.text = Loc.Get("victory.saved_badge");
         if (bodyLabel != null) bodyLabel.text = Loc.Get("victory.body");
-        if (infiniteModeButtonLabel != null) infiniteModeButtonLabel.text = Loc.Get("victory.continue_infinite");
+        if (infiniteModeButtonLabel != null) infiniteModeButtonLabel.text = Loc.Get(pendingDefeat != null ? "story.continue" : "victory.continue_infinite");
         if (mainMenuButtonLabel != null) mainMenuButtonLabel.text = Loc.Get("victory.main_menu");
     }
 

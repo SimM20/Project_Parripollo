@@ -9,6 +9,9 @@ using UnityEngine;
 /// Reglas de los logros. Escucha eventos que el juego ya publica y decide qué se desbloquea;
 /// ningún sistema de la partida sabe que existen los logros.
 ///
+/// Cada modo da los suyos (<see cref="AchievementIds.Story"/> / <see cref="AchievementIds.TimeAttack"/>):
+/// las reglas se separan por modo y <see cref="Unlock"/> rechaza los del otro.
+///
 /// Fuentes:
 /// - <see cref="GameManager.DeliveryCompleted"/>: entregas, racha, propinas, cortes.
 /// - <see cref="GameManager.NightFinished"/>: jornadas y strikes.
@@ -108,6 +111,12 @@ public static class AchievementService
     {
         if (string.IsNullOrEmpty(achievementId) || unlockedThisSession.Contains(achievementId))
             return;
+
+        if (!AchievementIds.BelongsTo(achievementId, GameSession.ActiveMode))
+        {
+            Debug.LogWarning("[Logros] " + achievementId + " no se gana en el modo " + GameSession.ActiveMode + ".");
+            return;
+        }
 
         IAchievementBackend backend = Backend;
         unlockedThisSession.Add(achievementId);
@@ -211,6 +220,22 @@ public static class AchievementService
 
     private static void HandleDelivery(GameManager.DeliveryReport report)
     {
+        if (GameSession.IsTimeAttack)
+            HandleTimeAttackDelivery(report);
+        else
+            HandleStoryDelivery(report);
+    }
+
+    private static void HandleTimeAttackDelivery(GameManager.DeliveryReport report)
+    {
+        // Racha de entregas perfectas dentro de la misma partida.
+        RaiseStat(StatIds.BestStreak, report.PerfectStreak);
+        if (report.PerfectStreak >= AchievementThresholds.PerfectStreakShort) Unlock(AchievementIds.PerfectStreak5);
+        if (report.PerfectStreak >= AchievementThresholds.PerfectStreakLong) Unlock(AchievementIds.PerfectStreak15);
+    }
+
+    private static void HandleStoryDelivery(GameManager.DeliveryReport report)
+    {
         Unlock(AchievementIds.FirstDelivery);
 
         if (report.SpecialCustomer) Unlock(AchievementIds.SpecialCustomer);
@@ -218,11 +243,6 @@ public static class AchievementService
         int deliveries = AddStat(StatIds.Deliveries, 1);
         UnlockAtThreshold(AchievementIds.Deliveries100, deliveries, AchievementThresholds.DeliveriesFew);
         UnlockAtThreshold(AchievementIds.Deliveries1000, deliveries, AchievementThresholds.DeliveriesMany);
-
-        // Racha de entregas perfectas (la misma que paga el bonus de propina).
-        RaiseStat(StatIds.BestStreak, report.PerfectStreak);
-        if (report.PerfectStreak >= AchievementThresholds.PerfectStreakShort) Unlock(AchievementIds.PerfectStreak5);
-        if (report.PerfectStreak >= AchievementThresholds.PerfectStreakLong) Unlock(AchievementIds.PerfectStreak15);
 
         // Propinas: la plata es float, el stat es en pesos enteros.
         if (report.TipTier == TipTier.Great) Unlock(AchievementIds.GreatTip);
@@ -239,8 +259,14 @@ public static class AchievementService
 
     private static void HandleNightFinished(GameManager.NightReport night)
     {
-        bool abortedOrFailedTimeAttack = night.EndedEarlyByPlayer || (GameSession.IsTimeAttack && night.EndedByStrikes);
-        if (!abortedOrFailedTimeAttack)
+        // Contrarreloj no tiene logros de fin de jornada todavía: solo manda su racha.
+        if (GameSession.IsTimeAttack)
+        {
+            Flush();
+            return;
+        }
+
+        if (!night.EndedEarlyByPlayer)
         {
             Unlock(AchievementIds.FirstNight);
             AddStat(StatIds.NightsCompleted, 1);
@@ -266,6 +292,10 @@ public static class AchievementService
 
     private static void HandleSignal(TutorialSignal signal, TutorialSignalArgs args)
     {
+        // Carbón, quemados y tienda: todos son logros de Historia.
+        if (GameSession.IsTimeAttack)
+            return;
+
         switch (signal)
         {
             case TutorialSignal.CoalPlacedOnGrill:

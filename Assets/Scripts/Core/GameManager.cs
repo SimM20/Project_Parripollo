@@ -755,7 +755,7 @@ public class GameManager : MonoBehaviour
 
         // Racha de la run: leer (sin consumir) el flag que dejó CustomerSystem.TryEndNight.
         // El flag lo sigue consumiendo StrikeEndPopup ya en EndScene.
-        // Cerrar a mano desde la pausa o caer por strikes NO habilita la parada nueva ni cuenta para la victoria.
+        // Cerrar a mano desde la pausa o caer por strikes no cuenta para la victoria (la parada nueva se habilita igual).
         bool endedByStrikes = StrikeSystem.LastNightEndedByStrikes;
         bool failedNight = endedEarlyByPlayer || endedByStrikes;
 

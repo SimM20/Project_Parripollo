@@ -3203,9 +3203,10 @@ GameScene
                              CustomerSystem.OnNightEnded
    └─► GameManager.EndNight()
          ├─ DayClock.StopDay()
-         ├─ [solo Historia] CoalConsumptionTracker.RegisterDayCompleted(countForStoryVictory: !endedEarlyByPlayer)
+         ├─ [solo Historia] CoalConsumptionTracker.RegisterDayCompleted(countForVictory: !failedNight)
          │     actualiza DaysPlayed++, evalúa si la noche se jugó con el menú de la última parada desbloqueado
          │     (FinalStopUnlockedNightsCompleted++) y recién después sube UnlockedLocationIndex = LocationIndex
+         │     (siempre, también si la noche falló; fallar solo evita que cuente para la victoria)
          └─ LoadSceneByName("EndScene")
 
    El botón "terminar el día" del menú de pausa llama a GameManager.EndNightFromPlayerMenu() (en Contrarreloj invalida récord; en Historia no suma noche final para victoria).

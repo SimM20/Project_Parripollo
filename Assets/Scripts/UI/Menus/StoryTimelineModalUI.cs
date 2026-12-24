@@ -41,6 +41,12 @@ public class StoryTimelineModalUI : MonoBehaviour
     private GameObject lastScrolledSelection;
 
     private const float ScrollLookaheadPixels = 140f;
+    private const float ConfirmSeconds = 3.5f;
+
+    // Cargar un día pide dos toques: el primero arma la fila y el segundo, antes de que venza, carga.
+    private int armedDay;
+    private float armedUntil;
+    private Action restoreArmedRow;
 
     private void Awake()
     {
@@ -88,6 +94,9 @@ public class StoryTimelineModalUI : MonoBehaviour
             return;
         }
 
+        if (armedDay != 0 && Time.unscaledTime >= armedUntil)
+            DisarmDay();
+
         UpdateAutoScrollForSelection();
     }
 
@@ -109,6 +118,8 @@ public class StoryTimelineModalUI : MonoBehaviour
     {
         if (!IsOpen)
             return;
+
+        DisarmDay();
 
         if (root != null)
             root.SetActive(false);
@@ -188,7 +199,7 @@ public class StoryTimelineModalUI : MonoBehaviour
             if (rowBtn != null)
             {
                 int capturedDay = snap.dayNumber;
-                rowBtn.onClick.AddListener(() => SelectDay(capturedDay));
+                rowBtn.onClick.AddListener(() => SelectDay(capturedDay, rowTitle, rowDetail));
                 spawnedButtons.Add(rowBtn);
                 if (firstRowButton == null)
                     firstRowButton = rowBtn;
@@ -285,13 +296,56 @@ public class StoryTimelineModalUI : MonoBehaviour
             InputManager.FocusUI(current);
     }
 
-    private void SelectDay(int dayNumber)
+    private void SelectDay(int dayNumber, TMP_Text rowTitle, TMP_Text rowDetail)
     {
+        if (armedDay != dayNumber)
+        {
+            ArmDay(dayNumber, rowTitle, rowDetail);
+            return;
+        }
+
+        DisarmDay();
         SceneManagementUtils.LoadStoryDayCheckpoint(dayNumber, activeCatalog);
+    }
+
+    private void ArmDay(int dayNumber, TMP_Text rowTitle, TMP_Text rowDetail)
+    {
+        DisarmDay();
+
+        string title = rowTitle != null ? rowTitle.text : null;
+        string detail = rowDetail != null ? rowDetail.text : null;
+        restoreArmedRow = () =>
+        {
+            if (rowTitle != null) rowTitle.text = title;
+            if (rowDetail != null) rowDetail.text = detail;
+        };
+
+        armedDay = dayNumber;
+        armedUntil = Time.unscaledTime + ConfirmSeconds;
+
+        if (rowTitle != null)
+            rowTitle.text = Loc.Format("story.timeline.confirm", dayNumber);
+
+        // La tienda pendiente es progreso posterior a la última mañana: también se pierde.
+        StorySaveSystem.StoryDaySnapshot latest = StorySaveSystem.GetLatestCheckpoint();
+        bool losesProgress = StorySaveSystem.HasPendingShop || (latest != null && dayNumber < latest.dayNumber);
+        if (rowDetail != null && losesProgress)
+            rowDetail.text = Loc.Get("story.timeline.confirm_detail");
+
+        GamepadHaptics.Play(HapticEvent.ActionRefused);
+    }
+
+    private void DisarmDay()
+    {
+        armedDay = 0;
+        restoreArmedRow?.Invoke();
+        restoreArmedRow = null;
     }
 
     private void ClearRows()
     {
+        armedDay = 0;
+        restoreArmedRow = null;
         spawnedButtons.Clear();
         lastScrolledSelection = null;
         for (int i = 0; i < spawnedRows.Count; i++)

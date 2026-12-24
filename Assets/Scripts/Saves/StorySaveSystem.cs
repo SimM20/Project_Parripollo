@@ -286,6 +286,7 @@ public static class StorySaveSystem
         }
 
         StoryDaySnapshot workingCopy = target.Clone();
+        bool isLatestDay = target == GetLatestCheckpoint();
 
         for (int i = data.dayCheckpoints.Count - 1; i >= 0; i--)
         {
@@ -295,9 +296,11 @@ public static class StorySaveSystem
 
         // Si se rebobina a un día anterior a haber completado la campaña, se restablece storyCompleted
         // para no rotular Río Gallegos como Modo Infinito ni anular el futuro popup de victoria.
+        // Repetir la última mañana no la quita: es lo único que puede hacer quien ganó sin plata para seguir.
         StoryModeConfigSO storyCfg = GameSession.StoryConfig;
         int requiredFinalNights = storyCfg != null ? Mathf.Max(1, storyCfg.requiredNightsWithFinalMenu) : 1;
-        data.storyCompleted = workingCopy.finalStopUnlockedNights >= requiredFinalNights;
+        data.storyCompleted = (data.storyCompleted && isLatestDay) ||
+                              workingCopy.finalStopUnlockedNights >= requiredFinalNights;
 
         data.hasPendingShop = false;
         GameSaveFile.Save();
@@ -348,6 +351,36 @@ public static class StorySaveSystem
         if (!GameSession.IsStory)
             return;
 
+        TryCompleteStory();
+
+        // Solo autoguardar tienda pendiente si hay una partida activa (evita crear saves vacíos al abrir EndScene suelta en Editor)
+        if (!ShouldSuppressWrite() &&
+            (CoalConsumptionTracker.Instance != null || PlayerWallet.Instance != null || HasSave))
+            SavePendingShopState(fallbackCatalog);
+    }
+
+    /// <summary>
+    /// Victoria con la run perdida por plata: la noche cumplió la condición pero no alcanza para el
+    /// mínimo del día siguiente. Guarda la victoria sin dejar tienda pendiente (Continuar repite la
+    /// última mañana, ya en Modo Infinito). Devuelve true si la campaña se ganó recién.
+    /// </summary>
+    public static bool RegisterVictoryOnDefeat()
+    {
+        if (!GameSession.IsStory || !TryCompleteStory())
+            return false;
+
+        if (!ShouldSuppressWrite())
+        {
+            Store.hasPendingShop = false;
+            GameSaveFile.Save();
+        }
+
+        return true;
+    }
+
+    /// <summary>Marca la campaña como ganada si se cumplió la condición. No escribe a disco. True solo la primera vez.</summary>
+    private static bool TryCompleteStory()
+    {
         bool suppressWrite = ShouldSuppressWrite();
         StorySaveData data = Store;
 
@@ -358,22 +391,20 @@ public static class StorySaveSystem
         StoryModeConfigSO storyCfg = GameSession.StoryConfig;
         int requiredFinalNights = storyCfg != null ? Mathf.Max(1, storyCfg.requiredNightsWithFinalMenu) : 1;
 
-        if (!GameSession.StoryCompleted &&
-            tracker != null &&
-            tracker.FinalStopUnlockedNightsCompleted >= requiredFinalNights)
+        if (GameSession.StoryCompleted ||
+            tracker == null ||
+            tracker.FinalStopUnlockedNightsCompleted < requiredFinalNights)
+            return false;
+
+        GameSession.StoryCompleted = true;
+        GameSession.PendingStoryVictoryPopup = true;
+        if (!suppressWrite)
         {
-            GameSession.StoryCompleted = true;
-            GameSession.PendingStoryVictoryPopup = true;
-            if (!suppressWrite)
-            {
-                data.storyCompleted = true;
-                Debug.Log("[StoryMode] Historia completada. Modo Infinito desbloqueado y guardado en save.dat.");
-            }
+            data.storyCompleted = true;
+            Debug.Log("[StoryMode] Historia completada. Modo Infinito desbloqueado.");
         }
 
-        // Solo autoguardar tienda pendiente si hay una partida activa (evita crear saves vacíos al abrir EndScene suelta en Editor)
-        if (!suppressWrite && (tracker != null || PlayerWallet.Instance != null || HasSave))
-            SavePendingShopState(fallbackCatalog);
+        return true;
     }
 
     public static string ResolveStopDisplayName(int locationIndex, FoodCatalogSO fallbackCatalog = null)

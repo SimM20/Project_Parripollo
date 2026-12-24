@@ -52,6 +52,12 @@ public class RunDefeatScreen : MonoBehaviour
     /// <summary>Motivo resuelto en Awake. <c>None</c> = la run sigue y esta pantalla no se mostró.</summary>
     public RunDefeatReason Reason { get; private set; }
 
+    /// <summary>
+    /// La campaña se ganó en esta misma noche: primero va el cartel de victoria y la derrota espera
+    /// a que se cierre (<see cref="ShowAfterVictory"/>).
+    /// </summary>
+    public bool IsWaitingForVictory { get; private set; }
+
     private RunEconomyStatus lastStatus;
 
     private void Awake()
@@ -90,7 +96,34 @@ public class RunDefeatScreen : MonoBehaviour
             return;
         }
 
+        // Ganar vale aunque no alcance para el día siguiente: se guarda y se festeja antes que la derrota.
+        if (Reason == RunDefeatReason.InsufficientResources &&
+            StorySaveSystem.RegisterVictoryOnDefeat() &&
+            FindFirstObjectByType<StoryVictoryPopupUI>(FindObjectsInactive.Include) != null)
+        {
+            IsWaitingForVictory = true;
+            lastStatus = status;
+            root.SetActive(false);
+            HideShop();
+            return;
+        }
+
         Show(status);
+    }
+
+    /// <summary>Lo llama <see cref="StoryVictoryPopupUI"/> al cerrarse, si la derrota estaba esperando.</summary>
+    public void ShowAfterVictory()
+    {
+        if (!IsWaitingForVictory) return;
+
+        IsWaitingForVictory = false;
+        Show(lastStatus);
+    }
+
+    private void HideShop()
+    {
+        if (shopCanvas != null) shopCanvas.SetActive(false);
+        if (strikePopupCanvas != null) strikePopupCanvas.SetActive(false);
     }
 
     private void HandlePurchaseResult(bool success, string _)
@@ -160,8 +193,7 @@ public class RunDefeatScreen : MonoBehaviour
         if (GameSession.IsStory)
             StorySaveSystem.ClearPendingShopOnDefeat();
 
-        if (shopCanvas != null) shopCanvas.SetActive(false);
-        if (strikePopupCanvas != null) strikePopupCanvas.SetActive(false);
+        HideShop();
 
         root.SetActive(true);
 

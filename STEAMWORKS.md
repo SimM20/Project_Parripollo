@@ -141,15 +141,19 @@ Nombres de API y umbrales: `AchievementIds.cs`. Textos en español e inglés:
 `Assets/Resources/Localization/Achievements.csv` (claves `achievement.<API>.name` / `.desc`). Esos
 textos los muestra Steam, no el juego: hay que cargarlos en el panel. El CSV es la fuente para copiarlos.
 
-### Lista propuesta (20 logros)
+### Lista (20 logros)
+
+Cada logro se gana en **un solo modo**. Las listas son `AchievementIds.Story` y `AchievementIds.TimeAttack`;
+`AchievementService` separa las reglas por modo y `Unlock` rechaza los del otro. Los stats también: todos
+cuentan solo en Historia, salvo `STAT_BEST_STREAK`, que es de Contrarreloj.
+
+**Modo Historia (18)**
 
 | API | Nombre (es / en) | Cómo se gana | Stat | ¿Oculto? |
 |---|---|---|---|---|
 | `ACH_FIRST_FIRE` | Prendé el fuego / Light It Up | Primer carbón en la parrilla | | No |
 | `ACH_FIRST_BURN` | Carbonizado / Charred | Quemar un corte | `STAT_CUTS_BURNED` | No |
 | `ACH_FIRST_DELIVERY` | Primer cliente / First Customer | Primera entrega cobrada | | No |
-| `ACH_PERFECT_STREAK_5` | En su punto / Cooked Just Right | 5 entregas perfectas seguidas | `STAT_BEST_STREAK` | No |
-| `ACH_PERFECT_STREAK_15` | Maestro parrillero / Grill Master | 15 entregas perfectas seguidas | `STAT_BEST_STREAK` | No |
 | `ACH_FULL_MENU` | Carta completa / Full Menu | Entregar todos los cortes de la ruta en una partida | | No |
 | `ACH_DELIVERIES_100` | Cien platos / A Hundred Plates | 100 entregas en total | `STAT_DELIVERIES` (0–100) | No |
 | `ACH_DELIVERIES_1000` | Leyenda de la ruta / Legend of the Road | 1000 entregas en total | `STAT_DELIVERIES` (0–1000) | No |
@@ -165,6 +169,29 @@ textos los muestra Steam, no el juego: hay que cargarlos en el panel. El CSV es 
 | `ACH_STRIKE_LIMIT` | Te clavaron el cartel / Shut Down | Una jornada cerrada por el límite de strikes | | Sí |
 | `ACH_COMEBACK` | Remontada / Comeback | Estar a una noche de perder por strikes y cerrar bien | | Sí |
 | `ACH_SPECIAL_CUSTOMER` | La mitad más uno / A Very Special Guest | Entregarle (y cobrarle) al cliente especial, el enano bostero | | Sí |
+
+**Contrarreloj (2)**
+
+| API | Nombre (es / en) | Cómo se gana | Stat | ¿Oculto? |
+|---|---|---|---|---|
+| `ACH_PERFECT_STREAK_5` | En su punto / Cooked Just Right | 5 entregas perfectas seguidas en una partida | `STAT_BEST_STREAK` | No |
+| `ACH_PERFECT_STREAK_15` | Maestro parrillero / Grill Master | 15 entregas perfectas seguidas en una partida | `STAT_BEST_STREAK` | No |
+
+**Contrarreloj: propuestos, todavía sin implementar (8)**
+
+Llegan como máximo 15 clientes en Fácil, 20 en Medio y 26 en Difícil. "Terminar" es llegar al cierre sin
+3 strikes y sin cortar desde la pausa.
+
+| API | Nombre (es / en) | Cómo se gana | Qué falta en el código | ¿Oculto? |
+|---|---|---|---|---|
+| `ACH_TA_FIRST` | Contra el reloj / Against the Clock | Terminar una partida | Nada | No |
+| `ACH_TA_ALL` | Las tres parrillas / Three Grills | Terminar en Fácil, Medio y Difícil | Nada (`TimeAttackRecords`) | No |
+| `ACH_TA_RECORD` | Contra vos mismo / Beat Yourself | Superar un récord propio | Distinguir el primer récord de uno superado | No |
+| `ACH_TA_SERVED_20` | Despacho exprés / Express Service | Atender 20 clientes en Difícil | Nada | No |
+| `ACH_TA_EVERYONE` | No se fue nadie / Nobody Left Hungry | Terminar en Medio o Difícil sin perder a ningún cliente | Nada | No |
+| `ACH_TA_INCOME_4000` | Caja llena / Full Register | Cobrar $4000 en una partida (calibrar jugando) | Nada | No |
+| `ACH_TA_LAST_CALL` | La última y nos vamos / Last Call | Entregar un pedido después de las 21:00 | Leer `DayClock.HasClosed` al entregar | No |
+| `ACH_TA_EDGE` | En la cuerda floja / On the Edge | Terminar en Difícil con 2 strikes | Nada | Sí |
 
 Stats (todos **INT**, *Set By: Client*): `STAT_DELIVERIES`, `STAT_TIPS_TOTAL`, `STAT_NIGHTS_COMPLETED`,
 `STAT_CUTS_BURNED`, `STAT_BEST_STREAK`.

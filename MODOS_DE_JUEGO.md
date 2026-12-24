@@ -86,7 +86,7 @@ flowchart TD
 - `Assets/Scripts/Stock/CoolerSystem.cs`, `ToppingStock.cs`, `UI/Panels/StockPanel/StockPanelSlot.cs`: Stock infinito en Contrarreloj para los cortes del preset + carbón, salsas inagotables, ocultamiento de `countLabel` en las celdas y métodos `ReplaceAllStock` / `ReplaceAllSauces` para restaurar saves de Historia.
 - `Assets/Scripts/Core/DayClock.cs`, `DayStats.cs`, `UI/HUD/HudManager.cs`, `Run/PlayerWallet.cs`: Duración por preset, contadores `ServedToday`, `PerfectDeliveriesToday` y `TotalIncomeToday`, arranque en `$0` y placa de dificultad en HUD para Contrarreloj, `SetMoneyDirectly` para saves.
 - `Assets/Scripts/Food/FoodCatalogSO.cs`, `Progression/LocationProgression.cs`, `Progression/LocationEnvironment.cs`: `FoodCatalogSO.LocationRoute` resuelve en Play Mode vía `GameSession.ResolveRoute(this)` (conservando `SerializedLocationRoute` en Edit Mode para `EconomySimulator` y `ResourceBalanceSimulator`).
-- `Assets/Scripts/Grill/CoalConsumptionTracker.cs`: Contador `FinalStopUnlockedNightsCompleted`, `RegisterDayCompleted(bool countForStoryVictory)` y `RestoreState(...)`.
+- `Assets/Scripts/Grill/CoalConsumptionTracker.cs`: Contador `FinalStopUnlockedNightsCompleted`, `RegisterDayCompleted(bool countForVictory)` y `RestoreState(...)`.
 - `Assets/Scripts/Shop/ShopSystem.cs`, `Shop/UI/ShopNextButtonUI.cs`: Autoguardado de tienda al entrar y tras cada compra; conversión a checkpoint de mañana (`CommitShopToNextMorningCheckpoint`) al tocar *"Arrancar el día"*.
 - `Assets/Scripts/Run/RunDefeatScreen.cs`, `Strikes/StrikeEndPopup.cs`, `UI/Menus/MainMenuPanel.cs`: Apagado en Contrarreloj, integración de *Reintentar Día X* + *Cargar Día* en derrota de Historia y apertura de `ModeSelectPanelUI` desde *Jugar*.
 
@@ -115,19 +115,22 @@ flowchart TD
 ## 4. Detalle Técnico: Modo Historia, Guardado y Victoria
 
 ### A. Matemática del Desbloqueo Diferido y Condición de Victoria (2 Noches)
-En la tienda (`ShopSystem`), comprar una parada `LocationSO` incrementa `CoalConsumptionTracker.LocationIndex`, pero **`UnlockedLocationIndex` permanece un paso atrás** hasta que termina la jornada siguiente (`RegisterDayCompleted()`). Recién al terminar esa 1ª noche en la nueva parada se desbloquean sus cortes para comprarlos en la tienda y que los clientes los pidan en la 2ª noche.
+En la tienda (`ShopSystem`), comprar una parada `LocationSO` incrementa `CoalConsumptionTracker.LocationIndex`, pero **`UnlockedLocationIndex` permanece un paso atrás** hasta que termina la jornada siguiente (`RegisterDayCompleted()`), **haya salido bien o no**: una noche fallida (3 strikes o cierre desde la pausa) no frena el desbloqueo, solo no cuenta para la victoria. Recién al terminar esa 1ª noche en la nueva parada se desbloquean sus cortes para comprarlos en la tienda y que los clientes los pidan en la 2ª noche.
 
 Por eso, para que el juego no termine sin haber jugado los cortes de la última parada:
 1. **Compra de la última parada** (índice `route.Count - 1`, actualmente `3 = Cachi`): `LocationIndex = 3`, `UnlockedLocationIndex = 2`, `FinalStopUnlockedNightsCompleted = 0`.
 2. **Fin de la 1ª noche en la última parada**:
    - En `RegisterDayCompleted()`, antes de actualizar `UnlockedLocationIndex`, se evalúa `playedWithFinalMenuUnlocked = UnlockedLocationIndex >= route.Count - 1` → da **`false`** (`2 < 3`).
    - Luego `UnlockedLocationIndex` sube a `3` (se habilitan los cortes finales en la tienda). `FinalStopUnlockedNightsCompleted` sigue en **`0`**.
-3. **Fin de la 2ª noche en la última parada** (ya con el menú final activo, sin abortar desde pausa):
+3. **Fin de la 2ª noche en la última parada** (ya con el menú final activo, sin 3 strikes ni cierre desde la pausa):
    - `playedWithFinalMenuUnlocked` da **`true`** (`3 >= 3`).
    - `FinalStopUnlockedNightsCompleted` sube a **`1`** (`>= StoryConfig.requiredNightsWithFinalMenu`).
 4. **Entrada a `EndScene` sin derrota (`RunDefeatScreen.Reason == None`)**:
    - `StorySaveSystem.EvaluateVictoryAndSaveShopOnEntry` marca `StoryCompleted = true`, `PendingStoryVictoryPopup = true` y **guarda inmediatamente `save.dat`**.
    - `StoryVictoryPopupUI` abre el cartel de *Historia Completada* con opciones **MENÚ PRINCIPAL** (la partida ya quedó guardada con Modo Infinito activo para retomar cuando quiera) o **MODO INFINITO** (cierra el modal y sigue comprando en la tienda para jugar `Día N+1, N+2...` sin límite).
+5. **Victoria sin plata para seguir** (`Reason == InsufficientResources` en la misma noche): `RunDefeatScreen` llama a `StorySaveSystem.RegisterVictoryOnDefeat()`, que guarda la victoria, y espera (`IsWaitingForVictory`). Primero se ve *Historia Completada* con **CONTINUAR** y al cerrarlo aparece la derrota. *Reintentar* la última mañana conserva la victoria; volver a un día anterior la quita.
+
+**Cargar Día** pide dos toques sobre la misma fila (`StoryTimelineModalUI`, 3,5 s para confirmar), en el menú y en la derrota.
 
 ### B. Sistema de Guardado Binario Unificado (`save.dat` · `GameSaveFile` + `BinarySaveCodec`)
 Ubicación: **`Application.persistentDataPath/save.dat`** (en Windows: `%USERPROFILE%\AppData\LocalLow\Placeholder Studio\Parrilla 40\save.dat`, junto a `init.cfg`). Es un único archivo para todo el progreso del juego (campaña de Historia + récords de Contrarreloj); cualquier archivo viejo de desarrollo (`story_save.*` o `time_attack_records.*`) se migra automáticamente en la primera lectura y se borra.
