@@ -753,6 +753,12 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        // Racha de la run: leer (sin consumir) el flag que dejó CustomerSystem.TryEndNight.
+        // El flag lo sigue consumiendo StrikeEndPopup ya en EndScene.
+        // Cerrar a mano desde la pausa o caer por strikes NO habilita la parada nueva ni cuenta para la victoria.
+        bool endedByStrikes = StrikeSystem.LastNightEndedByStrikes;
+        bool failedNight = endedEarlyByPlayer || endedByStrikes;
+
         CoalConsumptionTracker tracker = CoalConsumptionTracker.Instance;
 
         if (tracker == null)
@@ -771,20 +777,15 @@ public class GameManager : MonoBehaviour
         {
             int nightBefore = tracker.CurrentNight;
 
-            tracker.RegisterDayCompleted(!endedEarlyByPlayer);
+            tracker.RegisterDayCompleted(!failedNight);
 
             Debug.Log(
                 "[GameManager] Día " + nightBefore +
-                " completado correctamente. " +
+                (failedNight ? " cerrado con fallo. " : " completado correctamente. ") +
                 "Próximo día: " + tracker.CurrentNight
             );
         }
 
-        // Racha de la run: leer (sin consumir) el flag que dejó CustomerSystem.TryEndNight.
-        // El flag lo sigue consumiendo StrikeEndPopup ya en EndScene.
-        // Cerrar a mano desde la pausa cuenta igual que quedarse sin clientes por strikes.
-        bool endedByStrikes = StrikeSystem.LastNightEndedByStrikes;
-        bool failedNight = endedEarlyByPlayer || endedByStrikes;
         int previousStrikeNightStreak = StrikeSystem.ConsecutiveStrikeNights;
         StrikeSystem.RegisterNightResult(failedNight);
 

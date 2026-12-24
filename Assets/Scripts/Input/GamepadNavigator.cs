@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 /// <summary>
 /// Selección por saltos con gamepad: el stick izquierdo / la cruceta mueven la selección al
@@ -43,6 +45,8 @@ public sealed class GamepadNavigator
     private bool stockWasOpen, toppingsWasOpen;
     private SlidingPanel panelToFocus;
     private float panelFocusDeadline;
+    private Selectable requestedUiFocus;
+    private float requestedUiDeadline;
 
     public bool HasFocus => hasFocus;
     public NavTarget Focus => focus;
@@ -52,6 +56,38 @@ public sealed class GamepadNavigator
         hasFocus = false;
         refocusPending = false;
         panelToFocus = null;
+        requestedUiFocus = null;
+    }
+
+    /// <summary>
+    /// Solicita mover el foco virtual del gamepad a un botón de UI concreto (p. ej. al abrir un modal).
+    /// Si aún no se puede medir (layout o entrada en el mismo frame), reintenta brevemente en Tick.
+    /// </summary>
+    public bool RequestFocus(Selectable selectable, bool active)
+    {
+        if (selectable == null)
+        {
+            requestedUiFocus = null;
+            return false;
+        }
+
+        requestedUiFocus = selectable;
+        requestedUiDeadline = Time.unscaledTime + 0.4f;
+
+        if (!active)
+            return false;
+
+        if (GamepadNavTargets.TryMeasureUI(selectable, out NavTarget target))
+        {
+            focus = target;
+            hasFocus = true;
+            refocusPending = false;
+            panelToFocus = null;
+            requestedUiFocus = null;
+            return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -107,7 +143,26 @@ public sealed class GamepadNavigator
 
         TrackPanels(holding, drag, pressed);
 
-        return HandleNavigation(navInput, pointer, holding, drag, pressed);
+        bool appliedRequestedFocus = false;
+        if (!holding && requestedUiFocus != null)
+        {
+            if (Time.unscaledTime > requestedUiDeadline || !requestedUiFocus.isActiveAndEnabled)
+            {
+                requestedUiFocus = null;
+            }
+            else if (GamepadNavTargets.TryMeasureUI(requestedUiFocus, out NavTarget requestedTarget))
+            {
+                focus = requestedTarget;
+                hasFocus = true;
+                refocusPending = false;
+                panelToFocus = null;
+                requestedUiFocus = null;
+                appliedRequestedFocus = true;
+            }
+        }
+
+        bool navigated = HandleNavigation(navInput, pointer, holding, drag, pressed);
+        return navigated || appliedRequestedFocus;
     }
 
     private bool HandleNavigation(Vector2 navInput, Vector2 pointer, bool holding, GamepadNavTargets.DragKind drag, GameObject pressed)
@@ -137,6 +192,14 @@ public sealed class GamepadNavigator
         hasFocus = true;
         refocusPending = false;
         panelToFocus = null;
+        requestedUiFocus = null;
+
+        if (focus.kind == NavTarget.Kind.UI && focus.key is Selectable sel &&
+            EventSystem.current != null && EventSystem.current.currentSelectedGameObject != sel.gameObject)
+        {
+            EventSystem.current.SetSelectedGameObject(sel.gameObject);
+        }
+
         return true;
     }
 

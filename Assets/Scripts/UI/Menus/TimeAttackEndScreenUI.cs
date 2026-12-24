@@ -104,6 +104,10 @@ public class TimeAttackEndScreenUI : MonoBehaviour
             }
         }
 
+        StoryVictoryPopupUI victoryPopup = FindFirstObjectByType<StoryVictoryPopupUI>(FindObjectsInactive.Include);
+        if (victoryPopup != null && victoryPopup.IsOpen)
+            victoryPopup.ContinueInfiniteMode();
+
         if (panelRoot != null)
         {
             UIPopIn.Ensure(panelRoot.transform);
@@ -124,8 +128,8 @@ public class TimeAttackEndScreenUI : MonoBehaviour
 
         Refresh();
 
-        if (retryButton != null && retryButton.IsInteractable() && EventSystem.current != null)
-            EventSystem.current.SetSelectedGameObject(retryButton.gameObject);
+        if (retryButton != null && retryButton.IsInteractable())
+            InputManager.FocusUI(retryButton);
     }
 
     private void HandleTextsChanged()

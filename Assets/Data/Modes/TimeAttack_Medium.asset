@@ -31,3 +31,4 @@ MonoBehaviour:
   sideOrderChance: 0.4
   coalMaxBurnTime: 100
   backgroundPrefab: {fileID: 848555355086486284, guid: a4f25f0661671b04493bf8c0a84af697, type: 3}
+  shopBackgroundPrefab: {fileID: 6834348787834708815, guid: 6c9f7d002a7c8ab499323c83d17a30ec, type: 3}

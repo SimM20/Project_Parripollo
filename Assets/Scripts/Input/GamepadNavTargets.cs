@@ -529,6 +529,13 @@ public static class GamepadNavTargets
         return panel != null && panel.IsOpen && !owner.IsChildOf(panel.transform) && panel.IsPointOverPanel(worldPoint);
     }
 
+    /// <summary>Mide un elemento de UI para sincronizar el recuadro/cursor virtual del gamepad.</summary>
+    public static bool TryMeasureUI(Selectable selectable, out NavTarget target)
+    {
+        target = new NavTarget { key = selectable, kind = NavTarget.Kind.UI, isDropTarget = false };
+        return MeasureSelectable(selectable, ref target);
+    }
+
     private static bool MeasureSelectable(Selectable selectable, ref NavTarget target)
     {
         if (selectable == null || !selectable.isActiveAndEnabled || !selectable.IsInteractable())

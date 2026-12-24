@@ -13,8 +13,28 @@ using UnityEngine;
 /// </summary>
 public static class StorySaveSystem
 {
-    private const int BinarySchemaVersion = 1;
+    private const int BinarySchemaVersion = 2;
     private const int MaxCollectionEntries = 2048;
+    private static bool loggedDirectPlaySuppression;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticFlags()
+    {
+        loggedDirectPlaySuppression = false;
+    }
+
+    private static bool ShouldSuppressWrite()
+    {
+        if (!GameSession.ShouldSuppressEditorDirectPlaySave)
+            return false;
+
+        if (!loggedDirectPlaySuppression)
+        {
+            loggedDirectPlaySuppression = true;
+            Debug.Log("[StorySave] Play directo de escena en Editor: se preserva save.dat existente.");
+        }
+        return true;
+    }
 
     [Serializable]
     public struct StoryStockEntry
@@ -38,6 +58,14 @@ public static class StorySaveSystem
     }
 
     [Serializable]
+    public struct StoryTicketLineEntry
+    {
+        public string cutId;
+        public int count;
+        public float payment;
+    }
+
+    [Serializable]
     public class StoryDaySnapshot
     {
         public int dayNumber = 1;
@@ -48,9 +76,12 @@ public static class StorySaveSystem
         public int finalStopUnlockedNights = 0;
         public int consecutiveStrikeNights = 0;
         public int totalCoalConsumed = 0;
+        public float lastNightTips = 0f;
         public List<StoryStockEntry> coolerStock = new List<StoryStockEntry>();
         public List<StorySauceEntry> sauceAmounts = new List<StorySauceEntry>();
         public List<StoryUpgradeEntry> upgradeLevels = new List<StoryUpgradeEntry>();
+        public List<StoryTicketLineEntry> lastNightTicket = new List<StoryTicketLineEntry>();
+        public List<string> deliveredCutIds = new List<string>();
 
         public StoryDaySnapshot Clone()
         {
@@ -64,9 +95,12 @@ public static class StorySaveSystem
                 finalStopUnlockedNights = finalStopUnlockedNights,
                 consecutiveStrikeNights = consecutiveStrikeNights,
                 totalCoalConsumed = totalCoalConsumed,
+                lastNightTips = lastNightTips,
                 coolerStock = new List<StoryStockEntry>(coolerStock),
                 sauceAmounts = new List<StorySauceEntry>(sauceAmounts),
-                upgradeLevels = new List<StoryUpgradeEntry>(upgradeLevels)
+                upgradeLevels = new List<StoryUpgradeEntry>(upgradeLevels),
+                lastNightTicket = new List<StoryTicketLineEntry>(lastNightTicket),
+                deliveredCutIds = new List<string>(deliveredCutIds)
             };
         }
     }
@@ -162,7 +196,7 @@ public static class StorySaveSystem
     /// </summary>
     public static void RecordCurrentMorningCheckpoint(FoodCatalogSO fallbackCatalog = null)
     {
-        if (!GameSession.IsStory)
+        if (!GameSession.IsStory || ShouldSuppressWrite())
             return;
 
         StorySaveData data = Store;
@@ -191,7 +225,7 @@ public static class StorySaveSystem
     /// </summary>
     public static void SavePendingShopState(FoodCatalogSO fallbackCatalog = null)
     {
-        if (!GameSession.IsStory)
+        if (!GameSession.IsStory || ShouldSuppressWrite())
             return;
 
         StorySaveData data = Store;
@@ -212,7 +246,7 @@ public static class StorySaveSystem
     /// </summary>
     public static void ClearPendingShopOnDefeat()
     {
-        if (!GameSession.IsStory)
+        if (!GameSession.IsStory || ShouldSuppressWrite())
             return;
 
         StorySaveData data = Store;
@@ -257,6 +291,12 @@ public static class StorySaveSystem
             if (data.dayCheckpoints[i] == null || data.dayCheckpoints[i].dayNumber > dayNumber)
                 data.dayCheckpoints.RemoveAt(i);
         }
+
+        // Si se rebobina a un día anterior a haber completado la campaña, se restablece storyCompleted
+        // para no rotular Río Gallegos como Modo Infinito ni anular el futuro popup de victoria.
+        StoryModeConfigSO storyCfg = GameSession.StoryConfig;
+        int requiredFinalNights = storyCfg != null ? Mathf.Max(1, storyCfg.requiredNightsWithFinalMenu) : 1;
+        data.storyCompleted = workingCopy.finalStopUnlockedNights >= requiredFinalNights;
 
         data.hasPendingShop = false;
         GameSaveFile.Save();
@@ -307,9 +347,10 @@ public static class StorySaveSystem
         if (!GameSession.IsStory)
             return;
 
+        bool suppressWrite = ShouldSuppressWrite();
         StorySaveData data = Store;
 
-        if (data.storyCompleted)
+        if (!suppressWrite && data.storyCompleted)
             GameSession.StoryCompleted = true;
 
         CoalConsumptionTracker tracker = CoalConsumptionTracker.Instance;
@@ -321,13 +362,16 @@ public static class StorySaveSystem
             tracker.FinalStopUnlockedNightsCompleted >= requiredFinalNights)
         {
             GameSession.StoryCompleted = true;
-            data.storyCompleted = true;
             GameSession.PendingStoryVictoryPopup = true;
-            Debug.Log("[StoryMode] Historia completada. Modo Infinito desbloqueado y guardado en save.dat.");
+            if (!suppressWrite)
+            {
+                data.storyCompleted = true;
+                Debug.Log("[StoryMode] Historia completada. Modo Infinito desbloqueado y guardado en save.dat.");
+            }
         }
 
         // Solo autoguardar tienda pendiente si hay una partida activa (evita crear saves vacíos al abrir EndScene suelta en Editor)
-        if (tracker != null || PlayerWallet.Instance != null || HasSave)
+        if (!suppressWrite && (tracker != null || PlayerWallet.Instance != null || HasSave))
             SavePendingShopState(fallbackCatalog);
     }
 
@@ -384,8 +428,29 @@ public static class StorySaveSystem
             unlockedLocationIndex = tracker != null ? tracker.UnlockedLocationIndex : 0,
             finalStopUnlockedNights = tracker != null ? tracker.FinalStopUnlockedNightsCompleted : 0,
             consecutiveStrikeNights = StrikeSystem.ConsecutiveStrikeNights,
-            totalCoalConsumed = tracker != null ? tracker.TotalCoalConsumed : 0
+            totalCoalConsumed = tracker != null ? tracker.TotalCoalConsumed : 0,
+            lastNightTips = DayStats.TipsToday
         };
+
+        IReadOnlyList<DayStats.CutLine> ticketLines = DayStats.CutsToday;
+        if (ticketLines != null)
+        {
+            for (int i = 0; i < ticketLines.Count; i++)
+            {
+                DayStats.CutLine line = ticketLines[i];
+                if (line.Cut == null || line.Count <= 0)
+                    continue;
+
+                snap.lastNightTicket.Add(new StoryTicketLineEntry
+                {
+                    cutId = line.Cut.name,
+                    count = line.Count,
+                    payment = line.Payment
+                });
+            }
+        }
+
+        AchievementService.CopyDeliveredCutIdsForRun(snap.deliveredCutIds);
 
         if (cooler != null)
         {
@@ -530,9 +595,30 @@ public static class StorySaveSystem
         }
         toppings.ReplaceAllSauces(restoredSauces);
 
-        // 7) Racha de strikes y limpieza de estadísticas del día
+        // 7) Racha de strikes, progreso de logro Carta completa y ticket de última noche
         StrikeSystem.RestoreStreak(snap.consecutiveStrikeNights);
-        DayStats.ResetDay();
+        AchievementService.RestoreDeliveredCutIdsForRun(snap.deliveredCutIds, catalog);
+
+        if (snap.lastNightTicket != null && (snap.lastNightTicket.Count > 0 || snap.lastNightTips > 0f))
+        {
+            var restoredTicket = new List<DayStats.CutLine>(snap.lastNightTicket.Count);
+            if (catalog != null)
+            {
+                IReadOnlyList<MeatCutSO> allCuts = catalog.GetAllCuts();
+                for (int i = 0; i < snap.lastNightTicket.Count; i++)
+                {
+                    StoryTicketLineEntry entry = snap.lastNightTicket[i];
+                    MeatCutSO cut = FindByName(allCuts, entry.cutId);
+                    if (cut != null && entry.count > 0)
+                        restoredTicket.Add(new DayStats.CutLine(cut, entry.count, entry.payment));
+                }
+            }
+            DayStats.RestoreTicket(restoredTicket, snap.lastNightTips);
+        }
+        else
+        {
+            DayStats.ResetDay();
+        }
     }
 
     private static PlayerWallet EnsureWallet()
@@ -650,13 +736,13 @@ public static class StorySaveSystem
             version = schemaVersion,
             storyCompleted = reader.ReadBoolean(),
             hasPendingShop = reader.ReadBoolean(),
-            pendingShopSnapshot = ReadSnapshot(reader),
+            pendingShopSnapshot = ReadSnapshot(reader, schemaVersion),
             dayCheckpoints = new List<StoryDaySnapshot>()
         };
 
         int count = Mathf.Clamp(reader.ReadInt32(), 0, MaxCollectionEntries);
         for (int i = 0; i < count; i++)
-            data.dayCheckpoints.Add(ReadSnapshot(reader));
+            data.dayCheckpoints.Add(ReadSnapshot(reader, schemaVersion));
 
         return data;
     }
@@ -695,9 +781,25 @@ public static class StorySaveSystem
             writer.Write(snap.upgradeLevels[i].upgradeId ?? string.Empty);
             writer.Write(snap.upgradeLevels[i].level);
         }
+
+        // Schema v2: ticket de la última noche y cortes entregados en la campaña (logro Carta completa)
+        writer.Write(snap.lastNightTips);
+        int ticketCount = snap.lastNightTicket != null ? snap.lastNightTicket.Count : 0;
+        writer.Write(ticketCount);
+        for (int i = 0; i < ticketCount; i++)
+        {
+            writer.Write(snap.lastNightTicket[i].cutId ?? string.Empty);
+            writer.Write(snap.lastNightTicket[i].count);
+            writer.Write(snap.lastNightTicket[i].payment);
+        }
+
+        int deliveredCount = snap.deliveredCutIds != null ? snap.deliveredCutIds.Count : 0;
+        writer.Write(deliveredCount);
+        for (int i = 0; i < deliveredCount; i++)
+            writer.Write(snap.deliveredCutIds[i] ?? string.Empty);
     }
 
-    private static StoryDaySnapshot ReadSnapshot(BinaryReader reader)
+    private static StoryDaySnapshot ReadSnapshot(BinaryReader reader, int schemaVersion)
     {
         var snap = new StoryDaySnapshot
         {
@@ -711,7 +813,9 @@ public static class StorySaveSystem
             totalCoalConsumed = reader.ReadInt32(),
             coolerStock = new List<StoryStockEntry>(),
             sauceAmounts = new List<StorySauceEntry>(),
-            upgradeLevels = new List<StoryUpgradeEntry>()
+            upgradeLevels = new List<StoryUpgradeEntry>(),
+            lastNightTicket = new List<StoryTicketLineEntry>(),
+            deliveredCutIds = new List<string>()
         };
 
         int stockCount = Mathf.Clamp(reader.ReadInt32(), 0, MaxCollectionEntries);
@@ -742,6 +846,26 @@ public static class StorySaveSystem
                 upgradeId = reader.ReadString(),
                 level = reader.ReadInt32()
             });
+        }
+
+        if (schemaVersion >= 2)
+        {
+            snap.lastNightTips = reader.ReadSingle();
+
+            int ticketCount = Mathf.Clamp(reader.ReadInt32(), 0, MaxCollectionEntries);
+            for (int i = 0; i < ticketCount; i++)
+            {
+                snap.lastNightTicket.Add(new StoryTicketLineEntry
+                {
+                    cutId = reader.ReadString(),
+                    count = reader.ReadInt32(),
+                    payment = reader.ReadSingle()
+                });
+            }
+
+            int deliveredCount = Mathf.Clamp(reader.ReadInt32(), 0, MaxCollectionEntries);
+            for (int i = 0; i < deliveredCount; i++)
+                snap.deliveredCutIds.Add(reader.ReadString());
         }
 
         return snap;

@@ -54,13 +54,10 @@ mode.timeattack.cuts,{0} CORTES,{0} CUTS
 mode.timeattack.record,RÉCORD: {0} CLIENTES - ${1:N0},BEST: {0} CUSTOMERS - ${1:N0}
 mode.timeattack.no_record,SIN RÉCORD TODAVÍA,NO RECORD YET
 timeattack.diff.easy,FÁCIL,EASY
-timeattack.diff.easy.label,FÁCIL - 3 CORTES,EASY - 3 CUTS
 timeattack.diff.easy.desc,"Chorizo, Tira de asado y Paty","Chorizo, Short ribs and Burger patty"
 timeattack.diff.medium,MEDIO,MEDIUM
-timeattack.diff.medium.label,MEDIO - 5 CORTES,MEDIUM - 5 CUTS
 timeattack.diff.medium.desc,+ Vacío y Costillita de cerdo,+ Flank steak and Pork ribs
 timeattack.diff.hard,DIFÍCIL,HARD
-timeattack.diff.hard.label,DIFÍCIL - 8 CORTES,HARD - 8 CUTS
 timeattack.diff.hard.desc,Carta completa en parrilla,Full grill menu enabled
 # Modo Historia y Selector de Dias (Papers, Please timeline) - sin signos de exclamacion/pregunta por ParripolloPixel SDF
 story.continue,CONTINUAR,CONTINUE

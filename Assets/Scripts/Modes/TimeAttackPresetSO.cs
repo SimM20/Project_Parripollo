@@ -56,8 +56,11 @@ public class TimeAttackPresetSO : ScriptableObject
     public float coalMaxBurnTime = 100f;
 
     [Header("Entorno opcional")]
-    [Tooltip("Fondo DayCycleBackground opcional para esta dificultad. Vacío = usa el fondo base de GameScene.")]
+    [Tooltip("Fondo DayCycleBackground opcional para esta dificultad en GameScene. Vacío = usa el fondo base de GameScene.")]
     public GameObject backgroundPrefab;
+
+    [Tooltip("Fondo DayCycleBackground opcional para esta dificultad en EndScene (noche). Vacío = usa el fondo base de EndScene.")]
+    public GameObject shopBackgroundPrefab;
 
     public bool IsCutEnabled(MeatCutSO cut)
     {

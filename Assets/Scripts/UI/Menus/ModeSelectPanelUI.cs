@@ -131,8 +131,8 @@ public class ModeSelectPanelUI : MonoBehaviour
             ? storyContinueButton
             : storyPlayButton;
 
-        if (initialFocus != null && initialFocus.IsInteractable() && EventSystem.current != null)
-            EventSystem.current.SetSelectedGameObject(initialFocus.gameObject);
+        if (initialFocus != null && initialFocus.IsInteractable())
+            InputManager.FocusUI(initialFocus);
     }
 
     public void Close()

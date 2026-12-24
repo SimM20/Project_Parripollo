@@ -42,6 +42,19 @@ public static class GameSession
     /// </summary>
     public static bool SuppressNextMorningAutoRecord { get; set; }
 
+    /// <summary>
+    /// True cuando la sesión arrancó por un flujo explícito (Menú Principal, Continuar, Cargar Día o Reintentar).
+    /// False si en el Editor se dio Play directo sobre GameScene o EndScene.
+    /// </summary>
+    public static bool StartedFromExplicitFlow { get; private set; }
+
+    /// <summary>
+    /// En Editor, si se dio Play directo a una escena con una campaña real ya guardada en disco,
+    /// evita pisar o recortar save.dat accidentalmente.
+    /// </summary>
+    public static bool ShouldSuppressEditorDirectPlaySave =>
+        Application.isEditor && !StartedFromExplicitFlow && !GameSaveFile.HasCustomFilePathOverride && StorySaveSystem.HasSave;
+
     public static StoryModeConfigSO StoryConfig
     {
         get
@@ -60,9 +73,10 @@ public static class GameSession
         StoryCompleted = false;
         PendingStoryVictoryPopup = false;
         SuppressNextMorningAutoRecord = false;
+        StartedFromExplicitFlow = false;
     }
 
-    public static void ConfigureStorySession(bool storyCompleted = false)
+    public static void ConfigureStorySession(bool storyCompleted = false, bool explicitFlow = true)
     {
         ActiveMode = GameModeType.Story;
         ActiveTimeAttackPreset = null;
@@ -70,6 +84,7 @@ public static class GameSession
         StoryCompleted = storyCompleted;
         PendingStoryVictoryPopup = false;
         SuppressNextMorningAutoRecord = false;
+        StartedFromExplicitFlow = explicitFlow;
     }
 
     public static bool ConsumePendingStoryVictoryPopup()
@@ -91,6 +106,7 @@ public static class GameSession
         ActiveTimeAttackPreset = preset;
         ResetTimeAttackDayFlags();
         PendingStoryVictoryPopup = false;
+        StartedFromExplicitFlow = true;
     }
 
     public static void ConfigureTimeAttackSession(TimeAttackDifficulty difficulty)

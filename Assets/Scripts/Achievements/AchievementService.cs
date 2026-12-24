@@ -163,6 +163,50 @@ public static class AchievementService
         statsDirty = false;
     }
 
+    /// <summary>Copia los nombres de los cortes ya entregados en la run activa para persistirlos en save.dat.</summary>
+    public static void CopyDeliveredCutIdsForRun(List<string> target)
+    {
+        if (target == null)
+            return;
+
+        target.Clear();
+        if (CoalConsumptionTracker.Instance == null || runTracker != CoalConsumptionTracker.Instance)
+            return;
+
+        foreach (MeatCutSO cut in cutsDeliveredThisRun)
+        {
+            if (cut != null)
+                target.Add(cut.name);
+        }
+    }
+
+    /// <summary>Restaura el historial de cortes entregados de la run al cargar/continuar una partida de Historia.</summary>
+    public static void RestoreDeliveredCutIdsForRun(IEnumerable<string> cutIds, FoodCatalogSO catalog)
+    {
+        runTracker = CoalConsumptionTracker.Instance;
+        cutsDeliveredThisRun.Clear();
+
+        if (cutIds == null || catalog == null)
+            return;
+
+        IReadOnlyList<MeatCutSO> allCuts = catalog.GetAllCuts();
+        foreach (string id in cutIds)
+        {
+            if (string.IsNullOrEmpty(id))
+                continue;
+
+            for (int i = 0; i < allCuts.Count; i++)
+            {
+                MeatCutSO cut = allCuts[i];
+                if (cut != null && cut.name == id)
+                {
+                    cutsDeliveredThisRun.Add(cut);
+                    break;
+                }
+            }
+        }
+    }
+
     // ── Reglas ──────────────────────────────────────────────────────────
 
     private static void HandleDelivery(GameManager.DeliveryReport report)
@@ -195,7 +239,8 @@ public static class AchievementService
 
     private static void HandleNightFinished(GameManager.NightReport night)
     {
-        if (!night.EndedEarlyByPlayer)
+        bool abortedOrFailedTimeAttack = night.EndedEarlyByPlayer || (GameSession.IsTimeAttack && night.EndedByStrikes);
+        if (!abortedOrFailedTimeAttack)
         {
             Unlock(AchievementIds.FirstNight);
             AddStat(StatIds.NightsCompleted, 1);

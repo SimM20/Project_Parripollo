@@ -108,7 +108,7 @@ public class CoalConsumptionTracker : MonoBehaviour
     /// <summary>
     /// Se llama al finalizar una noche.
     /// </summary>
-    public void RegisterDayCompleted(bool countForStoryVictory = true)
+    public void RegisterDayCompleted(bool countForProgression = true)
     {
         int completedNight = CurrentNight;
 
@@ -118,16 +118,16 @@ public class CoalConsumptionTracker : MonoBehaviour
 
         DaysPlayed++;
 
-        // Lo de las paradas compradas antes de esta jornada ya se habilita: se vende en la tienda
-        // que viene y se pide desde la noche siguiente.
-        if (UnlockedLocationIndex != LocationIndex)
+        // Lo de las paradas compradas antes de esta jornada se habilita recién si la noche se
+        // completó sin fallo (ni cierre manual desde pausa ni clausura por 3 strikes).
+        if (countForProgression && UnlockedLocationIndex != LocationIndex)
         {
             UnlockedLocationIndex = LocationIndex;
             LocationProgression.ApplyUnlocks(catalog);
             Debug.Log("[Progresión] Se habilita lo de la parada " + (UnlockedLocationIndex + 1));
         }
 
-        if (countForStoryVictory && playedWithFinalMenuUnlocked)
+        if (countForProgression && playedWithFinalMenuUnlocked)
         {
             FinalStopUnlockedNightsCompleted++;
             Debug.Log("[Progresión] Noches jugadas con el menú final desbloqueado: " + FinalStopUnlockedNightsCompleted);

@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using UnityEngine.InputSystem.DualShock;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.InputSystem.UI;
@@ -123,6 +124,47 @@ public class InputManager : MonoBehaviour
     public static bool HasNavFocus => Instance != null && Instance.scheme == InputScheme.Gamepad && Instance.navigator.HasFocus;
     /// <summary>Elemento seleccionado (recuadro en pantalla, y si es un destino para soltar). Válido si <see cref="HasNavFocus"/>.</summary>
     public static NavTarget NavFocus => Instance != null ? Instance.navigator.Focus : default;
+
+    /// <summary>
+    /// Selecciona un elemento de UI tanto en EventSystem como en el cursor/foco virtual del gamepad,
+    /// evitando que RetroMenuButton titile en un botón mientras A/✕ clickea otro.
+    /// </summary>
+    public static void FocusUI(Selectable selectable)
+    {
+        if (selectable == null || !selectable.isActiveAndEnabled || !selectable.IsInteractable())
+            return;
+
+        if (EventSystem.current != null && !EventSystem.current.alreadySelecting)
+            EventSystem.current.SetSelectedGameObject(selectable.gameObject);
+
+        if (Instance == null)
+            return;
+
+        if (Instance.navigator.RequestFocus(selectable, Instance.scheme == InputScheme.Gamepad))
+        {
+            Instance.virtualPosition = ClampToScreen(Instance.navigator.Focus.point);
+            Instance.pointerPosition = Instance.virtualPosition;
+            Instance.freeCursor = false;
+            Instance.FeedVirtualMouse();
+        }
+    }
+
+    /// <summary>Sobrecarga por GameObject para restaurar foco guardado antes de abrir un subpanel.</summary>
+    public static void FocusUI(GameObject go)
+    {
+        if (go == null)
+            return;
+
+        Selectable sel = go.GetComponent<Selectable>();
+        if (sel != null)
+        {
+            FocusUI(sel);
+            return;
+        }
+
+        if (EventSystem.current != null && !EventSystem.current.alreadySelecting && go.activeInHierarchy)
+            EventSystem.current.SetSelectedGameObject(go);
+    }
     /// <summary>
     /// Con gamepad y un hueco o bloque de la parrilla seleccionado como destino del arrastre:
     /// centro en mundo donde va a quedar la pieza. Los draggables con agarre desplazado lo usan
@@ -361,10 +403,19 @@ public class InputManager : MonoBehaviour
 
         if (next == InputScheme.Gamepad)
         {
-            // El cursor virtual arranca donde estaba el mouse: el puntero no salta.
+            // Si hay un botón de UI activo en EventSystem, el cursor virtual arranca directo ahí.
             virtualPosition = ClampToScreen(pointerPosition);
-            lastVirtualPosition = virtualPosition;
             freeCursor = false;
+
+            GameObject selectedGo = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            Selectable selectedUi = selectedGo != null ? selectedGo.GetComponent<Selectable>() : null;
+            if (selectedUi != null && selectedUi.isActiveAndEnabled && selectedUi.IsInteractable() &&
+                navigator.RequestFocus(selectedUi, true))
+            {
+                virtualPosition = ClampToScreen(navigator.Focus.point);
+            }
+
+            lastVirtualPosition = virtualPosition;
         }
 
         scheme = next;

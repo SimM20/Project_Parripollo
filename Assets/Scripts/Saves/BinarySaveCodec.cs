@@ -136,8 +136,22 @@ public static class BinarySaveCodec
 
             string tempPath = filePath + ".tmp";
             File.WriteAllBytes(tempPath, finalBuffer);
-            File.Copy(tempPath, filePath, overwrite: true);
-            File.Delete(tempPath);
+            if (File.Exists(filePath))
+            {
+                try
+                {
+                    File.Replace(tempPath, filePath, null);
+                }
+                catch (Exception)
+                {
+                    File.Copy(tempPath, filePath, overwrite: true);
+                    File.Delete(tempPath);
+                }
+            }
+            else
+            {
+                File.Move(tempPath, filePath);
+            }
 
             return true;
         }

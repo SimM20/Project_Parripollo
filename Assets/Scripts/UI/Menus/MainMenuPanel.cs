@@ -88,8 +88,8 @@ public class MainMenuPanel : MonoBehaviour
         SetMenuVisible(true);
 
         // El cursor vuelve al botón desde el que se entró (Jugar u Opciones), no al primero del menú.
-        if (focusBeforeSubPanel != null && focusBeforeSubPanel.activeInHierarchy && EventSystem.current != null)
-            EventSystem.current.SetSelectedGameObject(focusBeforeSubPanel);
+        if (focusBeforeSubPanel != null && focusBeforeSubPanel.activeInHierarchy)
+            InputManager.FocusUI(focusBeforeSubPanel);
     }
 
     private void SetMenuVisible(bool visible)

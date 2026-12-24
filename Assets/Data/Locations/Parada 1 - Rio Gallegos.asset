@@ -20,7 +20,10 @@ MonoBehaviour:
   unlockedCuts:
   - {fileID: 11400000, guid: 108b5252f29a83f4688464ab945f2ea4, type: 2}
   - {fileID: 11400000, guid: 6e4b78453eb534d44aabcf530fc12f21, type: 2}
-  unlockedVariants: []
+  unlockedVariants:
+  - {fileID: 11400000, guid: 7fd95bd33f4ebaa48abd934bcda33de2, type: 2}
+  - {fileID: 11400000, guid: d5fd4da21e1c10e4597239baf71a1b49, type: 2}
+  - {fileID: 11400000, guid: d7674edd6d2104f458d20baf09002b86, type: 2}
   unlockedUpgrades:
   - {fileID: 11400000, guid: b3a3f539efd64a06ba2f6583161427b9, type: 2}
   unlockedUpgradeLevels: []

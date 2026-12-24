@@ -34,13 +34,22 @@ public class StoryTimelineModalUI : MonoBehaviour
     public bool IsOpen => root != null ? root.activeSelf : gameObject.activeSelf;
 
     private readonly List<GameObject> spawnedRows = new List<GameObject>();
+    private readonly List<Button> spawnedButtons = new List<Button>();
+    private ScrollRect scrollRect;
     private FoodCatalogSO activeCatalog;
     private GameObject focusBeforeOpen;
+    private GameObject lastScrolledSelection;
+
+    private const float ScrollLookaheadPixels = 140f;
 
     private void Awake()
     {
         if (root == null)
             root = gameObject;
+
+        scrollRect = rowsContainer != null
+            ? rowsContainer.GetComponentInParent<ScrollRect>(true)
+            : GetComponentInChildren<ScrollRect>(true);
 
         if (windowRoot != null)
             UIPopIn.Ensure(windowRoot.transform);
@@ -74,7 +83,12 @@ public class StoryTimelineModalUI : MonoBehaviour
             return;
 
         if (InputManager.WasPressed(GameAction.Back) || InputManager.WasPressed(GameAction.Pause))
+        {
             Close();
+            return;
+        }
+
+        UpdateAutoScrollForSelection();
     }
 
     public void Open(FoodCatalogSO catalog = null)
@@ -101,8 +115,8 @@ public class StoryTimelineModalUI : MonoBehaviour
         else
             gameObject.SetActive(false);
 
-        if (focusBeforeOpen != null && focusBeforeOpen.activeInHierarchy && EventSystem.current != null)
-            EventSystem.current.SetSelectedGameObject(focusBeforeOpen);
+        if (focusBeforeOpen != null && focusBeforeOpen.activeInHierarchy)
+            InputManager.FocusUI(focusBeforeOpen);
 
         OnClosed?.Invoke();
     }
@@ -129,8 +143,8 @@ public class StoryTimelineModalUI : MonoBehaviour
 
         if (count == 0 || rowTemplate == null || rowsContainer == null)
         {
-            if (backButton != null && EventSystem.current != null)
-                EventSystem.current.SetSelectedGameObject(backButton.gameObject);
+            if (backButton != null)
+                InputManager.FocusUI(backButton);
             return;
         }
 
@@ -175,13 +189,100 @@ public class StoryTimelineModalUI : MonoBehaviour
             {
                 int capturedDay = snap.dayNumber;
                 rowBtn.onClick.AddListener(() => SelectDay(capturedDay));
+                spawnedButtons.Add(rowBtn);
                 if (firstRowButton == null)
                     firstRowButton = rowBtn;
             }
         }
 
-        if (firstRowButton != null && EventSystem.current != null)
-            EventSystem.current.SetSelectedGameObject(firstRowButton.gameObject);
+        ConfigureVerticalNavigation();
+
+        Canvas.ForceUpdateCanvases();
+        if (rowsContainer is RectTransform contentRt)
+            LayoutRebuilder.ForceRebuildLayoutImmediate(contentRt);
+
+        if (scrollRect != null)
+            scrollRect.verticalNormalizedPosition = 1f;
+
+        lastScrolledSelection = firstRowButton != null ? firstRowButton.gameObject : null;
+        if (firstRowButton != null)
+            InputManager.FocusUI(firstRowButton);
+        else if (backButton != null)
+            InputManager.FocusUI(backButton);
+    }
+
+    private void ConfigureVerticalNavigation()
+    {
+        for (int i = 0; i < spawnedButtons.Count; i++)
+        {
+            Button btn = spawnedButtons[i];
+            Navigation nav = new Navigation
+            {
+                mode = Navigation.Mode.Explicit,
+                selectOnUp = i > 0 ? spawnedButtons[i - 1] : null,
+                selectOnDown = i < spawnedButtons.Count - 1 ? spawnedButtons[i + 1] : backButton
+            };
+            btn.navigation = nav;
+        }
+
+        if (backButton != null && spawnedButtons.Count > 0)
+        {
+            Navigation backNav = backButton.navigation;
+            backNav.mode = Navigation.Mode.Explicit;
+            backNav.selectOnUp = spawnedButtons[spawnedButtons.Count - 1];
+            backNav.selectOnDown = null;
+            backButton.navigation = backNav;
+        }
+    }
+
+    private void UpdateAutoScrollForSelection()
+    {
+        if (scrollRect == null || scrollRect.viewport == null || scrollRect.content == null || rowsContainer == null)
+            return;
+
+        GameObject current = null;
+        if (InputManager.HasNavFocus && InputManager.NavFocus.kind == NavTarget.Kind.UI && InputManager.NavFocus.key is Selectable focusedSel)
+            current = focusedSel.gameObject;
+        else if (EventSystem.current != null)
+            current = EventSystem.current.currentSelectedGameObject;
+
+        if (current == lastScrolledSelection)
+            return;
+
+        lastScrolledSelection = current;
+        if (current == null || !current.transform.IsChildOf(rowsContainer))
+            return;
+
+        RectTransform itemRt = current.transform as RectTransform;
+        if (itemRt == null)
+            return;
+
+        RectTransform viewport = scrollRect.viewport;
+        RectTransform content = scrollRect.content;
+
+        Bounds itemBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, itemRt);
+        Rect vpRect = viewport.rect;
+
+        float desiredTop = itemBounds.max.y + ScrollLookaheadPixels;
+        float desiredBottom = itemBounds.min.y - ScrollLookaheadPixels;
+        float deltaY = 0f;
+
+        if (desiredTop > vpRect.yMax)
+            deltaY = vpRect.yMax - desiredTop; // bajar contenido (content.y hacia abajo)
+        else if (desiredBottom < vpRect.yMin)
+            deltaY = vpRect.yMin - desiredBottom; // subir contenido (content.y hacia arriba)
+
+        if (Mathf.Abs(deltaY) < 0.5f)
+            return;
+
+        float maxScroll = Mathf.Max(0f, content.rect.height - vpRect.height);
+        Vector2 pos = content.anchoredPosition;
+        pos.y = Mathf.Clamp(pos.y + deltaY, 0f, maxScroll);
+        content.anchoredPosition = pos;
+
+        Canvas.ForceUpdateCanvases();
+        if (InputManager.UsingGamepad)
+            InputManager.FocusUI(current);
     }
 
     private void SelectDay(int dayNumber)
@@ -191,6 +292,8 @@ public class StoryTimelineModalUI : MonoBehaviour
 
     private void ClearRows()
     {
+        spawnedButtons.Clear();
+        lastScrolledSelection = null;
         for (int i = 0; i < spawnedRows.Count; i++)
         {
             if (spawnedRows[i] != null)

@@ -39,8 +39,10 @@ public static class GameSaveFile
         customFilePathOverride = null;
     }
 
+    public static bool HasCustomFilePathOverride => !string.IsNullOrEmpty(customFilePathOverride);
+
     public static string FilePath =>
-        !string.IsNullOrEmpty(customFilePathOverride)
+        HasCustomFilePathOverride
             ? customFilePathOverride
             : Path.Combine(Application.persistentDataPath, DefaultFileName);
 
@@ -85,30 +87,44 @@ public static class GameSaveFile
 
         cache = new UnifiedSaveData();
         string path = FilePath;
+        string tempPath = path + ".tmp";
 
         if (File.Exists(path))
         {
-            UnifiedSaveData loaded = null;
-            bool ok = BinarySaveCodec.TryReadFromFile(path, reader =>
+            if (TryLoadFromCodec(path, out UnifiedSaveData loaded, out string error))
             {
-                int version = reader.ReadInt32();
-                if (version < 1 || version > UnifiedSchemaVersion)
-                    throw new InvalidDataException("Versión de save.dat no soportada: " + version);
-
-                loaded = new UnifiedSaveData
-                {
-                    story = StorySaveSystem.ReadBinary(reader),
-                    timeAttackEntries = TimeAttackRecords.ReadBinary(reader)
-                };
-            }, out string error);
-
-            if (ok && loaded != null)
                 cache = loaded;
-            else
-                Debug.LogWarning("[GameSaveFile] Se rechazó save.dat (" + error + "). Se inicia estado limpio.");
+                TryDeleteFileQuietly(tempPath);
+                CleanupLegacyFiles();
+                return;
+            }
 
+            Debug.LogWarning("[GameSaveFile] Se rechazó save.dat (" + error + ").");
+            if (File.Exists(tempPath) && TryLoadFromCodec(tempPath, out UnifiedSaveData recovered, out _))
+            {
+                cache = recovered;
+                PromoteTempFile(tempPath, path);
+                Debug.Log("[GameSaveFile] save.dat recuperado desde save.dat.tmp.");
+                CleanupLegacyFiles();
+                return;
+            }
+
+            Debug.LogWarning("[GameSaveFile] No se pudo recuperar respaldo .tmp. Se inicia estado limpio.");
             CleanupLegacyFiles();
             return;
+        }
+
+        if (File.Exists(tempPath))
+        {
+            if (TryLoadFromCodec(tempPath, out UnifiedSaveData recovered, out _))
+            {
+                cache = recovered;
+                PromoteTempFile(tempPath, path);
+                Debug.Log("[GameSaveFile] save.dat restaurado desde save.dat.tmp.");
+                CleanupLegacyFiles();
+                return;
+            }
+            TryDeleteFileQuietly(tempPath);
         }
 
         // Migración automática de un único uso si había archivos previos de desarrollo (story_save / time_attack_records)
@@ -165,6 +181,56 @@ public static class GameSaveFile
         }
 
         return migrated;
+    }
+
+    private static bool TryLoadFromCodec(string path, out UnifiedSaveData loaded, out string error)
+    {
+        UnifiedSaveData parsed = null;
+        bool ok = BinarySaveCodec.TryReadFromFile(path, reader =>
+        {
+            int version = reader.ReadInt32();
+            if (version < 1 || version > UnifiedSchemaVersion)
+                throw new InvalidDataException("Versión de save.dat no soportada: " + version);
+
+            parsed = new UnifiedSaveData
+            {
+                story = StorySaveSystem.ReadBinary(reader),
+                timeAttackEntries = TimeAttackRecords.ReadBinary(reader)
+            };
+        }, out error);
+
+        loaded = ok ? parsed : null;
+        return ok && loaded != null;
+    }
+
+    private static void PromoteTempFile(string tempPath, string targetPath)
+    {
+        try
+        {
+            if (File.Exists(targetPath))
+                File.Replace(tempPath, targetPath, null);
+            else
+                File.Move(tempPath, targetPath);
+        }
+        catch (Exception)
+        {
+            try
+            {
+                File.Copy(tempPath, targetPath, overwrite: true);
+                File.Delete(tempPath);
+            }
+            catch (Exception) { }
+        }
+    }
+
+    private static void TryDeleteFileQuietly(string path)
+    {
+        try
+        {
+            if (File.Exists(path))
+                File.Delete(path);
+        }
+        catch (Exception) { }
     }
 
     private static void CleanupLegacyFiles()

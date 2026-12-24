@@ -68,6 +68,15 @@ public class StoryVictoryPopupUI : MonoBehaviour
             return;
         }
 
+        // Si la noche cerró por strikes (o está abierto su popup), no pisar la pantalla con el festejo de victoria.
+        StrikeEndPopup strikePopup = FindFirstObjectByType<StrikeEndPopup>(FindObjectsInactive.Include);
+        bool strikeClosing = StrikeSystem.LastNightEndedByStrikes || (strikePopup != null && strikePopup.IsOpen);
+        if (strikeClosing)
+        {
+            root.SetActive(false);
+            return;
+        }
+
         // Evaluación idempotente: evita depender del orden de ejecución de Start entre ShopSystem y este popup
         StorySaveSystem.EvaluateVictoryAndSaveShopOnEntry(shop != null ? shop.Catalog : null);
 
@@ -100,8 +109,8 @@ public class StoryVictoryPopupUI : MonoBehaviour
         RefreshTexts();
         root.SetActive(true);
 
-        if (infiniteModeButton != null && infiniteModeButton.IsInteractable() && EventSystem.current != null)
-            EventSystem.current.SetSelectedGameObject(infiniteModeButton.gameObject);
+        if (infiniteModeButton != null && infiniteModeButton.IsInteractable())
+            InputManager.FocusUI(infiniteModeButton);
     }
 
     public void ContinueInfiniteMode()

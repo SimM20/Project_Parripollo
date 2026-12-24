@@ -36,8 +36,10 @@ public static class LocationEnvironment
 
         if (GameSession.IsTimeAttack)
         {
-            if (!isShop && GameSession.ActiveTimeAttackPreset != null)
-                prefab = GameSession.ActiveTimeAttackPreset.backgroundPrefab;
+            if (GameSession.ActiveTimeAttackPreset != null)
+                prefab = isShop
+                    ? GameSession.ActiveTimeAttackPreset.shopBackgroundPrefab
+                    : GameSession.ActiveTimeAttackPreset.backgroundPrefab;
         }
         else
         {

@@ -167,6 +167,12 @@ public class RunDefeatScreen : MonoBehaviour
 
         Paint(status);
 
+        Button initialFocus = retryButton != null && retryButton.gameObject.activeInHierarchy && retryButton.IsInteractable()
+            ? retryButton
+            : mainMenuButton;
+        if (initialFocus != null)
+            InputManager.FocusUI(initialFocus);
+
         Debug.Log("[RunDefeat] Run terminada. Motivo: " + Reason);
     }
 

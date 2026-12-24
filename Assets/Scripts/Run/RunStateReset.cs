@@ -23,12 +23,16 @@ public static class RunStateReset
     // currentLevel a 0 no lo desharía: hace falta el valor original. Mismo razonamiento que
     // el snapshot en SessionState de UpgradeStateResetter.
     private static readonly Dictionary<CoalSO, float> coalBaseline = new Dictionary<CoalSO, float>();
+    private static readonly Dictionary<MeatCutSO, bool> cutUnlockBaseline = new Dictionary<MeatCutSO, bool>();
+    private static readonly Dictionary<ProductVariantSO, bool> variantUnlockBaseline = new Dictionary<ProductVariantSO, bool>();
+    private static readonly Dictionary<UpgradeSO, bool> upgradeUnlockBaseline = new Dictionary<UpgradeSO, bool>();
 
     private static bool captured;
 
     /// <summary>
-    /// Guarda el <c>maxBurnTime</c> original de cada carbón al que apunte una mejora.
-    /// Solo la primera llamada cuenta: después las mejoras ya pueden estar compradas.
+    /// Guarda el <c>maxBurnTime</c> original de cada carbón y el <c>isUnlocked</c> base de cortes,
+    /// variantes y mejoras. Solo la primera llamada cuenta: después el modo activo o las compras
+    /// ya pueden haber mutado los assets en memoria.
     /// </summary>
     public static void CaptureBaseline(FoodCatalogSO catalog)
     {
@@ -36,19 +40,39 @@ public static class RunStateReset
 
         captured = true;
         coalBaseline.Clear();
+        cutUnlockBaseline.Clear();
+        variantUnlockBaseline.Clear();
+        upgradeUnlockBaseline.Clear();
+
+        var cuts = catalog.GetAllCuts();
+        for (int i = 0; i < cuts.Count; i++)
+        {
+            if (cuts[i] != null)
+                cutUnlockBaseline[cuts[i]] = cuts[i].isUnlocked;
+        }
+
+        var variants = catalog.GetAllVariants();
+        for (int i = 0; i < variants.Count; i++)
+        {
+            if (variants[i] != null)
+                variantUnlockBaseline[variants[i]] = variants[i].isUnlocked;
+        }
 
         var upgrades = catalog.GetAllUpgrades();
         for (int i = 0; i < upgrades.Count; i++)
         {
             UpgradeSO upgrade = upgrades[i];
-            if (upgrade == null || upgrade.targetCoal == null) continue;
+            if (upgrade == null) continue;
 
-            coalBaseline[upgrade.targetCoal] = upgrade.targetCoal.maxBurnTime;
+            upgradeUnlockBaseline[upgrade] = upgrade.isUnlocked;
+            if (upgrade.targetCoal != null)
+                coalBaseline[upgrade.targetCoal] = upgrade.targetCoal.maxBurnTime;
         }
     }
 
     /// <summary>
-    /// Mejoras a nivel 0 y carbones a su combustión original. Se llama al reiniciar la run.
+    /// Mejoras a nivel 0, carbones a su combustión original y flags <c>isUnlocked</c> a su línea base.
+    /// Se llama al reiniciar la run o antes de aplicar los desbloqueos del modo activo.
     /// </summary>
     public static void ResetRunState(FoodCatalogSO catalog)
     {
@@ -56,6 +80,24 @@ public static class RunStateReset
         {
             if (entry.Key != null)
                 entry.Key.SetMaxBurnTime(entry.Value);
+        }
+
+        foreach (var entry in cutUnlockBaseline)
+        {
+            if (entry.Key != null)
+                entry.Key.isUnlocked = entry.Value;
+        }
+
+        foreach (var entry in variantUnlockBaseline)
+        {
+            if (entry.Key != null)
+                entry.Key.isUnlocked = entry.Value;
+        }
+
+        foreach (var entry in upgradeUnlockBaseline)
+        {
+            if (entry.Key != null)
+                entry.Key.isUnlocked = entry.Value;
         }
 
         if (catalog == null)
@@ -73,7 +115,7 @@ public static class RunStateReset
                 upgrades[i].currentLevel = 0;
         }
 
-        Debug.Log("[RunStateReset] Mejoras y carbones devueltos a su estado inicial.");
+        Debug.Log("[RunStateReset] Mejoras, carbones y desbloqueos devueltos a su estado inicial.");
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -82,6 +124,9 @@ public static class RunStateReset
         // El Editor puede entrar a Play sin domain reload: el snapshot de la sesión anterior
         // no sirve para esta.
         coalBaseline.Clear();
+        cutUnlockBaseline.Clear();
+        variantUnlockBaseline.Clear();
+        upgradeUnlockBaseline.Clear();
         captured = false;
     }
 }

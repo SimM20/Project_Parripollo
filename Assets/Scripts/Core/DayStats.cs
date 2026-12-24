@@ -69,6 +69,32 @@ public static class DayStats
     }
 
     /// <summary>
+    /// Restaura el ticket de la última noche (líneas por corte y propinas) al retomar una
+    /// partida guardada dentro de la tienda en EndScene.
+    /// </summary>
+    public static void RestoreTicket(IEnumerable<CutLine> lines, float tips)
+    {
+        ResetDay();
+
+        float sales = 0f;
+        if (lines != null)
+        {
+            foreach (CutLine line in lines)
+            {
+                if (line.Cut == null || line.Count <= 0)
+                    continue;
+
+                float payment = Mathf.Max(0f, line.Payment);
+                cutsToday.Add(new CutLine(line.Cut, line.Count, payment));
+                sales += payment;
+            }
+        }
+
+        SalesToday = sales;
+        TipsToday = Mathf.Max(0f, tips);
+    }
+
+    /// <summary>
     /// Suma al desglose los cortes de un plato entregado. <paramref name="payments"/> va alineado
     /// con <paramref name="cuts"/> (lo cobrado por cada uno); si falta, el corte cuenta en $0.
     /// </summary>

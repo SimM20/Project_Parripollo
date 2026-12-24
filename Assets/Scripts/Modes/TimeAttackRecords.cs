@@ -78,13 +78,6 @@ public static class TimeAttackRecords
             current.bestServed = clampedServed;
             current.bestIncome = clampedIncome;
         }
-        else
-        {
-            if (clampedServed > current.bestServed)
-                current.bestServed = clampedServed;
-            if (clampedIncome > current.bestIncome)
-                current.bestIncome = clampedIncome;
-        }
 
         if (clampedStreak > current.bestPerfectStreak)
             current.bestPerfectStreak = clampedStreak;

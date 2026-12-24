@@ -546,6 +546,14 @@ public class ToppingDraggable : MonoBehaviour, IWorldPointerDownHandler, IWorldP
 
     private void DrainSauce()
     {
+        if (GameSession.HasInfiniteStock)
+        {
+            float max = (toppingData != null) ? toppingData.maxSauceAmount : 100f;
+            currentSauceAmount = max;
+            sauceEmpty = false;
+            return;
+        }
+
         if (sauceEmpty) return;
 
         float rate = (toppingData != null) ? toppingData.sauceDrainRate : 10f;
@@ -563,6 +571,8 @@ public class ToppingDraggable : MonoBehaviour, IWorldPointerDownHandler, IWorldP
 
     public float GetSauceRatio()
     {
+        if (GameSession.HasInfiniteStock) return 1f;
+
         float max = (toppingData != null) ? toppingData.maxSauceAmount : 100f;
         if (max <= 0f) return 0f;
         return Mathf.Clamp01(currentSauceAmount / max);

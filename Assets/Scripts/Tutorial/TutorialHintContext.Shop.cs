@@ -13,6 +13,8 @@ public partial class TutorialHintContext
     private ShopGridUI shopGrid;
     private ShopRequirementsUI shopRequirements;
     private StrikeEndPopup strikePopup;
+    private StoryVictoryPopupUI storyVictoryPopup;
+    private StoryTimelineModalUI storyTimelineModal;
     private Camera shopCamera;
 
     private bool shopReady;
@@ -32,6 +34,8 @@ public partial class TutorialHintContext
 
         shopRequirements = Object.FindFirstObjectByType<ShopRequirementsUI>(FindObjectsInactive.Include);
         strikePopup = Object.FindFirstObjectByType<StrikeEndPopup>(FindObjectsInactive.Include);
+        storyVictoryPopup = Object.FindFirstObjectByType<StoryVictoryPopupUI>(FindObjectsInactive.Include);
+        storyTimelineModal = Object.FindFirstObjectByType<StoryTimelineModalUI>(FindObjectsInactive.Include);
 
         Canvas canvas = shopGrid.GetComponentInParent<Canvas>(true);
         Canvas root = canvas != null ? canvas.rootCanvas : null;
@@ -49,6 +53,10 @@ public partial class TutorialHintContext
         if (shopGrid == null || !shopGrid.isActiveAndEnabled)
             return;
         if (strikePopup != null && strikePopup.IsOpen)
+            return;
+        if (storyVictoryPopup != null && storyVictoryPopup.IsOpen)
+            return;
+        if (storyTimelineModal != null && storyTimelineModal.IsOpen)
             return;
 
         shopReady = true;

@@ -83,7 +83,12 @@ public class StrikeEndPopup : MonoBehaviour
     }
 
     /// <summary>Muestra el popup y bloquea la tienda que quedó cargada detrás.</summary>
-    public void Open() => root.SetActive(true);
+    public void Open()
+    {
+        root.SetActive(true);
+        if (continueButton != null)
+            InputManager.FocusUI(continueButton);
+    }
 
     /// <summary>"Ir a la tienda": cierra el popup y deja la tienda habilitada normalmente.</summary>
     public void Close() => root.SetActive(false);

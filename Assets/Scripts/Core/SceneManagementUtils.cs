@@ -193,7 +193,7 @@ public static class SceneManagementUtils
         // (y si venia en el tope, pierde en su primer EndScene).
         StrikeSystem.ResetStreak();
         DayStats.ResetDay();
-        GameSession.ConfigureStorySession(false);
+        GameSession.ConfigureStorySession(false, explicitFlow: false);
         if (resolved != null)
         {
             RunStateReset.ResetRunState(resolved);
