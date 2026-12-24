@@ -44,6 +44,16 @@ public static class AchievementIds
     /// <summary>Entregarle al cliente especial (el enano bostero), que viene a lo sumo una vez por día.</summary>
     public const string SpecialCustomer = "ACH_SPECIAL_CUSTOMER";
 
+    // ── Contrarreloj ── ("terminar" = llegar al cierre sin 3 strikes ni cortar desde la pausa)
+    public const string TimeAttackFirst = "ACH_TA_FIRST";
+    public const string TimeAttackAll = "ACH_TA_ALL";
+    public const string TimeAttackRecord = "ACH_TA_RECORD";
+    public const string TimeAttackServed20 = "ACH_TA_SERVED_20";
+    public const string TimeAttackEveryone = "ACH_TA_EVERYONE";
+    public const string TimeAttackIncome4000 = "ACH_TA_INCOME_4000";
+    public const string TimeAttackLastCall = "ACH_TA_LAST_CALL";
+    public const string TimeAttackEdge = "ACH_TA_EDGE";
+
     /// <summary>Solo Modo Historia (incluye el tutorial).</summary>
     public static readonly string[] Story =
     {
@@ -61,6 +71,9 @@ public static class AchievementIds
     public static readonly string[] TimeAttack =
     {
         PerfectStreak5, PerfectStreak15,
+        TimeAttackFirst, TimeAttackAll, TimeAttackRecord,
+        TimeAttackServed20, TimeAttackEveryone, TimeAttackIncome4000,
+        TimeAttackLastCall, TimeAttackEdge,
     };
 
     /// <summary>True si el logro se puede ganar en ese modo.</summary>
@@ -101,4 +114,10 @@ public static class AchievementThresholds
     public const int DeliveriesMany = 1000;
     public const int TipsTotal = 5000;
     public const int NightsInRun = 7;
+
+    /// <summary>Clientes atendidos en una partida de Difícil (llegan 26 como máximo).</summary>
+    public const int TimeAttackServed = 20;
+    /// <summary>Ventas + propinas de una partida de Contrarreloj.</summary>
+    public const int TimeAttackIncome = 4000;
+    public const int TimeAttackEdgeStrikes = 2;
 }

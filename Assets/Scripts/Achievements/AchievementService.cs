@@ -232,6 +232,17 @@ public static class AchievementService
         RaiseStat(StatIds.BestStreak, report.PerfectStreak);
         if (report.PerfectStreak >= AchievementThresholds.PerfectStreakShort) Unlock(AchievementIds.PerfectStreak5);
         if (report.PerfectStreak >= AchievementThresholds.PerfectStreakLong) Unlock(AchievementIds.PerfectStreak15);
+
+        // Marcas de la partida: valen en el momento, aunque después no se termine.
+        if (IsTimeAttackDifficulty(TimeAttackDifficulty.Hard) &&
+            DayStats.ServedToday >= AchievementThresholds.TimeAttackServed)
+            Unlock(AchievementIds.TimeAttackServed20);
+
+        if (DayStats.TotalIncomeToday >= AchievementThresholds.TimeAttackIncome)
+            Unlock(AchievementIds.TimeAttackIncome4000);
+
+        if (DayClock.Instance != null && DayClock.Instance.HasClosed)
+            Unlock(AchievementIds.TimeAttackLastCall);
     }
 
     private static void HandleStoryDelivery(GameManager.DeliveryReport report)
@@ -259,9 +270,9 @@ public static class AchievementService
 
     private static void HandleNightFinished(GameManager.NightReport night)
     {
-        // Contrarreloj no tiene logros de fin de jornada todavía: solo manda su racha.
         if (GameSession.IsTimeAttack)
         {
+            HandleTimeAttackFinished(night);
             Flush();
             return;
         }
@@ -288,6 +299,33 @@ public static class AchievementService
             Unlock(AchievementIds.Comeback);
 
         Flush();
+    }
+
+    /// <summary>Fin de una partida de Contrarreloj. El récord ya quedó registrado cuando llega el evento.</summary>
+    private static void HandleTimeAttackFinished(GameManager.NightReport night)
+    {
+        TimeAttackPresetSO preset = GameSession.ActiveTimeAttackPreset;
+        if (night.Failed || preset == null)
+            return;
+
+        Unlock(AchievementIds.TimeAttackFirst);
+
+        if (TimeAttackRecords.GetRecord(TimeAttackDifficulty.Easy).HasRecord &&
+            TimeAttackRecords.GetRecord(TimeAttackDifficulty.Medium).HasRecord &&
+            TimeAttackRecords.GetRecord(TimeAttackDifficulty.Hard).HasRecord)
+            Unlock(AchievementIds.TimeAttackAll);
+
+        // La primera partida de una dificultad siempre es récord: superarlo pide una marca anterior.
+        if (GameSession.LastTimeAttackWasNewRecord &&
+            TimeAttackRecords.GetRecord(preset.difficulty).completedRuns > 1)
+            Unlock(AchievementIds.TimeAttackRecord);
+
+        // Todo cliente que se pierde suma un strike.
+        if (preset.difficulty != TimeAttackDifficulty.Easy && night.Strikes == 0 && night.Sales > 0f)
+            Unlock(AchievementIds.TimeAttackEveryone);
+
+        if (preset.difficulty == TimeAttackDifficulty.Hard && night.Strikes == AchievementThresholds.TimeAttackEdgeStrikes)
+            Unlock(AchievementIds.TimeAttackEdge);
     }
 
     private static void HandleSignal(TutorialSignal signal, TutorialSignalArgs args)
@@ -339,6 +377,11 @@ public static class AchievementService
         int quarter = threshold / 4;
         return value % quarter == 0;
     }
+
+    private static bool IsTimeAttackDifficulty(TimeAttackDifficulty difficulty) =>
+        GameSession.IsTimeAttack &&
+        GameSession.ActiveTimeAttackPreset != null &&
+        GameSession.ActiveTimeAttackPreset.difficulty == difficulty;
 
     private static FoodCatalogSO CurrentCatalog =>
         CoalConsumptionTracker.Instance != null ? CoalConsumptionTracker.Instance.Catalog : null;

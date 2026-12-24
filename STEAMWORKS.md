@@ -141,7 +141,7 @@ Nombres de API y umbrales: `AchievementIds.cs`. Textos en español e inglés:
 `Assets/Resources/Localization/Achievements.csv` (claves `achievement.<API>.name` / `.desc`). Esos
 textos los muestra Steam, no el juego: hay que cargarlos en el panel. El CSV es la fuente para copiarlos.
 
-### Lista (20 logros)
+### Lista (28 logros)
 
 Cada logro se gana en **un solo modo**. Las listas son `AchievementIds.Story` y `AchievementIds.TimeAttack`;
 `AchievementService` separa las reglas por modo y `Unlock` rechaza los del otro. Los stats también: todos
@@ -155,10 +155,10 @@ cuentan solo en Historia, salvo `STAT_BEST_STREAK`, que es de Contrarreloj.
 | `ACH_FIRST_BURN` | Carbonizado / Charred | Quemar un corte | `STAT_CUTS_BURNED` | No |
 | `ACH_FIRST_DELIVERY` | Primer cliente / First Customer | Primera entrega cobrada | | No |
 | `ACH_FULL_MENU` | Carta completa / Full Menu | Entregar todos los cortes de la ruta en una partida | | No |
-| `ACH_DELIVERIES_100` | Cien platos / A Hundred Plates | 100 entregas en total | `STAT_DELIVERIES` (0–100) | No |
-| `ACH_DELIVERIES_1000` | Leyenda de la ruta / Legend of the Road | 1000 entregas en total | `STAT_DELIVERIES` (0–1000) | No |
+| `ACH_DELIVERIES_100` | Cien platos / A Hundred Plates | 100 entregas en Modo Historia | `STAT_DELIVERIES` (0–100) | No |
+| `ACH_DELIVERIES_1000` | Leyenda de la ruta / Legend of the Road | 1000 entregas en Modo Historia | `STAT_DELIVERIES` (0–1000) | No |
 | `ACH_GREAT_TIP` | Propinón / Big Tipper | Una propina de nivel `Great` | | No |
-| `ACH_TIPS_5000` | Pozo de propinas / Tip Jar | $5000 de propinas en total | `STAT_TIPS_TOTAL` (0–5000) | No |
+| `ACH_TIPS_5000` | Pozo de propinas / Tip Jar | $5000 de propinas en Modo Historia | `STAT_TIPS_TOTAL` (0–5000) | No |
 | `ACH_FIRST_NIGHT` | Primera jornada / First Shift | Terminar una jornada (sin cortarla desde la pausa) | `STAT_NIGHTS_COMPLETED` | No |
 | `ACH_CLEAN_NIGHT` | Sin quejas / No Complaints | Jornada completa, con ventas y 0 strikes | | No |
 | `ACH_NIGHTS_7` | Una semana en la ruta / A Week on the Road | 7 jornadas en una misma partida | | No |
@@ -170,28 +170,26 @@ cuentan solo en Historia, salvo `STAT_BEST_STREAK`, que es de Contrarreloj.
 | `ACH_COMEBACK` | Remontada / Comeback | Estar a una noche de perder por strikes y cerrar bien | | Sí |
 | `ACH_SPECIAL_CUSTOMER` | La mitad más uno / A Very Special Guest | Entregarle (y cobrarle) al cliente especial, el enano bostero | | Sí |
 
-**Contrarreloj (2)**
+**Contrarreloj (10)**
 
 | API | Nombre (es / en) | Cómo se gana | Stat | ¿Oculto? |
 |---|---|---|---|---|
 | `ACH_PERFECT_STREAK_5` | En su punto / Cooked Just Right | 5 entregas perfectas seguidas en una partida | `STAT_BEST_STREAK` | No |
 | `ACH_PERFECT_STREAK_15` | Maestro parrillero / Grill Master | 15 entregas perfectas seguidas en una partida | `STAT_BEST_STREAK` | No |
 
-**Contrarreloj: propuestos, todavía sin implementar (8)**
+Los que siguen también son de Contrarreloj. Llegan como máximo 15 clientes en Fácil, 20 en Medio y 26 en
+Difícil. "Terminar" es llegar al cierre sin 3 strikes y sin cortar desde la pausa.
 
-Llegan como máximo 15 clientes en Fácil, 20 en Medio y 26 en Difícil. "Terminar" es llegar al cierre sin
-3 strikes y sin cortar desde la pausa.
-
-| API | Nombre (es / en) | Cómo se gana | Qué falta en el código | ¿Oculto? |
+| API | Nombre (es / en) | Cómo se gana | Stat | ¿Oculto? |
 |---|---|---|---|---|
-| `ACH_TA_FIRST` | Contra el reloj / Against the Clock | Terminar una partida | Nada | No |
-| `ACH_TA_ALL` | Las tres parrillas / Three Grills | Terminar en Fácil, Medio y Difícil | Nada (`TimeAttackRecords`) | No |
-| `ACH_TA_RECORD` | Contra vos mismo / Beat Yourself | Superar un récord propio | Distinguir el primer récord de uno superado | No |
-| `ACH_TA_SERVED_20` | Despacho exprés / Express Service | Atender 20 clientes en Difícil | Nada | No |
-| `ACH_TA_EVERYONE` | No se fue nadie / Nobody Left Hungry | Terminar en Medio o Difícil sin perder a ningún cliente | Nada | No |
-| `ACH_TA_INCOME_4000` | Caja llena / Full Register | Cobrar $4000 en una partida (calibrar jugando) | Nada | No |
-| `ACH_TA_LAST_CALL` | La última y nos vamos / Last Call | Entregar un pedido después de las 21:00 | Leer `DayClock.HasClosed` al entregar | No |
-| `ACH_TA_EDGE` | En la cuerda floja / On the Edge | Terminar en Difícil con 2 strikes | Nada | Sí |
+| `ACH_TA_FIRST` | Contra el reloj / Against the Clock | Terminar una partida | | No |
+| `ACH_TA_ALL` | Las tres parrillas / Three Grills | Terminar en Fácil, Medio y Difícil (usa los récords guardados) | | No |
+| `ACH_TA_RECORD` | Contra vos mismo / Beat Yourself | Superar un récord propio (la primera partida no cuenta) | | No |
+| `ACH_TA_SERVED_20` | Despacho exprés / Express Service | Atender 20 clientes en Difícil (vale en el momento) | | No |
+| `ACH_TA_EVERYONE` | No se fue nadie / Nobody Left Hungry | Terminar en Medio o Difícil con 0 strikes | | No |
+| `ACH_TA_INCOME_4000` | Caja llena / Full Register | Cobrar $4000 en una partida (vale en el momento; calibrar jugando) | | No |
+| `ACH_TA_LAST_CALL` | La última y nos vamos / Last Call | Entregar un pedido después de las 21:00 | | No |
+| `ACH_TA_EDGE` | En la cuerda floja / On the Edge | Terminar en Difícil con 2 strikes | | Sí |
 
 Stats (todos **INT**, *Set By: Client*): `STAT_DELIVERIES`, `STAT_TIPS_TOTAL`, `STAT_NIGHTS_COMPLETED`,
 `STAT_CUTS_BURNED`, `STAT_BEST_STREAK`.
@@ -210,6 +208,11 @@ Para revisar con balance:
 Ideas que quedaron afuera porque necesitan más ganchos: logros de sánguches y "una jornada sin
 limpiar ceniza".
 
+### Archivos para Steam (fuera del repo)
+
+Los CSV y los íconos que se suben al panel no se versionan. Los CSV se bajan y se suben desde la página de
+logros: primero *definitions* y después *localization*. No llevan íconos: se cargan a mano en cada logro.
+
 ### Cargarlos en Steamworks
 
 En partner.steamgames.com → *App Admin* → Parrilla 40 → **Stats & Achievements**:
@@ -226,8 +229,8 @@ En partner.steamgames.com → *App Admin* → Parrilla 40 → **Stats & Achievem
    - *Progress Stat* (opcional): en los que tienen stat con rango (0–100, 0–1000, 0–5000) elegir el
      stat y el rango. Así Steam muestra la barra de progreso. El código igual lo desbloquea al llegar.
    - *Achieved Icon* y *Unachieved Icon*: un ícono a color y uno apagado (en gris) por logro, JPG
-     cuadrado (Valve pide 256×256; revisen el tamaño que indica el formulario). **Son 40 imágenes
-     para el artista.**
+     cuadrado (Valve pide 256×256; revisen el tamaño que indica el formulario). **Son 56 imágenes
+     (28 × 2).**
 3. **Publish**: *App Admin* → pestaña **Publish** → *Prepare for Publishing* → *Publish to Steam*.
    **Sin publicar, los logros no existen para el cliente de Steam** y el juego los ignora (avisa en la consola).
 
@@ -327,7 +330,7 @@ Esto no bloquea la integración técnica.
 
 - [ ] Abrir el proyecto una vez y commitear `packages-lock.json` y el define `STEAMWORKS_NET` de `ProjectSettings.asset`
 - [ ] Stats cargados en Steamworks (5)
-- [ ] Logros cargados con textos es/en e íconos (20 × 2 íconos)
+- [ ] Logros cargados con textos es/en e íconos (28 × 2 íconos)
 - [ ] Stats & Achievements **publicados**
 - [ ] Probar en el editor con Steam abierto y resetear desde el menú
 - [ ] Depot, launch option e install folder configurados y publicados

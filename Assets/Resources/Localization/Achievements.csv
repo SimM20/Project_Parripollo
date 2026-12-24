@@ -43,3 +43,19 @@ achievement.ACH_PERFECT_STREAK_5.name,En su punto,Cooked Just Right
 achievement.ACH_PERFECT_STREAK_5.desc,Hacé 5 entregas perfectas seguidas en Contrarreloj.,Make 5 perfect deliveries in a row in Time Attack.
 achievement.ACH_PERFECT_STREAK_15.name,Maestro parrillero,Grill Master
 achievement.ACH_PERFECT_STREAK_15.desc,Hacé 15 entregas perfectas seguidas en Contrarreloj.,Make 15 perfect deliveries in a row in Time Attack.
+achievement.ACH_TA_FIRST.name,Contra el reloj,Against the Clock
+achievement.ACH_TA_FIRST.desc,Terminá una partida de Contrarreloj.,Finish a Time Attack run.
+achievement.ACH_TA_ALL.name,Las tres parrillas,Three Grills
+achievement.ACH_TA_ALL.desc,"Terminá Contrarreloj en Fácil, Medio y Difícil.","Finish Time Attack on Easy, Medium and Hard."
+achievement.ACH_TA_RECORD.name,Contra vos mismo,Beat Yourself
+achievement.ACH_TA_RECORD.desc,Superá tu propio récord en Contrarreloj.,Beat your own Time Attack record.
+achievement.ACH_TA_SERVED_20.name,Despacho exprés,Express Service
+achievement.ACH_TA_SERVED_20.desc,Atendé 20 clientes en una partida de Contrarreloj en Difícil.,Serve 20 customers in a single Time Attack run on Hard.
+achievement.ACH_TA_EVERYONE.name,No se fue nadie,Nobody Left Hungry
+achievement.ACH_TA_EVERYONE.desc,Terminá Contrarreloj en Medio o Difícil sin perder ningún cliente.,Finish Time Attack on Medium or Hard without losing a customer.
+achievement.ACH_TA_INCOME_4000.name,Caja llena,Full Register
+achievement.ACH_TA_INCOME_4000.desc,Cobrá $4000 en una partida de Contrarreloj.,Earn $4000 in a single Time Attack run.
+achievement.ACH_TA_LAST_CALL.name,La última y nos vamos,Last Call
+achievement.ACH_TA_LAST_CALL.desc,Entregá un pedido después del cierre en Contrarreloj.,Deliver an order after closing time in Time Attack.
+achievement.ACH_TA_EDGE.name,En la cuerda floja,On the Edge
+achievement.ACH_TA_EDGE.desc,Terminá Contrarreloj en Difícil con 2 strikes.,Finish Time Attack on Hard with 2 strikes.
