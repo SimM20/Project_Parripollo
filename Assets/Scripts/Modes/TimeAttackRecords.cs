@@ -57,6 +57,8 @@ public static class TimeAttackRecords
         float totalIncome,
         int bestPerfectStreak)
     {
+        // Si el guardado estaba tomado al abrirlo, el récord se compara contra el de disco y no contra uno vacío.
+        GameSaveFile.ResolveBlockedLoad();
         List<RecordEntry> entries = Store;
 
         int clampedServed = Mathf.Max(0, served);
@@ -96,6 +98,36 @@ public static class TimeAttackRecords
     public static void Reload()
     {
         GameSaveFile.Reload();
+    }
+
+    /// <summary>Suma a <paramref name="target"/> lo jugado aparte, quedándose con la mejor marca de cada dificultad.</summary>
+    internal static void MergeInto(List<RecordEntry> target, List<RecordEntry> played)
+    {
+        if (target == null || played == null)
+            return;
+
+        for (int i = 0; i < played.Count; i++)
+        {
+            RecordEntry other = played[i];
+            int index = FindIndex(target, other.difficulty);
+            if (index < 0)
+            {
+                target.Add(other);
+                continue;
+            }
+
+            RecordEntry merged = target[index];
+            if (other.bestServed > merged.bestServed ||
+                (other.bestServed == merged.bestServed && other.bestIncome > merged.bestIncome))
+            {
+                merged.bestServed = other.bestServed;
+                merged.bestIncome = other.bestIncome;
+            }
+
+            merged.bestPerfectStreak = Mathf.Max(merged.bestPerfectStreak, other.bestPerfectStreak);
+            merged.completedRuns += other.completedRuns;
+            target[index] = merged;
+        }
     }
 
     private static int FindIndex(List<RecordEntry> entries, TimeAttackDifficulty difficulty)

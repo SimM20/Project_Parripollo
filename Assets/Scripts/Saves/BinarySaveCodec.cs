@@ -3,7 +3,20 @@ using System.IO;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using UnityEngine;
+
+/// <summary>
+/// Resultado de leer un archivo de guardado. Distingue "no se pudo abrir" (bloqueo de antivirus o de la
+/// nube, permisos: el contenido puede estar sano) de "se leyó y no es válido" (corrupto o de otra versión).
+/// </summary>
+public enum SaveReadStatus
+{
+    Ok,
+    Missing,
+    Unreadable,
+    Rejected
+}
 
 /// <summary>
 /// Codec binario autenticado para archivos de guardado (.dat) de Parrilla 40.
@@ -22,6 +35,10 @@ public static class BinarySaveCodec
     private const int MinBlockSize = 16;
     private const int MinFileSize = 4 + 1 + IvSize + MinBlockSize + HmacSize;
     private const int MaxFileSize = 16 * 1024 * 1024; // 16 MB guard
+
+    // Un antivirus o la sincronización en la nube pueden tener el archivo tomado unos milisegundos.
+    private const int IoAttempts = 4;
+    private const int IoRetryDelayMs = 40;
 
     // Semillas internas separadas por dominio para derivar claves de 256 bits (cifrado vs autenticación)
     private static readonly byte[] SeedPartA =
@@ -135,23 +152,8 @@ public static class BinarySaveCodec
                 Directory.CreateDirectory(dir);
 
             string tempPath = filePath + ".tmp";
-            File.WriteAllBytes(tempPath, finalBuffer);
-            if (File.Exists(filePath))
-            {
-                try
-                {
-                    File.Replace(tempPath, filePath, null);
-                }
-                catch (Exception)
-                {
-                    File.Copy(tempPath, filePath, overwrite: true);
-                    File.Delete(tempPath);
-                }
-            }
-            else
-            {
-                File.Move(tempPath, filePath);
-            }
+            WriteAndFlush(tempPath, finalBuffer);
+            CommitTempFile(tempPath, filePath);
 
             return true;
         }
@@ -162,35 +164,110 @@ public static class BinarySaveCodec
         }
     }
 
-    public static bool TryReadFromFile(string filePath, Action<BinaryReader> readPayload, out string error)
+    /// <summary>
+    /// Reemplaza <paramref name="filePath"/> por el temporal ya completo y deja la versión anterior en
+    /// <c>.bak</c>. Lanza si no se pudo: en ese caso el temporal queda en disco con los datos nuevos.
+    /// </summary>
+    internal static void CommitTempFile(string tempPath, string filePath)
+    {
+        string backupPath = filePath + ".bak";
+
+        for (int attempt = 1; attempt <= IoAttempts; attempt++)
+        {
+            try
+            {
+                if (File.Exists(filePath))
+                    File.Replace(tempPath, filePath, backupPath);
+                else
+                    File.Move(tempPath, filePath);
+
+                return;
+            }
+            catch (Exception)
+            {
+                if (attempt < IoAttempts)
+                    Thread.Sleep(IoRetryDelayMs);
+            }
+        }
+
+        // Último recurso para discos que no soportan File.Replace. Que falle la copia de respaldo no
+        // impide guardar.
+        try
+        {
+            if (File.Exists(filePath))
+                File.Copy(filePath, backupPath, overwrite: true);
+        }
+        catch (Exception) { }
+
+        File.Copy(tempPath, filePath, overwrite: true);
+        File.Delete(tempPath);
+    }
+
+    private static void WriteAndFlush(string path, byte[] bytes)
+    {
+        using (var stream = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None))
+        {
+            stream.Write(bytes, 0, bytes.Length);
+            stream.Flush(true);
+        }
+    }
+
+    private static byte[] ReadAllBytesWithRetry(string filePath)
+    {
+        for (int attempt = 1; ; attempt++)
+        {
+            try
+            {
+                return File.ReadAllBytes(filePath);
+            }
+            catch (Exception) when (attempt < IoAttempts)
+            {
+                Thread.Sleep(IoRetryDelayMs);
+            }
+        }
+    }
+
+    public static SaveReadStatus ReadFromFile(string filePath, Action<BinaryReader> readPayload, out string error)
     {
         error = null;
 
         if (string.IsNullOrEmpty(filePath) || readPayload == null)
         {
             error = "Argumentos inválidos.";
-            return false;
+            return SaveReadStatus.Missing;
         }
 
         if (!File.Exists(filePath))
         {
             error = "Archivo inexistente.";
-            return false;
+            return SaveReadStatus.Missing;
         }
+
+        byte[] fileBytes;
+        try
+        {
+            fileBytes = new FileInfo(filePath).Length <= MaxFileSize
+                ? ReadAllBytesWithRetry(filePath)
+                : Array.Empty<byte>();
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+            return SaveReadStatus.Unreadable;
+        }
+
+        return TryDecode(fileBytes, readPayload, out error) ? SaveReadStatus.Ok : SaveReadStatus.Rejected;
+    }
+
+    private static bool TryDecode(byte[] fileBytes, Action<BinaryReader> readPayload, out string error)
+    {
+        error = null;
 
         try
         {
-            FileInfo info = new FileInfo(filePath);
-            if (info.Length < MinFileSize || info.Length > MaxFileSize)
-            {
-                error = "Tamaño de archivo inválido o corrupto.";
-                return false;
-            }
-
-            byte[] fileBytes = File.ReadAllBytes(filePath);
             if (fileBytes.Length < MinFileSize)
             {
-                error = "Archivo truncado.";
+                error = "Tamaño de archivo inválido o corrupto.";
                 return false;
             }
 

@@ -49,6 +49,15 @@ public class ShopSystem : MonoBehaviour
         CurrentTab = tab;
         OnTabChanged?.Invoke();
     }
+
+    private const string ShopSceneName = "EndScene";
+
+    /// <summary>
+    /// GameScene tiene su propio ShopSystem. Solo el de la tienda puede guardar "tienda pendiente": si lo hace
+    /// el otro, Continuar vuelve a la tienda en vez de a la mañana que ya arrancó.
+    /// </summary>
+    private bool IsShopScene => gameObject.scene.name == ShopSceneName;
+
     private void Start()
     {
         RunDefeatScreen defeatScreen = FindFirstObjectByType<RunDefeatScreen>(FindObjectsInactive.Include);
@@ -57,7 +66,7 @@ public class ShopSystem : MonoBehaviour
         OnPurchaseResult += (ok, _) =>
         {
             GamepadHaptics.Play(ok ? HapticEvent.PurchaseDone : HapticEvent.ActionRefused);
-            if (ok && GameSession.IsStory && (defeatScreen == null || defeatScreen.Reason == RunDefeatReason.None))
+            if (ok && IsShopScene && GameSession.IsStory && (defeatScreen == null || defeatScreen.Reason == RunDefeatReason.None))
                 StorySaveSystem.SavePendingShopState(catalog);
         };
 
@@ -69,7 +78,7 @@ public class ShopSystem : MonoBehaviour
         LocationProgression.ApplyUnlocks(catalog);
 
         // Autoguardado de tienda y evaluación de victoria del Modo Historia (2 noches tras comprar la última parada).
-        if (GameSession.IsStory && (defeatScreen == null || defeatScreen.Reason == RunDefeatReason.None))
+        if (IsShopScene && GameSession.IsStory && (defeatScreen == null || defeatScreen.Reason == RunDefeatReason.None))
         {
             StorySaveSystem.EvaluateVictoryAndSaveShopOnEntry(catalog);
         }

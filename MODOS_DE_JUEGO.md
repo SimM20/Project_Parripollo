@@ -137,12 +137,15 @@ Ubicación: **`Application.persistentDataPath/save.dat`** (en Windows: `%USERPRO
 - **Protección contra edición manual (`BinarySaveCodec.cs`)**:
   - No usa `JsonUtility` en disco ni `BinaryFormatter` (obsoleto/inseguro e incompatible con stripping de IL2CPP).
   - Serializa campo por campo con `BinaryWriter`/`BinaryReader` (`BinarySchemaVersion = 1`), comprime el stream con `DeflateStream`, lo cifra con **`AES-256-CBC`** usando un `IV` aleatorio de 16 bytes en cada guardado (`[Magic "P40B" (4B) | EnvelopeVer (1B) | IV (16B) | Ciphertext]`) y firma todo el bloque con **`HMAC-SHA256`** (32 bytes al final, esquema *Encrypt-then-MAC* con claves de 256 bits separadas para cifrado y MAC).
-  - Cualquier edición de un solo byte en un editor de texto o hexadecimal invalida el `HMAC-SHA256` en tiempo constante antes de descifrar y descarta el archivo adulterado sin crashear.
-  - La escritura es atómica (`archivo.dat.tmp` → copia con overwrite → borrado de `.tmp`).
+  - Cualquier edición de un solo byte en un editor de texto o hexadecimal invalida el `HMAC-SHA256` en tiempo constante antes de descifrar. El archivo rechazado no se borra: se aparta como `save.dat.corrupto-<fecha>` y se recupera `save.dat.bak`.
+  - La escritura es atómica (`save.dat.tmp` → `File.Replace`) y deja el guardado anterior en `save.dat.bak`. Un `.tmp` completo más nuevo que `save.dat` se adopta en la próxima carga.
+- **Fallas de disco (`GameSaveFile`)**:
+  - Si `save.dat` existe pero no se puede abrir (antivirus, sincronización), se reintenta y, mientras siga tomado, **no se escribe**. Al liberarse se combina con lo jugado y, si había campaña, queda una copia `save.dat.previo-<fecha>`.
+  - `GameSaveFile.Save()` devuelve `false` si no llegó al disco: el avance sigue en memoria y se reintenta en el próximo guardado, al abrir el selector de modo y al salir. `SaveNoticeToast` le avisa al jugador en todos los casos.
 - **Identificación estable de assets**: todos los ítems dentro del payload binario se referencian por `asset.name` (`"Chorizo"`, `"CoalData"`, `"Chimichurri"`, `"CoalBurnTimeUpgrade"`), nunca por `instanceID` de Unity.
 - **Campos clave de `StorySaveData`**:
   - `bool storyCompleted`: `true` permanente tras ganar la campaña.
-  - `bool hasPendingShop` + `StoryDaySnapshot pendingShopSnapshot`: foto tomada automáticamente al entrar a `EndScene` sin derrota y actualizada tras cada compra confirmada. Permite cerrar el juego estando en la tienda y que **CONTINUAR** abra directo `EndScene` con toda la economía hidratada.
+  - `bool hasPendingShop` + `StoryDaySnapshot pendingShopSnapshot`: foto tomada automáticamente al entrar a `EndScene` sin derrota (el `ShopSystem` de `GameScene` no guarda) y actualizada tras cada compra confirmada. Permite cerrar el juego estando en la tienda y que **CONTINUAR** abra directo `EndScene` con toda la economía hidratada.
   - `List<StoryDaySnapshot> dayCheckpoints`: lista ordenada `Día 1 .. Día N` con la foto inmutable al **inicio de cada mañana**.
 - **Hidratación de Singletons `DontDestroyOnLoad`**:
   - `EndScene` no contiene instancias propias de `PlayerWallet`, `CoalConsumptionTracker`, `CoolerSystem` ni `ToppingStock` (nacen en `GameScene`).

@@ -186,6 +186,7 @@ public static class StorySaveSystem
 
     public static void ResetForNewStory()
     {
+        GameSaveFile.ResolveBlockedLoad();
         GameSaveFile.Data.story = new StorySaveData();
         GameSaveFile.Save();
     }

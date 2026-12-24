@@ -74,3 +74,8 @@ story.timeline.empty,Todavía no hay días guardados.,No saved days yet.
 story.timeline.row_title,DÍA {0}  -  {1},DAY {0}  -  {1}
 story.timeline.row_latest,DÍA {0}  -  {1}  (ÚLTIMO),DAY {0}  -  {1}  (LATEST)
 story.timeline.row_detail,PLATA: ${0:N0}  -  CARNE EN HELADERA: {1} CORTES,MONEY: ${0:N0}  -  MEAT IN COOLER: {1} CUTS
+# Avisos de guardado (la fuente no tiene signos de exclamación ni de pregunta)
+save.notice.failed,No se pudo guardar,Could not save
+save.notice.blocked,No se pudo cargar la partida,Could not load the game
+save.notice.recovered,Se recuperó la partida guardada,Saved game recovered
+save.notice.lost,Partida guardada dañada,Saved game is damaged

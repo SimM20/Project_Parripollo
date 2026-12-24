@@ -122,8 +122,7 @@ public class ModeSelectPanelUI : MonoBehaviour
     public void Open()
     {
         confirmOverwriteArmed = false;
-        TimeAttackRecords.Reload();
-        StorySaveSystem.Reload();
+        GameSaveFile.Reload(); // historia y récords viven en el mismo archivo
         gameObject.SetActive(true);
         Refresh();
 
