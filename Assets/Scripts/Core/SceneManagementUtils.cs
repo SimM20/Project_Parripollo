@@ -168,7 +168,9 @@ public static class SceneManagementUtils
 
         if (!StorySaveSystem.RewindAndHydrateDay(dayNumber, resolved))
         {
-            RestartRunNow(resolved);
+            // Ese día no está en el guardado. Al menú y sin tocar nada: arrancar una historia nueva
+            // acá pisaría la partida del jugador.
+            ReturnToMainMenuNow();
             return;
         }
 

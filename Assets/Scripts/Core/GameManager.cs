@@ -623,6 +623,9 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public bool TryDeliverToCustomer(Customer customer)
     {
+        // El resultado del día ya se cerró: durante el fundido el plato vuelve al mostrador.
+        if (IsNightEnding) return false;
+
         DeliveryEvaluation eval = EvaluateDelivery(customer);
 
         if (!eval.accepted)

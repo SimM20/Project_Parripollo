@@ -669,7 +669,8 @@ public class CustomerSystem : MonoBehaviour
         // En Contrarreloj, llegar al 3er strike pierde la partida en el acto (corte inmediato, sin récord).
         if (GameSession.IsTimeAttack)
         {
-            if (nightEnded)
+            // IsNightEnding: cortada a mano, un strike durante el fundido no la convierte en derrota.
+            if (nightEnded || (GameManager.Instance != null && GameManager.Instance.IsNightEnding))
                 return;
 
             nightEnded = true;

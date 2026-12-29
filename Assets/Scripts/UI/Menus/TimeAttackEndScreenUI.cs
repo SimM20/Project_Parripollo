@@ -196,7 +196,7 @@ public class TimeAttackEndScreenUI : MonoBehaviour
                 ? Loc.Format("timeattack.end.failed_strikes.subtitle", endHour)
                 : abandoned
                     ? Loc.Format("timeattack.end.abandoned.subtitle", endHour)
-                    : Loc.Get("timeattack.end.completed.subtitle");
+                    : CompletedSubtitle();
         }
 
         PopulateCutIcons(preset != null ? preset.enabledCuts : null);
@@ -245,6 +245,19 @@ public class TimeAttackEndScreenUI : MonoBehaviour
             retryButtonLabel.text = Loc.Get("timeattack.end.retry");
         if (mainMenuButtonLabel != null)
             mainMenuButtonLabel.text = Loc.Get("timeattack.end.main_menu");
+    }
+
+    /// <summary>
+    /// Completar la jornada no es atender a todos: con 1 o 2 strikes también se llega al cierre.
+    /// </summary>
+    private static string CompletedSubtitle()
+    {
+        int missed = Mathf.Max(0, DayStats.CustomersToday - DayStats.ServedToday);
+        if (missed == 0) return Loc.Get("timeattack.end.completed.subtitle");
+
+        return Loc.Format(missed == 1
+            ? "timeattack.end.completed.subtitle_missed.one"
+            : "timeattack.end.completed.subtitle_missed", missed);
     }
 
     private void PopulateCutIcons(List<MeatCutSO> cuts)

@@ -1,8 +1,10 @@
+#if UNITY_EDITOR
 using UnityEngine;
 
 /// <summary>
 /// Script de verificación automatizada del Sistema de Feedback de Entrega y Reacción del Cliente.
 /// Valida reglas económicas, categorías visuales, pools de frases argentinas y congelamiento de paciencia.
+/// Corre sola al entrar en Play y cada falla sale como error en la consola. Solo existe en el editor.
 /// </summary>
 public static class CustomerFeedbackSelfCheck
 {
@@ -12,19 +14,14 @@ public static class CustomerFeedbackSelfCheck
     /// <summary>Corre todas las validaciones. Devuelve la cantidad de fallas.</summary>
     public static int Run()
     {
-        int passed = 0;
         int failed = 0;
 
         void Assert(bool condition, string testName)
         {
-            if (condition)
-            {
-                passed++;
-            }
-            else
-            {
-                failed++;
-            }
+            if (condition) return;
+
+            failed++;
+            Debug.LogError("[CustomerFeedbackSelfCheck] Falló: " + testName);
         }
 
         // 1. Validar Categorías
@@ -165,3 +162,4 @@ public static class CustomerFeedbackSelfCheck
         return failed;
     }
 }
+#endif

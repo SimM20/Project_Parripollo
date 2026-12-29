@@ -156,7 +156,7 @@ public class GrillSystem : MonoBehaviour
     {
         spawnedCoal = null;
 
-        GameObject prefabToUse = (coalData.coalPrefab != null) ? coalData.coalPrefab : coalPrefab;
+        GameObject prefabToUse = (coalData != null && coalData.coalPrefab != null) ? coalData.coalPrefab : coalPrefab;
 
         if (coalData == null || prefabToUse == null)
         {

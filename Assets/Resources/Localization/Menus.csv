@@ -35,7 +35,7 @@ pause.music,MÚSICA,MUSIC
 pause.resume,VOLVER A JUGAR,RESUME
 pause.end_day,TERMINAR JORNADA,END DAY
 pause.options,OPCIONES,OPTIONS
-pause.quit,SALIR DEL JUEGO,QUIT GAME
+pause.quit,MENÚ PRINCIPAL,MAIN MENU
 "# Diálogo de oferta del tutorial (GameScene, TutorialOfferController)"
 tutorial_offer.title,Tutorial,Tutorial
 tutorial_offer.body,Tal vez sea conveniente ver los controles si es tu primera vez jugando,"If it's your first time playing, it might be worth checking out the controls"
@@ -54,9 +54,9 @@ mode.timeattack.cuts,{0} CORTES,{0} CUTS
 mode.timeattack.record,RÉCORD: {0} CLIENTES - ${1:N0},BEST: {0} CUSTOMERS - ${1:N0}
 mode.timeattack.no_record,SIN RÉCORD TODAVÍA,NO RECORD YET
 timeattack.diff.easy,FÁCIL,EASY
-timeattack.diff.easy.desc,"Chorizo, Tira de asado y Paty","Chorizo, Short ribs and Burger patty"
+timeattack.diff.easy.desc,"Chorizo, Tira de asado y Paty","Chorizo, Tira de asado and Paty"
 timeattack.diff.medium,MEDIO,MEDIUM
-timeattack.diff.medium.desc,+ Vacío y Costillita de cerdo,+ Flank steak and Pork ribs
+timeattack.diff.medium.desc,+ Vacío y Costillita de cerdo,+ Vacío and Costillita de cerdo
 timeattack.diff.hard,DIFÍCIL,HARD
 timeattack.diff.hard.desc,Carta completa en parrilla,Full grill menu enabled
 # Modo Historia y Selector de Dias (Papers, Please timeline) - sin signos de exclamacion/pregunta por ParripolloPixel SDF

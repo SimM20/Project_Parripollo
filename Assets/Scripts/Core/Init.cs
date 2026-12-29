@@ -11,4 +11,10 @@ public class Init : MonoBehaviour
     {
         GameSettings.ApplyCurrent();
     }
+
+    // El mixer ignora los SetFloat hechos en el Awake de la primera escena.
+    private void Start()
+    {
+        GameSettings.ApplyVolumes();
+    }
 }

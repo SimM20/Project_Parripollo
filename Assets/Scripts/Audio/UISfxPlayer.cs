@@ -66,6 +66,7 @@ public sealed class UISfxPlayer : MonoBehaviour
             AudioSource voice = gameObject.AddComponent<AudioSource>();
             voice.playOnAwake = false;
             voice.spatialBlend = 0f;
+            voice.outputAudioMixerGroup = GameAudio.SfxGroup;
             voice.ignoreListenerPause = true; // el menú de pausa pausa el AudioListener
             voices[i] = voice;
         }

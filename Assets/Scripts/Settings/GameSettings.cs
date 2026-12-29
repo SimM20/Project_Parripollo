@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using UnityEngine;
 
@@ -18,6 +19,10 @@ public struct SettingsData
     public string language;
     /// <summary>Carteles del tutorial en la partida. Volver a prenderlos reinicia lo aprendido.</summary>
     public bool tutorialHints;
+    /// <summary>Volumen de la música, de 0 a 1 (menú principal y radio).</summary>
+    public float musicVolume;
+    /// <summary>Volumen de los efectos, de 0 a 1 (todo lo que no es música).</summary>
+    public float sfxVolume;
 
     public static SettingsData Defaults
     {
@@ -34,6 +39,8 @@ public struct SettingsData
                 inputMode = InputMode.Auto,
                 language = Loc.DetectSystemLanguage(),
                 tutorialHints = true,
+                musicVolume = 1f,
+                sfxVolume = 1f,
             };
         }
     }
@@ -42,7 +49,8 @@ public struct SettingsData
     {
         return resolutionWidth == other.resolutionWidth && resolutionHeight == other.resolutionHeight
             && displayMode == other.displayMode && targetFps == other.targetFps && vSync == other.vSync
-            && inputMode == other.inputMode && language == other.language && tutorialHints == other.tutorialHints;
+            && inputMode == other.inputMode && language == other.language && tutorialHints == other.tutorialHints
+            && Mathf.Approximately(musicVolume, other.musicVolume) && Mathf.Approximately(sfxVolume, other.sfxVolume);
     }
 }
 
@@ -68,12 +76,15 @@ public static class GameSettings
     private const string KeyLanguage = "Language";
     private const string KeyTutorialHints = "TutorialHints";
     private const string KeyTutorialDone = "TutorialDone";
+    private const string KeyMusicVolume = "MusicVolume";
+    private const string KeySfxVolume = "SfxVolume";
 
     /// <summary>Se aplicó una configuración nueva.</summary>
     public static event Action<SettingsData> OnApplied;
 
     private static SettingsData current;
     private static bool loaded;
+    private static bool volumesDirty;
     private static readonly Dictionary<string, string> extraKeys = new Dictionary<string, string>();
     private static readonly List<string> learnedHints = new List<string>();
 
@@ -113,6 +124,7 @@ public static class GameSettings
     private static void ResetStatics()
     {
         loaded = false;
+        volumesDirty = false;
         extraKeys.Clear();
         learnedHints.Clear();
         OnApplied = null;
@@ -136,6 +148,32 @@ public static class GameSettings
         Save();
     }
 
+    /// <summary>
+    /// Volúmenes de los sliders de la pausa: se escuchan en el acto pero no tocan el disco, porque el
+    /// slider llama en cada paso del arrastre. Al cerrar la pausa se guardan con <see cref="SaveVolumes"/>.
+    /// </summary>
+    public static void SetVolumes(float music, float sfx)
+    {
+        EnsureLoaded();
+        music = Mathf.Clamp01(music);
+        sfx = Mathf.Clamp01(sfx);
+        if (Mathf.Approximately(music, current.musicVolume) && Mathf.Approximately(sfx, current.sfxVolume)) return;
+
+        current.musicVolume = music;
+        current.sfxVolume = sfx;
+        volumesDirty = true;
+        GameAudio.ApplyVolumes(music, sfx);
+    }
+
+    /// <summary>Vuelve a mandar al mixer los volúmenes guardados. Lo llama <c>Init</c> en su Start.</summary>
+    public static void ApplyVolumes() => GameAudio.ApplyVolumes(Current.musicVolume, Current.sfxVolume);
+
+    /// <summary>Escribe los volúmenes en init.cfg si cambiaron desde la última vez.</summary>
+    public static void SaveVolumes()
+    {
+        if (volumesDirty) Save();
+    }
+
     private static void Apply(SettingsData data)
     {
         // Sin cambios no se reaplica: SetResolution puede parpadear la ventana (Init corre en cada vuelta al menú).
@@ -149,6 +187,8 @@ public static class GameSettings
         Application.targetFrameRate = data.vSync || data.targetFps <= 0 ? -1 : data.targetFps;
 
         InputManager.SetInputMode(data.inputMode);
+
+        GameAudio.ApplyVolumes(data.musicVolume, data.sfxVolume);
 
         Loc.SetLanguage(data.language);
 
@@ -222,6 +262,10 @@ public static class GameSettings
             current.language = Loc.Resolve(languageText);
         if (values.TryGetValue(KeyTutorialHints, out string hintsText) && bool.TryParse(hintsText, out bool hints))
             current.tutorialHints = hints;
+        if (TryGetVolume(values, KeyMusicVolume, out float music))
+            current.musicVolume = music;
+        if (TryGetVolume(values, KeySfxVolume, out float sfx))
+            current.sfxVolume = sfx;
         if (values.TryGetValue(KeyTutorialDone, out string doneText))
         {
             foreach (string hintId in doneText.Split(','))
@@ -254,11 +298,14 @@ public static class GameSettings
                 writer.WriteLine($"{KeyInputMode}={current.inputMode}");
                 writer.WriteLine($"{KeyLanguage}={current.language}");
                 writer.WriteLine($"{KeyTutorialHints}={current.tutorialHints.ToString().ToLowerInvariant()}");
+                writer.WriteLine($"{KeyMusicVolume}={current.musicVolume.ToString("0.###", CultureInfo.InvariantCulture)}");
+                writer.WriteLine($"{KeySfxVolume}={current.sfxVolume.ToString("0.###", CultureInfo.InvariantCulture)}");
                 writer.WriteLine($"{KeyTutorialDone}={string.Join(",", learnedHints)}");
 
                 foreach (var pair in extraKeys)
                     writer.WriteLine($"{pair.Key}={pair.Value}");
             }
+            volumesDirty = false;
         }
         catch (Exception e)
         {
@@ -270,7 +317,20 @@ public static class GameSettings
     {
         return key == KeyTargetFps || key == KeyResolutionX || key == KeyResolutionY || key == KeyLegacyFullscreen
             || key == KeyDisplayMode || key == KeyVSync || key == KeyInputMode || key == KeyLanguage
-            || key == KeyTutorialHints || key == KeyTutorialDone;
+            || key == KeyTutorialHints || key == KeyTutorialDone || key == KeyMusicVolume || key == KeySfxVolume;
+    }
+
+    // Con punto decimal siempre: la coma de un Windows en español no tiene que cambiar el archivo.
+    private static bool TryGetVolume(Dictionary<string, string> values, string key, out float value)
+    {
+        value = 0f;
+        if (!values.TryGetValue(key, out string text)
+            || !float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value)
+            || float.IsNaN(value))
+            return false;
+
+        value = Mathf.Clamp01(value);
+        return true;
     }
 
     private static bool TryGetInt(Dictionary<string, string> values, string key, out int value)

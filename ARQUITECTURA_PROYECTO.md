@@ -2,6 +2,12 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-29** (rama `feature/game-modes`) — **mixer de audio y volúmenes**.
+> `Resources/GameAudioMixer.mixer`: Master → `Music` (menú principal y radio) y `SFX` (el resto), con `MusicVolume` y `SfxVolume`
+> expuestos. `Audio/GameAudio.cs` da los grupos y aplica los volúmenes; los sliders de la pausa los guardan en `init.cfg`.
+> ⚠️ Todo `AudioSource` nuevo necesita su grupo; no usar `AudioListener.volume`. En la burbuja de pedido, los nombres largos
+> van en dos renglones (`TitleFontSize` 1.5). Con la noche cerrándose (`IsNightEnding`) no se aceptan entregas, y cargar un
+> día que no está en el guardado vuelve al menú sin tocarlo.
 > Última actualización parcial: **2026-12-22** (rama `feature/game-modes`) — **Modo Historia, Modo Contrarreloj y guardado binario unificado (`save.dat`)** (detalle completo y guía de handoff en `MODOS_DE_JUEGO.md`).
 > Ambos modos comparten las escenas `MainMenuScene` → `GameScene` ↔ `EndScene` mediante `Modes/GameSession.cs` y `Resources/GameModeCatalog.asset` (`GameModeCatalogSO`).
 > · **Selector de modo (`UI/Menus/ModeSelectPanelUI.cs`)**: el botón *Jugar* del menú principal abre un panel de dos columnas: **Modo Historia** (*Continuar*, *Cargar Día* vía `StoryTimelineModalUI` o *Nueva Historia*) y **Contrarreloj** (*Fácil — 3 cortes*, *Medio — 5 cortes*, *Difícil — 8 cortes*, configurados en `Data/Modes/TimeAttack_*.asset` con su mejor marca personal).
@@ -568,7 +574,7 @@ Assets/Scripts/
 | **UI/Menus/Options/** | `OptionsMenuPanel` (cambios pendientes hasta *Aplicar*) y `OptionSelectorUI` (fila con flechas, en vez de Dropdown para que ande con la navegación del gamepad). Prefab `Prefabs/UI/OptionsPanel.prefab` | `OptionsMenuPanel.cs`, `OptionSelectorUI.cs` |
 | **UI/Panels/StockPanel/** | Panel izquierdo: estado y layout (`StockPanelController : SlidingPanel`), celda-interruptor (`StockPanelSlot`), stock en la mano → parrilla (`StockPlacementMode`), pestaña (`StockPanelTab`) | `StockPanelController.cs`, `StockPanelSlot.cs`, `StockPlacementMode.cs`, `StockPanelTab.cs` |
 | **UI/Panels/ToppingsPanel/** | Panel derecho: hospeda los GameObjects reales de panes/guarniciones/frascos y los acomoda en grilla (`ToppingsPanelController : SlidingPanel`) | `ToppingsPanelController.cs` |
-| **Audio/** | `AudioManager` (singleton de sesión: clips de feedback y efectos). Botones de UI: `UIButtonSound` va en cada `Button` (press/back, hover sí/no) y `UISfxPlayer` (DDOL, se crea solo desde `Resources/UISfxPlayer.prefab`: clips, volumen y variación de pitch) reproduce. **Todo botón nuevo necesita su `UIButtonSound`** | `AudioManager.cs`, `UIButtonSound.cs`, `UISfxPlayer.cs` |
+| **Audio/** | `AudioManager` (singleton de sesión: clips de feedback y efectos). Botones de UI: `UIButtonSound` va en cada `Button` (press/back, hover sí/no) y `UISfxPlayer` (DDOL, se crea solo desde `Resources/UISfxPlayer.prefab`: clips, volumen y variación de pitch) reproduce. **Todo botón nuevo necesita su `UIButtonSound`**. `GameAudio` (estática): grupos `Music` / `SFX` del mixer y volúmenes | `GameAudio.cs`, `AudioManager.cs`, `UIButtonSound.cs`, `UISfxPlayer.cs` |
 | **Audio/Radio/** | `Radio` (el objeto del mostrador que activa la mejora `RadioUpgrade`: prender/apagar, lista de canciones, salto al ritmo) y `RadioStation` (emisora DDOL creada en runtime: elige, encadena y funde las canciones) | `Radio.cs`, `RadioStation.cs` |
 | **Feel/** | Solo presentación, sin lógica de juego. `FeelEase` (curvas), `ScalePunch` (golpe/pop de escala para transforms **sin collider**), `SpriteGhost` (copia pooleada de un sprite que se anima y desaparece), `SettleOffset` (corrimiento visual que se apaga solo, para piezas con collider compensado), `UIPopIn` (entrada de ventanas de UI), `SceneFadeIn` (fundido de salida y entrada de escena, se crea solo), `MainMenuIntro` (amanecer + entrada del menú principal, ver 4.1) | `SpriteGhost.cs`, `SettleOffset.cs`, `ScalePunch.cs`, `UIPopIn.cs` |
 | **Editor/** | `UpgradeStateResetter`: al salir de Play devuelve `UpgradeSO.currentLevel = 0` y restaura los `CoalSO`. Simuladores de economía (`EconomySimulator`, `ResourceBalanceSimulator`, leen `Data/Config/*.asset` por ruta) y `LocalizationTools` | `UpgradeStateResetter.cs`, `EconomySimulator.cs`, `LocalizationTools.cs` |
@@ -1694,7 +1700,7 @@ del redondeo y del piso de `$1`. Único llamador: `GameManager.EvaluateDelivery`
 
 `CustomerFeedbackSelfCheck` (`Customers/`, `[RuntimeInitializeOnLoadMethod]`) **assertea estos montos
 con `mult` por defecto (`1`)** sobre `basePrice = 1000`. No es donde se calcula la propina: es un test
-que corre solo al entrar en Play. Si cambian los porcentajes, hay que actualizar sus asserts.
+que corre solo al entrar en Play, **solo en el editor**, y cada falla sale como `LogError` con su nombre. Si cambian los porcentajes, hay que actualizar sus asserts.
 
 ⚠️ `CalculateTip` y las constantes `TipPercentOfPrice` / `MinimumPerfectTip` son **código muerto**:
 quedaron de la fórmula vieja de propina. `tipEligible` de `CutResult` tampoco lo lee nadie.
@@ -2919,18 +2925,22 @@ frame. El sprite quieto sigue en uso: da el tamaño del vehículo al entrar.
 #### `GameSettings` — `Settings/GameSettings.cs` · estática
 ```csharp
 struct SettingsData { resolutionWidth, resolutionHeight, FullScreenMode displayMode, int targetFps /* <= 0 = sin límite */,
-                      bool vSync, InputMode inputMode, string language /* "es", "en" */, bool tutorialHints;
+                      bool vSync, InputMode inputMode, string language /* "es", "en" */, bool tutorialHints,
+                      float musicVolume, float sfxVolume /* 0..1 */;
                       static Defaults; bool Equals(SettingsData) }
 static SettingsData Current;               // carga perezosa de init.cfg en el primer acceso
 static void ApplyCurrent();                // Init.Awake
 static void ApplyAndSave(SettingsData);    // botón Aplicar del menú de opciones
+static void SetVolumes(float music, float sfx);  // sliders de la pausa: se escucha ya, sin tocar el disco
+static void SaveVolumes();                 // al cerrarse la pausa, solo si cambiaron
+static void ApplyVolumes();                // Init.Start: el mixer ignora los SetFloat del Awake de la primera escena
 static event Action<SettingsData> OnApplied;
 static IReadOnlyList<string> LearnedHints;                // ids de los carteles del tutorial ya aprendidos
 static void SaveLearnedHints(IEnumerable<string> ids);    // la reemplaza y guarda (la llama TutorialProgress)
 ```
 `init.cfg` (`persistentDataPath`) sigue siendo `Clave=Valor`: `ResolutionX`, `ResolutionY`, `DisplayMode`
 (`ExclusiveFullScreen`/`FullScreenWindow`/`Windowed`), `TargetFPS`, `VSync`, `InputMode`, `Language`, `TutorialHints`
-(`true`/`false`) y `TutorialDone` (ids separados por coma). El `Fullscreen=true/false`
+(`true`/`false`), `MusicVolume` / `SfxVolume` (0 a 1, punto decimal) y `TutorialDone` (ids separados por coma). El `Fullscreen=true/false`
 viejo se sigue leyendo si falta `DisplayMode`. Claves desconocidas se conservan al reescribir. Sin archivo, se crea con
 los defaults: **resolución nativa del monitor**, sin bordes, VSync **sí** (lo mismo que ya tenía el Quality `Ultra`),
 120 FPS, control `Auto`, **idioma del sistema** (`Loc.DetectSystemLanguage`: el del SO si hay columna para él, si no inglés)

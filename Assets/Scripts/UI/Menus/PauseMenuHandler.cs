@@ -65,18 +65,20 @@ public class PauseMenuHandler : MonoBehaviour
             if (go != null) go.SetActive(visible);
     }
 
-    private void ChangeSFXValue(float value)
+    // Cada pausa muestra el volumen real, aunque el menú sea una instancia nueva (otra jornada).
+    private void OnEnable()
     {
-        if (!sFXSlider) return;
-        AudioListener.volume = value;
+        SettingsData settings = GameSettings.Current;
+        if (sFXSlider != null) sFXSlider.SetValueWithoutNotify(settings.sfxVolume);
+        if (musicSlider != null) musicSlider.SetValueWithoutNotify(settings.musicVolume);
     }
 
-    private void ChangeMusicValue(float value)
-    {
-        if (!musicSlider) return;
-        return;
-        // Need to implement mixer groups! It cant be used yet.
-    }
+    // Al cerrar la pausa, volver al menú o salir del juego.
+    private void OnDisable() => GameSettings.SaveVolumes();
+
+    private void ChangeSFXValue(float value) => GameSettings.SetVolumes(GameSettings.Current.musicVolume, value);
+
+    private void ChangeMusicValue(float value) => GameSettings.SetVolumes(value, GameSettings.Current.sfxVolume);
 
     private void EndGame()
     {

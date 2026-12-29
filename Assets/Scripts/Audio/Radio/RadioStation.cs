@@ -109,6 +109,7 @@ public sealed class RadioStation : MonoBehaviour
         source.loop = false;
         source.spatialBlend = 0f;
         source.volume = 0f;
+        source.outputAudioMixerGroup = GameAudio.MusicGroup;
         source.ignoreListenerPause = false; // el menú de pausa la pausa con el resto del audio
     }
 

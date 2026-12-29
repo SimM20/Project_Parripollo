@@ -59,6 +59,13 @@ public class CustomerOrderBubble : MonoBehaviour
              "esquina inferior derecha, montado sobre el borde, en los dos estados.")]
     [SerializeField] private float actionGlyphSize = 0.34f;
 
+    // Tope de letra del nombre del corte. Los largos entran en 1.2-1.25: con un tope mas alto los cortos
+    // ("Paty") quedan desproporcionados al lado.
+    private const float TitleFontSize = 1.5f;
+
+    // Alto de la caja del nombre: de arriba del panel hasta la fila de iconos de la base.
+    private const float TitleHeight = 0.4f;
+
     private Transform contentRoot;
     private SpriteRenderer actionGlyphRenderer;
     private SpriteRenderer panelRenderer;
@@ -494,10 +501,10 @@ public class CustomerOrderBubble : MonoBehaviour
 
         if (titleText != null)
         {
-            titleText.rectTransform.sizeDelta = new Vector2(Mathf.Max(0.2f, textWidth), Mathf.Lerp(0.42f, 0.4f, eased));
+            titleText.rectTransform.sizeDelta = new Vector2(Mathf.Max(0.2f, textWidth), TitleHeight);
             titleText.transform.localPosition = new Vector3(
                 textLeft + textWidth * 0.5f,
-                Mathf.Lerp(halfH - 0.28f, halfH - 0.26f, eased),
+                halfH - 0.05f - TitleHeight * 0.5f,
                 -0.02f);
             titleText.color = titleColor;
             titleText.sortingOrder = order + 3;
@@ -605,10 +612,11 @@ public class CustomerOrderBubble : MonoBehaviour
         iconGo.transform.SetParent(contentRoot, false);
         iconRenderer = iconGo.AddComponent<SpriteRenderer>();
 
-        titleText = WorldBubbleStyle.CreateText(contentRoot, "Title", 2.6f, FontStyles.Bold, TextAlignmentOptions.Left);
-        // El nombre del corte va siempre en un renglon: con wrap, "Tira de asado" se parte
-        // en dos y el segundo renglon se le monta a la fila de iconos.
-        titleText.enableWordWrapping = false;
+        titleText = WorldBubbleStyle.CreateText(contentRoot, "Title", TitleFontSize, FontStyles.Bold, TextAlignmentOptions.Left);
+        // Un nombre largo ("Costillita de cerdo") pasa a dos renglones en vez de achicarse o cortarse.
+        // No se le monta a la fila de iconos porque la caja termina arriba de ella (ApplyLayout) y el
+        // autosize de TMP hace entrar los dos renglones en ese alto.
+        titleText.enableWordWrapping = true;
 
         detailText = WorldBubbleStyle.CreateText(contentRoot, "Detail", 1.9f, FontStyles.Normal, TextAlignmentOptions.TopLeft);
 

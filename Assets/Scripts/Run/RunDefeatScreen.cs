@@ -237,9 +237,9 @@ public class RunDefeatScreen : MonoBehaviour
 
         if (deficitText != null)
         {
-            // Si se perdió por la racha y la economía estaba sana, hablar de plata faltante
-            // confunde el motivo real.
-            bool economyIsFine = Reason == RunDefeatReason.StrikeStreak && status.MeetsMinimums;
+            // Si se perdió por la racha y la plata alcanzaba para completar lo que faltaba, hablar de
+            // plata faltante confunde el motivo real (y decía "te faltaban $0").
+            bool economyIsFine = Reason == RunDefeatReason.StrikeStreak && status.CanContinue;
 
             deficitText.gameObject.SetActive(!economyIsFine);
 
