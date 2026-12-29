@@ -176,11 +176,17 @@ public static class GameSettings
 
     private static void Apply(SettingsData data)
     {
+        Vector2Int size = LimitToDesignAspect(data.resolutionWidth, data.resolutionHeight);
+
+        // Las barras las pone Unity solo en ventana sin bordes: en exclusiva el monitor podría estirar la imagen.
+        FullScreenMode displayMode = data.displayMode;
+        if (size.x != data.resolutionWidth && displayMode == FullScreenMode.ExclusiveFullScreen)
+            displayMode = FullScreenMode.FullScreenWindow;
+
         // Sin cambios no se reaplica: SetResolution puede parpadear la ventana (Init corre en cada vuelta al menú).
-        bool screenChanged = Screen.width != data.resolutionWidth || Screen.height != data.resolutionHeight
-                             || Screen.fullScreenMode != data.displayMode;
-        if (screenChanged && data.resolutionWidth > 0 && data.resolutionHeight > 0)
-            Screen.SetResolution(data.resolutionWidth, data.resolutionHeight, data.displayMode);
+        bool screenChanged = Screen.width != size.x || Screen.height != size.y || Screen.fullScreenMode != displayMode;
+        if (screenChanged && size.x > 0 && size.y > 0)
+            Screen.SetResolution(size.x, size.y, displayMode);
 
         // Con VSync Unity ignora targetFrameRate: el tope lo pone el monitor.
         QualitySettings.vSyncCount = data.vSync ? 1 : 0;
@@ -193,6 +199,21 @@ public static class GameSettings
         Loc.SetLanguage(data.language);
 
         OnApplied?.Invoke(data);
+    }
+
+    /// <summary>
+    /// Resolución a la que se dibuja. El juego está armado para 16:9: si la elegida es más ancha (21:9, 32:9)
+    /// se usa el 16:9 de esa altura y Unity completa los costados con barras negras. Las más cuadradas quedan
+    /// igual, las resuelve <see cref="AspectCamera"/>. La opción elegida se guarda sin tocar.
+    /// </summary>
+    public static Vector2Int LimitToDesignAspect(int width, int height)
+    {
+        const float designAspect = 16f / 9f;
+        const float tolerance = 1.01f; // 1366x768 y parecidas son 16:9 con redondeo.
+
+        return height > 0 && width > height * designAspect * tolerance
+            ? new Vector2Int(Mathf.RoundToInt(height * designAspect), height)
+            : new Vector2Int(width, height);
     }
 
     // ── Archivo ──

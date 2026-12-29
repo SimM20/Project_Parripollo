@@ -2,6 +2,13 @@
 
 > Documentación técnica de referencia. Objetivo: entender el proyecto sin leer los scripts.
 > Última revisión completa contra el código: **2026-09-21** (rama `merge-strikes-rota-cambios`, commit `458edca`).
+> Última actualización parcial: **2026-12-29** (rama `feature/game-modes`) — **pantallas más cuadradas que 16:9** (16:10, Mac, 4:3).
+> `Core/AspectCamera.cs` se agrega solo a la cámara principal de cada escena: abre la vista hasta que entra el ancho de 16:9, con el
+> borde de abajo fijo; lo que se ve de más es cielo (`DayCycleBackground.ExtendSkyTo` estira el hijo `CieloCenit`, que se tiene que
+> llamar así en todo fondo). En 16:9 no cambia nada. `Core/TopEdgeAnchor.cs` va en lo que esté pegado arriba en mundo (hoy, `HudCanvas`).
+> ⚠️ Todo `CanvasScaler` de pantalla va con 1920x1080 y `Screen Match Mode = Expand`.
+> **Más anchas que 16:9** (21:9, 32:9): barras negras a los costados. `GameSettings.LimitToDesignAspect` pide el 16:9 de esa altura y las
+> barras las pone Unity (ventana sin bordes; la exclusiva pasa a ese modo). En el editor no se ven: ahí Unity ignora `SetResolution`.
 > Última actualización parcial: **2026-12-29** (rama `feature/game-modes`) — **mixer de audio y volúmenes**.
 > `Resources/GameAudioMixer.mixer`: Master → `Music` (menú principal y radio) y `SFX` (el resto), con `MusicVolume` y `SfxVolume`
 > expuestos. `Audio/GameAudio.cs` da los grupos y aplica los volúmenes; los sliders de la pausa los guardan en `init.cfg`.
@@ -2263,8 +2270,8 @@ Layout (referencia 1920×1080, fondo `PauseMenubg` con la puerta a la derecha):
   "Siguiente", y el borde derecho alineado con `MoneyPlate`). Sub-`Canvas` + `GraphicRaycaster` propios (cambia seguido,
   no reconstruye el canvas grande). Chapa `Panel_Ruta_Noche` sliced como las tarjetas, título "CARRITO", `ScrollRect`
   vertical (`RectMask2D`, `VerticalLayoutGroup`, scrollbar clonada de la grilla, se oculta sola), aviso de vacío y
-  "SUBTOTAL" en Bungee amarilla. ⚠️ Pensado para 16:9: con `matchWidthOrHeight = 0.5`, en 16:10 el canvas mide ~1821
-  de ancho y el carrito pisa el borde derecho de la grilla.
+  "SUBTOTAL" en Bungee amarilla. Con `Screen Match Mode = Expand` el canvas nunca
+  mide menos de 1920 de ancho: en 16:10 y 4:3 el carrito ya no pisa la grilla.
 
 - **Ticket de anoche (`ShopContent/MeatTicket`, desde 2026-12-01):** columna izquierda, anclado arriba a la
   izquierda en `(40, -134)`, 280 de ancho y alto según el contenido (`VerticalLayoutGroup` + `ContentSizeFitter`).

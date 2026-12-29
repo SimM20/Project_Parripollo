@@ -55,6 +55,13 @@ public class DayCycleBackground : MonoBehaviour
     /// <summary>Hora que muestra el fondo ahora. Durante un salto va por detrás del reloj.</summary>
     public float VisualHour { get; private set; }
 
+    // Capa de arriba del cielo. Se llama igual en el fondo de todas las paradas.
+    private const string ZenithName = "CieloCenit";
+    private const float SkyMargin = 0.1f;
+
+    private Vector2 zenithSize;
+    private Vector3 zenithPosition;
+
     private IDayCycleVisual[] visuals;
     private float lastAppliedHour = float.NaN;
     private bool hasScriptedHour;
@@ -88,6 +95,28 @@ public class DayCycleBackground : MonoBehaviour
 
     /// <summary>Vuelve a la hora del reloj o a <see cref="fallbackHour"/>.</summary>
     public void ClearScriptedHour() => hasScriptedHour = false;
+
+    /// <summary>
+    /// Estira el cielo hasta esa altura del mundo; nunca lo achica respecto del original. Lo usa
+    /// <see cref="AspectCamera"/> en pantallas más cuadradas que 16:9, donde se ve más arriba.
+    /// </summary>
+    public void ExtendSkyTo(float worldTop)
+    {
+        Transform zenith = transform.Find(ZenithName);
+        if (zenith == null || !zenith.TryGetComponent(out SpriteRenderer sky)) return;
+
+        if (zenithSize == Vector2.zero)
+        {
+            zenithSize = sky.size;
+            zenithPosition = zenith.position;
+        }
+
+        // Pivote al centro: crece la mitad para cada lado, así que sube esa mitad y el pie no se mueve.
+        float scale = zenith.lossyScale.y;
+        float extra = Mathf.Max(0f, worldTop + SkyMargin - (zenithPosition.y + zenithSize.y * scale * 0.5f));
+        sky.size = zenithSize + Vector2.up * (extra / scale);
+        zenith.position = zenithPosition + Vector3.up * (extra * 0.5f);
+    }
 
     private void Awake()
     {

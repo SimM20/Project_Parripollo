@@ -10773,6 +10773,7 @@ GameObject:
   - component: {fileID: 1219608612}
   - component: {fileID: 1219608611}
   - component: {fileID: 1219608615}
+  - component: {fileID: 1219608616}
   m_Layer: 5
   m_Name: HudCanvas
   m_TagString: Untagged
@@ -10907,6 +10908,18 @@ MonoBehaviour:
     offsetFromPayment: {x: 0, y: 0.1, z: 0}
     greatExtraHoldSeconds: 0.25
     maxOnScreen: 3
+--- !u!114 &1219608616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219608610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd05bd67d9bfc49739e12253ce1225f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1228276919 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6338182058511020721, guid: 9491b763193b0954487dedc1580658d3, type: 3}
@@ -13494,7 +13507,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
