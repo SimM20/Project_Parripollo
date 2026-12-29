@@ -47,7 +47,7 @@ public static class AchievementService
         get
         {
 #if !DISABLESTEAMWORKS
-            if (SteamBootstrap.IsInitialized) return steamBackend;
+            if (SteamBootstrap.IsInitialized && SteamConfig.UsesSteamAchievements) return steamBackend;
 #endif
             return localBackend;
         }

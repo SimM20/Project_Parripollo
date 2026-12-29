@@ -169,7 +169,7 @@ public class SteamBootstrap : MonoBehaviour
 
         CheckOwnership();
 
-        Debug.Log("[Steam] Inicializado. App ID " + SteamUtils.GetAppID() +
+        Debug.Log("[Steam] Inicializado (" + SteamConfig.Variant + "). App ID " + SteamUtils.GetAppID() +
                   " | Usuario: " + SteamFriends.GetPersonaName() + " | " + Ownership);
     }
 

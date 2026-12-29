@@ -6,6 +6,9 @@ El código está en `Assets/Scripts/Platform/Steam/`, `Assets/Scripts/Achievemen
 > **App ID: 5636520** (confirmado en el panel de Steamworks), cargado en
 > `Assets/Scripts/Platform/Steam/SteamConfig.cs`. El editor genera `steam_appid.txt` con ese número
 > al abrir Unity. El depot por defecto es el App ID + 1 (**5636521**).
+>
+> El **Playtest es otra app: 6022500**. La demo también va a tener la suya, todavía sin crear. Ver
+> *Builds para Steam* en la sección 2.
 
 ---
 
@@ -70,6 +73,24 @@ se abre con doble clic). Lo maneja `SteamBuildGuard`:
 
 Además, una build de release con `AppId = 0` falla con un mensaje que explica qué hacer.
 
+### Builds para Steam (juego, Playtest y demo)
+
+Menú **Parripollo → Steam → SteamBuild** (`Editor/Steam/SteamBuild.cs`). Pide una carpeta y genera una
+build de Windows de release con el App ID que corresponde:
+
+| Opción | App ID (en `SteamConfig`) | Define | Logros | Carpeta por defecto |
+|---|---|---|---|---|
+| Playtest | 6022500 | `STEAM_PLAYTEST` | No (backend local) | `Builds/Steam/Playtest` |
+| Demo | `DemoAppId`, en 0 hasta crear la app | `STEAM_DEMO` | No (backend local) | `Builds/Steam/Demo` |
+| Release | 5636520 | ninguno | Steam | `Builds/Steam/Release` |
+
+- El define vale solo para esa build. **No agregarlo a Player Settings:** el menú frena si lo encuentra ahí.
+- Una build del juego no sirve para el Playtest: al abrirse le pediría a Steam la app 5636520, que el tester no tiene.
+- Con `DemoAppId` en 0, *Demo* no hace la build y avisa dónde cargar el número.
+- Para que algo cambie según la app, en el código: `SteamConfig.Variant`. Hoy la demo tiene el contenido completo.
+- Las tres guardan la partida en la misma carpeta de la PC (sale de *Company Name* y *Product Name*).
+- Una build hecha desde *Build Settings* es siempre la del juego.
+
 ### Build sin Steam (muestras, profes, itch.io)
 
 **Una build de release normal NO sirve para alguien sin el juego en Steam:** pide Steam y se cierra.
@@ -133,7 +154,7 @@ correspondiente, y decide qué se desbloquea. Ningún sistema de la partida sabe
 | `SceneManagementUtils.OnSceneLoaded` | Manda los stats pendientes |
 | `SteamBootstrap.OnBeforeShutdown` | Manda los stats pendientes al cerrar |
 
-Destino: `SteamAchievementBackend` si Steam está inicializado, si no `LocalAchievementBackend`,
+Destino: `SteamAchievementBackend` si Steam está inicializado y es la build del juego, si no `LocalAchievementBackend`,
 que solo los muestra en la consola. Los logros se mandan en el momento, para que el aviso de Steam
 salga al toque. Los stats se juntan y se mandan al terminar la jornada, al cambiar de escena y al cerrar.
 
@@ -270,7 +291,7 @@ En partner.steamgames.com → *App Admin* → Parrilla 40 → **Stats & Achievem
 
 ### En cada versión
 
-1. Unity → *Build Settings* → Windows, x86_64, **sin** *Development Build* → generar en una carpeta
+1. Unity → **Parripollo → Steam → SteamBuild** → *Playtest*, *Demo* o *Release*, en una carpeta
    vacía. Verificar que **no** quedó `steam_appid.txt` (el guard lo borra y lo avisa en consola).
 2. Bajar el **Steamworks SDK** del panel (*SDK* en la página de Steamworks) y usar
    `sdk/tools/ContentBuilder/`:
@@ -303,6 +324,9 @@ En partner.steamgames.com → *App Admin* → Parrilla 40 → **Stats & Achievem
 	}
 }
 ```
+
+   Para el Playtest se usa otro script, `app_build_6022500.vdf`, igual pero con `"AppID" "6022500"` y su propio
+   depot (confirmar el número en *SteamPipe → Depots* de esa app; por defecto sería 6022501).
 
 3. Subir:
 
