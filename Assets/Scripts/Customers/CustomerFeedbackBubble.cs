@@ -52,6 +52,9 @@ public class CustomerFeedbackBubble : MonoBehaviour
     private const float BorderThickness = 0.09f;
     private const float IconSize = 0.56f;
     private const float Padding = 0.12f;
+    // Margen derecho de la frase, más angosto que el del resto: la palabra más larga ("¡Espectacular,")
+    // tiene que entrar entera con la letra mínima; si no, TextMeshPro la parte al medio.
+    private const float PhraseRightPadding = 0.06f;
     private const float TopRowHeight = 0.58f;   // ícono + frase
     // Los tiempos de la secuencia no cambian: el lugar del cliente queda ocupado exactamente
     // feedbackDuration (CustomerFeedbackConfigSO) y de eso dependen el spawn y el fin de la noche.
@@ -320,7 +323,7 @@ public class CustomerFeedbackBubble : MonoBehaviour
 
         // Sin ícono la frase ocupa todo el ancho en vez de dejar el hueco.
         float phraseLeft = hasIcon ? iconX + IconSize * 0.5f + 0.1f : left;
-        float phraseWidth = Mathf.Max(0.2f, right - phraseLeft);
+        float phraseWidth = Mathf.Max(0.2f, halfW - PhraseRightPadding - phraseLeft);
         phraseText.rectTransform.sizeDelta = new Vector2(phraseWidth, TopRowHeight);
         phraseText.transform.localPosition = new Vector3(phraseLeft + phraseWidth * 0.5f, rowCenterY, -0.02f);
 

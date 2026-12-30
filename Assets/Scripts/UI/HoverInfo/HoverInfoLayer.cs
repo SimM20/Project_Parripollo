@@ -421,7 +421,12 @@ public class HoverInfoLayer : MonoBehaviour
         label = NewRect("HoverLabel", root);
         label.anchorMin = label.anchorMax = new Vector2(0f, 0f);
         label.pivot = new Vector2(0f, 1f);
-        AddPanel(label.gameObject);
+        // El fondo va en un hijo fuera del layout: un Image Sliced pide como minimo el alto de sus
+        // bordes, y puesto en el mismo objeto dejaba un renglon vacio debajo del nombre.
+        RectTransform background = NewRect("Panel", label);
+        Stretch(background);
+        background.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        AddPanel(background.gameObject);
         labelGroup = label.gameObject.AddComponent<CanvasGroup>();
         labelGroup.blocksRaycasts = false;
         labelGroup.interactable = false;
